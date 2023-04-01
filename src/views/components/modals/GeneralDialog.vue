@@ -1,0 +1,205 @@
+<template>
+  <v-dialog v-model="dialog" persistent max-width="800px">
+    <v-card>
+      <v-card-title>
+        <span class="headline">{{ edit ? "Edit" : "Add" }} {{ title }}</span>
+      </v-card-title>
+      <v-card-text>
+        <v-container>
+          <v-row>
+            <v-col
+              cols="12"
+              md="6"
+              v-for="(fields, key) in formDataFields"
+              :key="key"
+            >
+              <div v-for="(field, k) in fields" :key="k">
+                <v-select
+                  v-if="field.field_type == 'select'"
+                  v-model="formData[key]"
+                  variant="outlined"
+                  dense
+                >
+                  <template v-slot:label>
+                    {{ field.label }} <span class="text-danger">*</span>
+                  </template>
+                </v-select>
+
+                <v-file-input
+                  v-else-if="field.field_type == 'file'"
+                  :label="field.label"
+                  v-model="formData[key]"
+                  prepend-icon=""
+                  prepend-inner-icon="mdi-file"
+                  variant="outlined"
+                  dense
+                >
+                </v-file-input>
+
+                <v-switch
+                  v-else-if="field.field_type == 'switch'"
+                  :label="field.label"
+                  v-model="formData[key]"
+                  color="blue"
+                  variant="outlined"
+                  dense
+                >
+                </v-switch>
+
+                <v-text-field
+                  v-else-if="field.field_type == 'number'"
+                  v-model="formData[key]"
+                  type="number"
+                  variant="outlined"
+                  dense
+                >
+                  <template v-slot:label>
+                    {{ field.label }} <span class="text-danger">*</span>
+                  </template>
+                </v-text-field>
+
+                <v-text-field
+                  v-else-if="field.field_type == 'password'"
+                  v-model="formData[key]"
+                  type="password"
+                  variant="outlined"
+                  dense
+                >
+                  <template v-slot:label>
+                    {{ field.label }} <span class="text-danger">*</span>
+                  </template>
+                </v-text-field>
+
+                <v-text-field
+                  v-else
+                  v-model="formData[key]"
+                  variant="outlined"
+                  dense
+                >
+                  <template v-slot:label>
+                    {{ field.label }} <span class="text-danger">*</span>
+                  </template>
+                </v-text-field>
+              </div>
+            </v-col>
+          </v-row>
+        </v-container>
+      </v-card-text>
+
+      <v-card-actions>
+        <v-spacer></v-spacer>
+        <v-btn color="red darken-1" @click="closeDialog" variant="flat"
+          >Cancel</v-btn
+        >
+        <v-btn color="blue darken-1" @click="createOrUpdate" variant="flat">
+          {{ edit ? "Update" : "Save" }}
+        </v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
+</template>
+
+<script>
+import { ref } from "vue";
+import event from "@/core/helpers/event";
+
+export default {
+  name: "GeneralDialog",
+  setup() {
+    const dialog = ref();
+    const formData = ref();
+    const is_form_data = ref(false);
+    const id = ref(null);
+    const edit = ref(false);
+    const title = ref(null);
+    const errors = ref([]);
+    const formDataFields = ref();
+
+    function openDialog(
+      formFields,
+      titleName,
+      editForm,
+      isFormData = false,
+      dataId = null
+    ) {
+      if (editForm) {
+        edit.value = true;
+      }
+      title.value = titleName;
+      id.value = dataId;
+      dialog.value = true;
+      formDataFields.value = formFields;
+      is_form_data.value = isFormData;
+      let tempObj = {};
+      for (let key in formFields) {
+        let fields = formFields[key];
+        tempObj[key] = fields[0][key];
+      }
+      formData.value = tempObj;
+    }
+
+    function closeDialog() {
+      dialog.value = false;
+      edit.value = false;
+    }
+
+    function createOrUpdate() {
+      if (is_form_data.value) {
+        createOrUpdateFormData();
+      } else {
+        createOrUpdateJson();
+      }
+    }
+
+    function createOrUpdateFormData() {
+      let fData = convertFormData();
+      if (edit.value) {
+        event.emit("create-or-update", { fData: fData, id: id.value });
+      } else {
+        event.emit("create-or-update", { fData: fData });
+      }
+    }
+
+    function createOrUpdateJson() {
+      if (edit.value) {
+        event.emit("create-or-update", { fData: formData.value, id: id.value });
+      } else {
+        event.emit("create-or-update", { fData: formData.value });
+      }
+    }
+
+    function convertFormData() {
+      const data = new FormData();
+      for (let key in formData.value) {
+        if (
+          key === "file" &&
+          formData.value[key] !== null &&
+          formData.value[key].length > 0
+        ) {
+          data.append("imageFile", formData.value[key][0]);
+        }
+        if (key === "is_active" && formData.value[key] === true) {
+          data.append("is_active", formData.value[key] ? 1 : 0);
+        }
+        if (key !== "file" && key !== "is_active") {
+          data.append(key, formData.value[key]);
+        }
+      }
+      return data;
+    }
+
+    return {
+      dialog,
+      edit,
+      title,
+      errors,
+      formData,
+      formDataFields,
+      openDialog,
+      closeDialog,
+      createOrUpdate,
+      convertFormData,
+    };
+  },
+};
+</script>

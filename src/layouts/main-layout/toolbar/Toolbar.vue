@@ -1,0 +1,122 @@
+<template>
+  <!--begin::Toolbar-->
+  <div id="kt_app_toolbar" class="app-toolbar py-3 py-lg-6">
+    <!--begin::Toolbar container-->
+    <div
+      id="kt_app_toolbar_container"
+      class="app-container d-flex flex-stack"
+      :class="{
+        'container-fluid': toolbarWidthFluid,
+        'container-xxl': !toolbarWidthFluid,
+      }"
+    >
+      <KTPageTitle />
+      <!--begin::Actions-->
+      <div class="d-flex align-items-center gap-2 gap-lg-3">
+        <!--begin::Secondary button-->
+        <!--        <a-->
+        <!--          href="#"-->
+        <!--          class="btn btn-sm fw-bold bg-body btn-color-gray-700 btn-active-color-primary"-->
+        <!--          data-bs-toggle="modal"-->
+        <!--          data-bs-target="#kt_modal_create_app"-->
+        <!--          >Rollover</a-->
+        <!--        >-->
+        <!--end::Secondary button-->
+        <!--begin::Primary button-->
+        <v-btn
+          class="btn btn-sm fw-bold bg-body btn-color-gray-700 btn-active-color-primary"
+          variant="flat"
+          color="blue"
+          @click="openDialog"
+        >
+          Add {{ btnTitle }}
+        </v-btn>
+        <!--end::Primary button-->
+      </div>
+      <!--end::Actions-->
+    </div>
+    <!--end::Toolbar container-->
+  </div>
+  <!--end::Toolbar-->
+  <general-dialog ref="generalDialog"></general-dialog>
+</template>
+
+<script lang="ts">
+import { defineComponent, ref } from "vue";
+import { toolbarWidthFluid } from "@/core/helpers/config";
+import KTPageTitle from "@/layouts/main-layout/toolbar/PageTitle.vue";
+import GeneralDialog from "@/views/components/modals/GeneralDialog.vue";
+
+export default defineComponent({
+  name: "layout-toolbar",
+  components: {
+    GeneralDialog,
+    KTPageTitle,
+  },
+  setup() {
+    const btnTitle = ref(null);
+    const dataFields = ref();
+    const formData = ref();
+    const is_form_data = ref(false);
+
+    function getTitleAndFields(buttonTitle, fields, isFormData) {
+      btnTitle.value = buttonTitle;
+      dataFields.value = fields;
+      is_form_data.value = isFormData;
+    }
+    const generalDialog = ref();
+
+    function openDialog() {
+      generalDialog.value.openDialog(
+        dataFields.value,
+        btnTitle.value,
+        false,
+        is_form_data.value
+      );
+    }
+
+    function editDialog(id, item) {
+      for (let key in dataFields.value) {
+        if (key == "password") {
+          delete dataFields.value[key];
+        } else {
+          let fields = dataFields.value[key];
+          if (key == "file") {
+            fields[0][key] = [];
+          } else if (key == "is_active") {
+            fields[0][key] = !!fields[0][key];
+          } else {
+            fields[0][key] = item[key];
+          }
+        }
+      }
+      generalDialog.value.openDialog(
+        dataFields.value,
+        btnTitle.value,
+        true,
+        is_form_data.value,
+        id
+      );
+    }
+
+    function closeDialog() {
+      generalDialog.value.closeDialog();
+    }
+
+    function submitData(data) {
+      formData.value = data;
+    }
+
+    return {
+      toolbarWidthFluid,
+      openDialog,
+      closeDialog,
+      submitData,
+      generalDialog,
+      btnTitle,
+      getTitleAndFields,
+      editDialog,
+    };
+  },
+});
+</script>
