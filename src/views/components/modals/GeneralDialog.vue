@@ -9,11 +9,15 @@
           <v-row>
             <v-col
               cols="12"
-              md="6"
+              :md="fields[0].md || 6"
               v-for="(fields, key) in formDataFields"
               :key="key"
             >
               <div v-for="(field, k) in fields" :key="k">
+                <span v-if="field.field_type == 'ckeditor'">{{
+                  field.label
+                }}</span>
+
                 <v-select
                   v-if="field.field_type == 'select'"
                   v-model="formData[key]"
@@ -70,6 +74,13 @@
                   </template>
                 </v-text-field>
 
+                <ckeditor
+                  v-else-if="field.field_type == 'ckeditor'"
+                  v-model="formData[key]"
+                  :editor="editor"
+                >
+                </ckeditor>
+
                 <v-text-field
                   v-else
                   v-model="formData[key]"
@@ -100,7 +111,8 @@
 </template>
 
 <script>
-import { ref } from "vue";
+import { reactive, ref } from "vue";
+import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
 import event from "@/core/helpers/event";
 
 export default {
@@ -114,6 +126,12 @@ export default {
     const title = ref(null);
     const errors = ref([]);
     const formDataFields = ref();
+    const editor = ClassicEditor;
+    const editorConfig = reactive({
+      toolbar: {
+        items: ["bold", "italic", "link", "undo", "redo"],
+      },
+    });
 
     function openDialog(
       formFields,
@@ -195,6 +213,8 @@ export default {
       errors,
       formData,
       formDataFields,
+      editor,
+      editorConfig,
       openDialog,
       closeDialog,
       createOrUpdate,

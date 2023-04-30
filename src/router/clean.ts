@@ -33,6 +33,15 @@ const routes: Array<RouteRecordRaw> = [
           breadcrumbs: ["Admin User"],
         },
       },
+      {
+        path: "/faq-category",
+        name: "faq-category",
+        component: () => import("@/views/cms/faq/category/Index.vue"),
+        meta: {
+          pageTitle: "Faq Category",
+          breadcrumbs: ["Faq Category"],
+        },
+      },
     ],
   },
   {

@@ -65,7 +65,7 @@ export const useAuthStore = defineStore("auth", () => {
       ApiService.setHeader();
       ApiService.get("admin/do-verify")
         .then(({ data }) => {
-          setAuth(data.user);
+          setAuth(data.data);
         })
         .catch(({ response }) => {
           setError(response.data.errors);

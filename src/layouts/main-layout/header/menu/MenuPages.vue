@@ -1,5 +1,5 @@
 <template>
-  <template v-for="(item, i) in MainMenuConfig" :key="i">
+  <template v-for="(item, i) in HeaderMenuConfig" :key="i">
     <template v-if="!item.heading">
       <template v-for="(menuItem, j) in item.pages" :key="j">
         <div v-if="menuItem.heading" class="menu-item me-lg-1">
@@ -140,6 +140,163 @@
       </div>
     </div>
   </template>
+<!--  <div-->
+<!--      data-kt-menu-trigger="click"-->
+<!--      data-kt-menu-placement="bottom-start"-->
+<!--      class="menu-item menu-lg-down-accordion me-lg-1"-->
+<!--  >-->
+<!--    <span class="menu-link py-3">-->
+<!--      <span class="menu-title">{{ translate("megaMenu") }}</span>-->
+<!--      <span class="menu-arrow d-lg-none"></span>-->
+<!--    </span>-->
+<!--    <div-->
+<!--        class="menu-sub menu-sub-lg-down-accordion menu-sub-lg-dropdown w-100 w-lg-600px p-5 p-lg-5"-->
+<!--        style=""-->
+<!--    >-->
+<!--      &lt;!&ndash;begin:Row&ndash;&gt;-->
+<!--      <div class="row" data-kt-menu-dismiss="true">-->
+<!--        &lt;!&ndash;begin:Col&ndash;&gt;-->
+<!--        <div class="col-lg-4 border-left-lg-1">-->
+<!--          <div class="menu-inline menu-column menu-active-bg">-->
+<!--            <div class="menu-item">-->
+<!--              <a href="#" class="menu-link">-->
+<!--                <span class="menu-bullet">-->
+<!--                  <span class="bullet bullet-dot"></span>-->
+<!--                </span>-->
+<!--                <span class="menu-title">{{ translate("exampleLink") }}</span>-->
+<!--              </a>-->
+<!--            </div>-->
+<!--            <div class="menu-item">-->
+<!--              <a href="#" class="menu-link">-->
+<!--                <span class="menu-bullet">-->
+<!--                  <span class="bullet bullet-dot"></span>-->
+<!--                </span>-->
+<!--                <span class="menu-title">{{ translate("exampleLink") }}</span>-->
+<!--              </a>-->
+<!--            </div>-->
+<!--            <div class="menu-item">-->
+<!--              <a href="#" class="menu-link">-->
+<!--                <span class="menu-bullet">-->
+<!--                  <span class="bullet bullet-dot"></span>-->
+<!--                </span>-->
+<!--                <span class="menu-title">{{ translate("exampleLink") }}</span>-->
+<!--              </a>-->
+<!--            </div>-->
+<!--            <div class="menu-item">-->
+<!--              <a href="#" class="menu-link">-->
+<!--                <span class="menu-bullet">-->
+<!--                  <span class="bullet bullet-dot"></span>-->
+<!--                </span>-->
+<!--                <span class="menu-title">{{ translate("exampleLink") }}</span>-->
+<!--              </a>-->
+<!--            </div>-->
+<!--            <div class="menu-item">-->
+<!--              <a href="#" class="menu-link">-->
+<!--                <span class="menu-bullet">-->
+<!--                  <span class="bullet bullet-dot"></span>-->
+<!--                </span>-->
+<!--                <span class="menu-title">{{ translate("exampleLink") }}</span>-->
+<!--              </a>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--        &lt;!&ndash;end:Col&ndash;&gt;-->
+<!--        &lt;!&ndash;begin:Col&ndash;&gt;-->
+<!--        <div class="col-lg-4 border-left-lg-1">-->
+<!--          <div class="menu-inline menu-column menu-active-bg">-->
+<!--            <div class="menu-item">-->
+<!--              <a href="#" class="menu-link">-->
+<!--                <span class="menu-bullet">-->
+<!--                  <span class="bullet bullet-dot"></span>-->
+<!--                </span>-->
+<!--                <span class="menu-title">{{ translate("exampleLink") }}</span>-->
+<!--              </a>-->
+<!--            </div>-->
+<!--            <div class="menu-item">-->
+<!--              <a href="#" class="menu-link">-->
+<!--                <span class="menu-bullet">-->
+<!--                  <span class="bullet bullet-dot"></span>-->
+<!--                </span>-->
+<!--                <span class="menu-title">{{ translate("exampleLink") }}</span>-->
+<!--              </a>-->
+<!--            </div>-->
+<!--            <div class="menu-item">-->
+<!--              <a href="#" class="menu-link">-->
+<!--                <span class="menu-bullet">-->
+<!--                  <span class="bullet bullet-dot"></span>-->
+<!--                </span>-->
+<!--                <span class="menu-title">{{ translate("exampleLink") }}</span>-->
+<!--              </a>-->
+<!--            </div>-->
+<!--            <div class="menu-item">-->
+<!--              <a href="#" class="menu-link">-->
+<!--                <span class="menu-bullet">-->
+<!--                  <span class="bullet bullet-dot"></span>-->
+<!--                </span>-->
+<!--                <span class="menu-title">{{ translate("exampleLink") }}</span>-->
+<!--              </a>-->
+<!--            </div>-->
+<!--            <div class="menu-item">-->
+<!--              <a href="#" class="menu-link">-->
+<!--                <span class="menu-bullet">-->
+<!--                  <span class="bullet bullet-dot"></span>-->
+<!--                </span>-->
+<!--                <span class="menu-title">{{ translate("exampleLink") }}</span>-->
+<!--              </a>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--        &lt;!&ndash;end:Col&ndash;&gt;-->
+<!--        &lt;!&ndash;begin:Col&ndash;&gt;-->
+<!--        <div class="col-lg-4 border-left-lg-1">-->
+<!--          <div class="menu-inline menu-column menu-active-bg">-->
+<!--            <div class="menu-item">-->
+<!--              <a href="#" class="menu-link">-->
+<!--                <span class="menu-bullet">-->
+<!--                  <span class="bullet bullet-dot"></span>-->
+<!--                </span>-->
+<!--                <span class="menu-title">{{ translate("exampleLink") }}</span>-->
+<!--              </a>-->
+<!--            </div>-->
+<!--            <div class="menu-item">-->
+<!--              <a href="#" class="menu-link">-->
+<!--                <span class="menu-bullet">-->
+<!--                  <span class="bullet bullet-dot"></span>-->
+<!--                </span>-->
+<!--                <span class="menu-title">{{ translate("exampleLink") }}</span>-->
+<!--              </a>-->
+<!--            </div>-->
+<!--            <div class="menu-item">-->
+<!--              <a href="#" class="menu-link">-->
+<!--                <span class="menu-bullet">-->
+<!--                  <span class="bullet bullet-dot"></span>-->
+<!--                </span>-->
+<!--                <span class="menu-title">{{ translate("exampleLink") }}</span>-->
+<!--              </a>-->
+<!--            </div>-->
+<!--            <div class="menu-item">-->
+<!--              <a href="#" class="menu-link">-->
+<!--                <span class="menu-bullet">-->
+<!--                  <span class="bullet bullet-dot"></span>-->
+<!--                </span>-->
+<!--                <span class="menu-title">{{ translate("exampleLink") }}</span>-->
+<!--              </a>-->
+<!--            </div>-->
+<!--            <div class="menu-item">-->
+<!--              <a href="#" class="menu-link">-->
+<!--                <span class="menu-bullet">-->
+<!--                  <span class="bullet bullet-dot"></span>-->
+<!--                </span>-->
+<!--                <span class="menu-title">{{ translate("exampleLink") }}</span>-->
+<!--              </a>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--        &lt;!&ndash;end:Col&ndash;&gt;-->
+<!--      </div>-->
+<!--      &lt;!&ndash;end:Row&ndash;&gt;-->
+<!--    </div>-->
+<!--  </div>-->
 </template>
 
 <script lang="ts">
@@ -147,7 +304,7 @@ import { getAssetPath } from "@/core/helpers/assets";
 import { defineComponent } from "vue";
 import { useRoute } from "vue-router";
 import { useI18n } from "vue-i18n";
-import MainMenuConfig from "@/core/config/MainMenuConfig";
+import HeaderMenuConfig from "@/core/config/HeaderMenuConfig";
 import { headerMenuIcons } from "@/core/helpers/config";
 
 export default defineComponent({
@@ -172,7 +329,7 @@ export default defineComponent({
     return {
       hasActiveChildren,
       headerMenuIcons,
-      MainMenuConfig,
+      HeaderMenuConfig,
       translate,
       getAssetPath,
     };

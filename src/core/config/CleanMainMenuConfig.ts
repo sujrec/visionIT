@@ -17,6 +17,12 @@ const MainMenuConfig: Array<MenuItem> = [
         keenthemesIcon: "element-11",
         bootstrapIcon: "bi-app-indicator",
       },
+      {
+        heading: "Admin User",
+        route: "/admin-users",
+        keenthemesIcon: "element-11",
+        bootstrapIcon: "bi-people",
+      },
     ],
   },
 ];

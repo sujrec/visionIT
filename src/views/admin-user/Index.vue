@@ -106,7 +106,7 @@ import {
   ref,
 } from "vue";
 import Datatable from "@/components/kt-datatable/KTDataTable.vue";
-import type { Sort } from "@/components/kt-datatable//table-partials/models";
+import type { Sort } from "@/components/kt-datatable/table-partials/models";
 import arraySort from "array-sort";
 import AdminUserService from "@/core/services/admin-user/AdminUserService";
 import event from "@/core/helpers/event";

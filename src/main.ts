@@ -27,6 +27,7 @@ import { initApexCharts } from "@/core/plugins/apexcharts";
 import { initInlineSvg } from "@/core/plugins/inline-svg";
 import { initVeeValidate } from "@/core/plugins/vee-validate";
 import { initKtIcon } from "@/core/plugins/keenthemes";
+import CKEditor from "@ckeditor/ckeditor5-vue";
 
 import "@/core/plugins/prismjs";
 
@@ -36,6 +37,7 @@ app.use(createPinia());
 app.use(router);
 app.use(ElementPlus);
 app.use(vuetify);
+app.use(CKEditor);
 
 ApiService.init(app);
 initApexCharts(app);
