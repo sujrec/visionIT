@@ -14,13 +14,15 @@
               :key="key"
             >
               <div v-for="(field, k) in fields" :key="k">
-                <span v-if="field.field_type == 'ckeditor'">{{
+                <span v-if="field.field_type === 'ckeditor'">{{
                   field.label
                 }}</span>
-
                 <v-select
-                  v-if="field.field_type == 'select'"
+                  v-if="field.field_type === 'select'"
                   v-model="formData[key]"
+                  :items="fields.items"
+                  item-title="title"
+                  item-value="id"
                   variant="outlined"
                   dense
                 >
@@ -30,7 +32,7 @@
                 </v-select>
 
                 <v-file-input
-                  v-else-if="field.field_type == 'file'"
+                  v-else-if="field.field_type === 'file'"
                   :label="field.label"
                   v-model="formData[key]"
                   prepend-icon=""
@@ -41,7 +43,7 @@
                 </v-file-input>
 
                 <v-switch
-                  v-else-if="field.field_type == 'switch'"
+                  v-else-if="field.field_type === 'switch'"
                   :label="field.label"
                   v-model="formData[key]"
                   color="blue"
@@ -51,7 +53,7 @@
                 </v-switch>
 
                 <v-text-field
-                  v-else-if="field.field_type == 'number'"
+                  v-else-if="field.field_type === 'number'"
                   v-model="formData[key]"
                   type="number"
                   variant="outlined"
@@ -63,7 +65,7 @@
                 </v-text-field>
 
                 <v-text-field
-                  v-else-if="field.field_type == 'password'"
+                  v-else-if="field.field_type === 'password'"
                   v-model="formData[key]"
                   type="password"
                   variant="outlined"
@@ -75,7 +77,7 @@
                 </v-text-field>
 
                 <ckeditor
-                  v-else-if="field.field_type == 'ckeditor'"
+                  v-else-if="field.field_type === 'ckeditor'"
                   v-model="formData[key]"
                   :editor="editor"
                 >

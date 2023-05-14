@@ -37,4 +37,9 @@ export default class FaqCategoryService {
     const url = `${this.#api}/${id}`;
     return apiService.delete(url);
   }
+
+  getParent() {
+    const url = `${this.#api}/get/all`;
+    return apiService.get(url);
+  }
 }

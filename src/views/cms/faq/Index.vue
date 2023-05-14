@@ -22,7 +22,7 @@
               color="blue"
               size="large"
               rounded
-              @click="searchFaqCategory"
+              @click="searchFaq"
               >Search</v-btn
             >
           </v-col>
@@ -32,16 +32,23 @@
       <Datatable
         @on-sort="sort"
         @on-items-select="onItemSelect"
-        :data="faqCategories"
+        :data="faqs"
         :header="tableHeader"
         :enable-items-per-page-dropdown="true"
         :checkbox-enabled="true"
         checkbox-label="id"
       >
         <template v-slot:title="{ row: item }">
-          <a href="#" class="text-gray-600 text-hover-primary mb-1">
+          <a
+            @click="editFaq(item.id, item)"
+            class="text-gray-600 text-hover-primary mb-1"
+          >
             {{ item.title }}
           </a>
+        </template>
+
+        <template v-slot:faq_category="{ row: item }">
+          {{ item.faq_category }}
         </template>
 
         <template v-slot:status="{ row: item }">
@@ -50,7 +57,7 @@
 
         <template v-slot:actions="{ row: item }">
           <a
-            @click="editFaqCategory(item.id, item)"
+            @click="editFaq(item.id, item)"
             class="btn btn-sm btn-light btn-active-light-primary"
             data-kt-menu-trigger="click"
             data-kt-menu-placement="bottom-end"
@@ -76,8 +83,10 @@ import Datatable from "@/components/kt-datatable/KTDataTable.vue";
 import type { Sort } from "@/components/kt-datatable/table-partials/models";
 import arraySort from "array-sort";
 import event from "@/core/helpers/event";
+import FaqService from "@/core/services/cms/faq/FaqService";
 import FaqCategoryService from "@/core/services/cms/faq/category/FaqCategoryService";
 
+const faq = new FaqService();
 const faqCategory = new FaqCategoryService();
 export default defineComponent({
   name: "cms-faq",
@@ -91,6 +100,15 @@ export default defineComponent({
           title: "",
           md: 12,
           label: "Title",
+        },
+      ],
+      faq_category_id: [
+        {
+          faq_category_id: "",
+          md: 12,
+          label: "Faq category",
+          field_type: "select",
+          items: [],
         },
       ],
       description: [
@@ -118,6 +136,11 @@ export default defineComponent({
         sortEnabled: true,
       },
       {
+        columnName: "Category",
+        columnLabel: "faq_category",
+        sortEnabled: true,
+      },
+      {
         columnName: "Status",
         columnLabel: "status",
         sortEnabled: false,
@@ -131,38 +154,48 @@ export default defineComponent({
 
     const instance = ref();
 
-    function searchFaqCategory() {}
+    function searchFaq() {}
 
     const selectedIds = ref<Array<number>>([]);
 
-    const faqCategories = ref([]);
+    const faqs = ref([]);
 
     const search = ref<Object>({});
 
-    function getAllFaqCategory() {
-      faqCategory.paginate(search.value).then((response) => {
+    const faqCategories = ref<Object>({});
+
+    function getAllFaqCategories() {
+      faqCategory.getParent().then((response) => {
         faqCategories.value = response.data.data;
+        if (fields && fields.faq_category_id) {
+          fields.faq_category_id["items"] = faqCategories.value;
+        }
+      });
+    }
+    function getAllFaq() {
+      faq.paginate(search.value).then((response) => {
+        faqs.value = response.data.data;
       });
     }
 
-    function editFaqCategory(id, item) {
+    function editFaq(id, item) {
       instance.value.parent.parent.parent.refs["toolBar"].editDialog(id, item);
     }
 
     function create(item) {
-      faqCategory.create(item).then((response) => {
+      faq.create(item).then((response) => {
         if (response.data.status == "OK") {
           closeDialog();
-          getAllFaqCategory();
+          getAllFaq();
         }
       });
     }
 
     function edit(id, item) {
-      faqCategory.update(id, item).then((response) => {
+      faq.update(id, item).then((response) => {
         if (response.data.status == "OK") {
           closeDialog();
-          getAllFaqCategory();
+          getAllFaq();
         }
       });
     }
@@ -172,13 +205,17 @@ export default defineComponent({
     }
 
     onMounted(() => {
-      getAllFaqCategory();
+      getAllFaq();
+      getAllFaqCategories();
       instance.value = getCurrentInstance();
       instance.value.parent.parent.parent.refs["toolBar"].getTitleAndFields(
-        "faq category",
+        "faq",
         fields,
         true
       );
+      instance.value.parent.parent.parent.refs[
+        "toolBar"
+      ].getSecondTitleAndRoute("Category", "faq-category");
       event.on("create-or-update", (data) => {
         if (data.id) {
           edit(data.id, data.fData);
@@ -196,39 +233,17 @@ export default defineComponent({
     };
 
     const deleteCustomer = (id: number) => {
-      for (let i = 0; i < faqCategories.value.length; i++) {
-        if (faqCategories.value[i] === id) {
-          faqCategories.value.splice(i, 1);
+      for (let i = 0; i < faqs.value.length; i++) {
+        if (faqs.value[i] === id) {
+          faqs.value.splice(i, 1);
         }
       }
     };
-    // const searchItems = () => {
-    //   if (search.value !== "") {
-    //     let results = [];
-    //     for (let j = 0; j < faqCategories.value.length; j++) {
-    //       if (searchingFunc(faqCategories.value[j], search.value)) {
-    //         results.push(faqCategories.value[j]);
-    //       }
-    //     }
-    //     faqCategories.value.splice(0, faqCategories.value.length, ...results);
-    //   }
-    // };
-
-    // const searchingFunc = (obj: any, value: string): boolean => {
-    //   for (let key in obj) {
-    //     if (!Number.isInteger(obj[key]) && !(typeof obj[key] === "object")) {
-    //       if (obj[key].indexOf(value) != -1) {
-    //         return true;
-    //       }
-    //     }
-    //   }
-    //   return false;
-    // };
 
     const sort = (sort: Sort) => {
       const reverse: boolean = sort.order === "asc";
       if (sort.label) {
-        arraySort(faqCategories.value, sort.label, { reverse });
+        arraySort(faqs.value, sort.label, { reverse });
       }
     };
 
@@ -237,16 +252,17 @@ export default defineComponent({
     };
 
     return {
+      faqs,
       faqCategories,
       tableHeader,
       deleteCustomer,
       search,
-      searchFaqCategory,
+      searchFaq,
       selectedIds,
       deleteFewCustomers,
       sort,
       onItemSelect,
-      editFaqCategory,
+      editFaq,
     };
   },
 });
