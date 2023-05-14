@@ -39,7 +39,10 @@
         checkbox-label="id"
       >
         <template v-slot:title="{ row: item }">
-          <a href="#" class="text-gray-600 text-hover-primary mb-1">
+          <a
+            @click="editFaqCategory(item.id, item)"
+            class="text-gray-600 text-hover-primary mb-1"
+          >
             {{ item.title }}
           </a>
         </template>
@@ -179,6 +182,9 @@ export default defineComponent({
         fields,
         true
       );
+      instance.value.parent.parent.parent.refs[
+        "toolBar"
+      ].getSecondTitleAndRoute("Category", "faq-category");
       event.on("create-or-update", (data) => {
         if (data.id) {
           edit(data.id, data.fData);

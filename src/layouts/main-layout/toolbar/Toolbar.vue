@@ -14,13 +14,15 @@
       <!--begin::Actions-->
       <div class="d-flex align-items-center gap-2 gap-lg-3">
         <!--begin::Secondary button-->
-        <!--        <a-->
-        <!--          href="#"-->
-        <!--          class="btn btn-sm fw-bold bg-body btn-color-gray-700 btn-active-color-primary"-->
-        <!--          data-bs-toggle="modal"-->
-        <!--          data-bs-target="#kt_modal_create_app"-->
-        <!--          >Rollover</a-->
-        <!--        >-->
+        <v-btn
+          v-if="secondBtn"
+          class="btn btn-sm fw-bold bg-body btn-color-gray-700 btn-active-color-primary"
+          variant="flat"
+          color="blue"
+          @click="goTo"
+        >
+          {{ secondBtn }}
+        </v-btn>
         <!--end::Secondary button-->
         <!--begin::Primary button-->
         <v-btn
@@ -46,6 +48,7 @@ import { defineComponent, ref } from "vue";
 import { toolbarWidthFluid } from "@/core/helpers/config";
 import KTPageTitle from "@/layouts/main-layout/toolbar/PageTitle.vue";
 import GeneralDialog from "@/views/components/modals/GeneralDialog.vue";
+import router from "@/router";
 
 export default defineComponent({
   name: "layout-toolbar",
@@ -54,6 +57,8 @@ export default defineComponent({
     KTPageTitle,
   },
   setup() {
+    const secondBtn = ref(null);
+    const routeName = ref(null);
     const btnTitle = ref(null);
     const dataFields = ref();
     const formData = ref();
@@ -64,6 +69,16 @@ export default defineComponent({
       dataFields.value = fields;
       is_form_data.value = isFormData;
     }
+
+    function getSecondTitleAndRoute(btnTitle, routerName) {
+      secondBtn.value = btnTitle;
+      routeName.value = routerName;
+    }
+
+    function goTo() {
+      router.push({ name: routeName.value });
+    }
+
     const generalDialog = ref();
 
     function openDialog() {
@@ -114,7 +129,10 @@ export default defineComponent({
       submitData,
       generalDialog,
       btnTitle,
+      goTo,
+      secondBtn,
       getTitleAndFields,
+      getSecondTitleAndRoute,
       editDialog,
     };
   },

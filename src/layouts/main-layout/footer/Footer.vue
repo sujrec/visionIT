@@ -16,7 +16,7 @@
           href="https://homestay.com"
           target="_blank"
           class="text-gray-800 text-hover-primary"
-          >Home Stay</a
+          >Vision Club</a
         >
       </div>
       <!--end::Copyright-->
