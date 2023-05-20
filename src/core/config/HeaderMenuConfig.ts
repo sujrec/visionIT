@@ -28,6 +28,11 @@ const HeaderMenuConfig: Array<HeaderMenuConfig> = [
         route: "faq",
         keenthemesIcon: "element-11",
       },
+      {
+        heading: "Blog",
+        route: "blog",
+        keenthemesIcon: "element-11",
+      },
     ],
   },
 ];

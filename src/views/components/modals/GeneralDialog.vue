@@ -196,10 +196,10 @@ export default {
           formData.value[key] !== null &&
           formData.value[key].length > 0
         ) {
-          data.append("imageFile", formData.value[key][0]);
+          data.append(key, formData.value[key][0]);
         }
         if (key === "is_active" && formData.value[key] === true) {
-          data.append("is_active", formData.value[key] ? 1 : 0);
+          data.append(key, formData.value[key] ? 1 : 0);
         }
         if (key !== "file" && key !== "is_active") {
           data.append(key, formData.value[key]);

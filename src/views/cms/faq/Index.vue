@@ -8,10 +8,10 @@
         <v-row>
           <v-col cols="12" md="6">
             <v-text-field
-              v-model="search.full_name"
+              v-model="search.title"
               variant="outlined"
               dense
-              label="Search by full name, mobile no."
+              label="Title"
             ></v-text-field>
           </v-col>
 

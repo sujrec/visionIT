@@ -60,6 +60,24 @@ const routes: Array<RouteRecordRaw> = [
           breadcrumbs: ["FAQ"],
         },
       },
+      {
+        path: "/blog-category",
+        name: "blog-category",
+        component: () => import("@/views/cms/blog/category/Index.vue"),
+        meta: {
+          pageTitle: "Blog Category",
+          breadcrumbs: ["Blog Category"],
+        },
+      },
+      {
+        path: "/blog",
+        name: "blog",
+        component: () => import("@/views/cms/blog/Index.vue"),
+        meta: {
+          pageTitle: "Blog",
+          breadcrumbs: ["Blog"],
+        },
+      },
     ],
   },
   {
