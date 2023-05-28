@@ -4,7 +4,7 @@ export interface HeaderMenuConfig {
   route?: string;
   pages?: Array<HeaderMenuConfig>;
   keenthemesIcon?: string;
-  bootstrapIcon?: string;
+  fontawesomeIcon?: string;
   sub?: Array<HeaderMenuConfig>;
 }
 
@@ -15,7 +15,7 @@ const HeaderMenuConfig: Array<HeaderMenuConfig> = [
     //     heading: "dashboard",
     //     route: "/dashboard",
     //     keenthemesIcon: "element-11",
-    //     bootstrapIcon: "bi-app-indicator",
+    //     fontawesomeIcon: "bi-app-indicator",
     //   },
     // ],
   },
@@ -27,11 +27,13 @@ const HeaderMenuConfig: Array<HeaderMenuConfig> = [
         heading: "Faq",
         route: "faq",
         keenthemesIcon: "element-11",
+        fontawesomeIcon: "fas fa-question",
       },
       {
         heading: "Blog",
         route: "blog",
         keenthemesIcon: "element-11",
+        fontawesomeIcon: "fas fa-blog",
       },
     ],
   },

@@ -448,14 +448,14 @@
                       v-model="config.sidebar.default.menu.iconType"
                       class="form-check-input"
                       type="radio"
-                      value="bootstrap"
+                      value="fontawesome"
                       id="kt_builder_bootstrap_icons"
                     />
                     <!--begin::Label-->
                     <label
                       class="form-check-label text-gray-700 fw-bold text-nowrap"
                       for="kt_builder_bootstrap_icons"
-                      >Bootstrap Icons</label
+                      >Fontawesome Icons</label
                     >
                     <!--end::Label-->
                   </div>

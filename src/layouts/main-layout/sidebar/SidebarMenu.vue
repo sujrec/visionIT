@@ -37,13 +37,13 @@
                   :to="menuItem.route"
                 >
                   <span
-                    v-if="menuItem.keenthemesIcon || menuItem.bootstrapIcon"
+                    v-if="menuItem.keenthemesIcon || menuItem.fontawesomeIcon"
                     class="menu-icon"
                   >
                     <i
-                      v-if="sidebarMenuIcons === 'bootstrap'"
-                      :class="menuItem.bootstrapIcon"
-                      class="bi fs-3"
+                      v-if="sidebarMenuIcons === 'fontawesome'"
+                      :class="menuItem.fontawesomeIcon"
+                      class="fs-3"
                     ></i>
                     <KTIcon
                       v-else-if="sidebarMenuIcons === 'keenthemes'"
@@ -66,13 +66,13 @@
             >
               <span class="menu-link">
                 <span
-                  v-if="menuItem.keenthemesIcon || menuItem.bootstrapIcon"
+                  v-if="menuItem.keenthemesIcon || menuItem.fontawesomeIcon"
                   class="menu-icon"
                 >
                   <i
-                    v-if="sidebarMenuIcons === 'bootstrap'"
-                    :class="menuItem.bootstrapIcon"
-                    class="bi fs-3"
+                    v-if="sidebarMenuIcons === 'fontawesome'"
+                    :class="menuItem.fontawesomeIcon"
+                    class="fs-3"
                   ></i>
                   <KTIcon
                     v-else-if="sidebarMenuIcons === 'keenthemes'"

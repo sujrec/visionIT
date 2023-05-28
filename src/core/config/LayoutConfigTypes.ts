@@ -24,7 +24,7 @@ interface Header {
     };
     menu: {
       display: boolean;
-      iconType: "keenthemes" | "bootstrap";
+      iconType: "keenthemes" | "fontawesome";
     };
   };
 }
@@ -46,7 +46,7 @@ interface Sidebar {
       };
     };
     menu: {
-      iconType: "keenthemes" | "bootstrap";
+      iconType: "keenthemes" | "fontawesome";
     };
   };
 }

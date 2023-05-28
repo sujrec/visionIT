@@ -4,7 +4,7 @@ export interface MenuItem {
   route?: string;
   pages?: Array<MenuItem>;
   keenthemesIcon?: string;
-  bootstrapIcon?: string;
+  fontawesomeIcon?: string;
   sub?: Array<MenuItem>;
 }
 
@@ -15,13 +15,13 @@ const MainMenuConfig: Array<MenuItem> = [
         heading: "Dashboard",
         route: "/dashboard",
         keenthemesIcon: "element-11",
-        bootstrapIcon: "bi-app-indicator",
+        fontawesomeIcon: "fas fa-gauge",
       },
       {
         heading: "Admin User",
         route: "/admin-users",
         keenthemesIcon: "element-11",
-        bootstrapIcon: "bi-people",
+        fontawesomeIcon: "fas fa-users",
       },
     ],
   },

@@ -18,7 +18,7 @@ const config: LayoutConfigTypes = {
       },
       menu: {
         display: true,
-        iconType: "keenthemes",
+        iconType: "fontawesome",
       },
     },
   },
@@ -33,7 +33,7 @@ const config: LayoutConfigTypes = {
         },
       },
       menu: {
-        iconType: "keenthemes",
+        iconType: "fontawesome",
       },
     },
   },

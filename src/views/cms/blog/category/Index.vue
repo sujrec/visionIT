@@ -141,7 +141,7 @@ export default defineComponent({
     const blogCategories = ref([]);
 
     const search = reactive({
-      title: ""
+      title: "",
     });
 
     function getAllBlogCategory() {
