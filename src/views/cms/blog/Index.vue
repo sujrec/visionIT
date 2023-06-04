@@ -6,7 +6,7 @@
         class="search-wrapper border-outline mb-5 px-3 py-5 d-sm-flex justify-content-start"
       >
         <v-row>
-          <v-col cols="12" md="6">
+          <v-col cols="12" md="4">
             <v-text-field
               v-model="search.title"
               variant="outlined"
@@ -15,7 +15,19 @@
             ></v-text-field>
           </v-col>
 
-          <v-col cols="12" md="6" class="text-right">
+          <v-col cols="12" md="4">
+            <v-select
+              v-model="search.category_id"
+              :items="blogCategories"
+              item-title="title"
+              item-value="value"
+              variant="outlined"
+              dense
+              label="Category"
+            ></v-select>
+          </v-col>
+
+          <v-col cols="12" md="4" class="text-right">
             <v-btn
               class="mt-1"
               variant="flat"
@@ -98,17 +110,62 @@ export default defineComponent({
       title: [
         {
           title: "",
-          md: 12,
+          md: 6,
           label: "Title",
         },
       ],
       category_id: [
         {
           category_id: "",
-          md: 12,
+          md: 6,
           label: "Blog category",
           field_type: "select",
           items: [],
+        },
+      ],
+      author_name: [
+        {
+          author_name: [],
+          md: 6,
+          label: "Author name",
+        },
+      ],
+      author_file: [
+        {
+          author_file: [],
+          md: 6,
+          label: "Author Image",
+          field_type: "file",
+        },
+      ],
+      video_url: [
+        {
+          video_url: "",
+          md: 6,
+          label: "Vide Url",
+        },
+      ],
+      seo_title: [
+        {
+          seo_title: "",
+          md: 6,
+          label: "Author name",
+        },
+      ],
+      seo_keyword: [
+        {
+          seo_title: [],
+          md: 6,
+          label: "Author name",
+          field_type: "select",
+        },
+      ],
+      seo_description: [
+        {
+          description: "",
+          md: 12,
+          label: "Description",
+          field_type: "ckeditor",
         },
       ],
       description: [
@@ -119,18 +176,18 @@ export default defineComponent({
           field_type: "ckeditor",
         },
       ],
-      file: [
+      is_featured: [
         {
-          file: [],
-          md: 12,
-          label: "File",
-          field_type: "file",
+          is_featured: true,
+          md: 6,
+          label: "Is Feature",
+          field_type: "switch",
         },
       ],
       is_active: [
         {
           is_active: true,
-          md: 12,
+          md: 6,
           label: "Status",
           field_type: "switch",
         },
@@ -170,7 +227,7 @@ export default defineComponent({
 
     const search = ref<Object>({});
 
-    const blogCategories = ref<Object>({});
+    const blogCategories = ref<Array>([]);
 
     function getAllBlogCategories() {
       blogCategory.getParent().then((response) => {
@@ -219,7 +276,8 @@ export default defineComponent({
       instance.value.parent.parent.parent.refs["toolBar"].getTitleAndFields(
         "blog",
         fields,
-        true
+        true,
+        "blog-create"
       );
       instance.value.parent.parent.parent.refs[
         "toolBar"

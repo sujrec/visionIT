@@ -58,16 +58,23 @@ export default defineComponent({
   },
   setup() {
     const secondBtn = ref(null);
-    const routeName = ref(null);
+    const routeName = ref("");
     const btnTitle = ref(null);
     const dataFields = ref();
     const formData = ref();
+    const isRouter = ref(null);
     const is_form_data = ref(false);
 
-    function getTitleAndFields(buttonTitle, fields, isFormData) {
+    function getTitleAndFields(
+      buttonTitle,
+      fields,
+      isFormData,
+      urlRouter = null
+    ) {
       btnTitle.value = buttonTitle;
       dataFields.value = fields;
       is_form_data.value = isFormData;
+      isRouter.value = urlRouter;
     }
 
     function getSecondTitleAndRoute(btnTitle, routerName) {
@@ -82,12 +89,16 @@ export default defineComponent({
     const generalDialog = ref();
 
     function openDialog() {
-      generalDialog.value.openDialog(
-        dataFields.value,
-        btnTitle.value,
-        false,
-        is_form_data.value
-      );
+      if (isRouter.value) {
+        router.push({ name: isRouter.value });
+      } else {
+        generalDialog.value.openDialog(
+          dataFields.value,
+          btnTitle.value,
+          false,
+          is_form_data.value
+        );
+      }
     }
 
     function editDialog(id, item) {

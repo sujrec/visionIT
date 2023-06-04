@@ -78,6 +78,33 @@ const routes: Array<RouteRecordRaw> = [
           breadcrumbs: ["Blog"],
         },
       },
+      {
+        path: "/blog/create",
+        name: "blog-create",
+        component: () => import("@/views/cms/blog/CreateAndUpdate.vue"),
+        meta: {
+          pageTitle: "Add Blog",
+          breadcrumbs: ["Add Blog"],
+        },
+      },
+      {
+        path: "/blog/:id/edit",
+        name: "blog-edit",
+        component: () => import("@/views/cms/blog/CreateAndUpdate.vue"),
+        meta: {
+          pageTitle: "Edit Blog",
+          breadcrumbs: ["Edit Blog"],
+        },
+      },
+      {
+        path: "/popup",
+        name: "popup",
+        component: () => import("@/views/cms/popup/Index.vue"),
+        meta: {
+          pageTitle: "Popup",
+          breadcrumbs: ["Popup"],
+        },
+      },
     ],
   },
   {

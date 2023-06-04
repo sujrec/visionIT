@@ -1,6 +1,5 @@
-import { createApp, markRaw } from "vue";
+import { createApp } from "vue";
 import { createPinia } from "pinia";
-import type { Router } from "vue-router";
 import { Tooltip } from "bootstrap";
 import App from "./App.vue";
 
@@ -21,13 +20,6 @@ const vuetify = createVuetify({
   components,
   directives,
 });
-
-declare module "pinia" {
-  export interface PiniaCustomProperties {
-    router: Router;
-  }
-}
-
 //imports for app initialization
 import ApiService from "@/core/services/ApiService";
 import { initApexCharts } from "@/core/plugins/apexcharts";
@@ -40,10 +32,6 @@ import "@/core/plugins/prismjs";
 
 const app = createApp(App);
 const pinia = createPinia();
-
-pinia.use(({ store }) => {
-  store.router = markRaw(router);
-});
 
 app.use(pinia);
 app.use(router);
