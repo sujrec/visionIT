@@ -84,6 +84,18 @@
                 </ckeditor>
 
                 <v-text-field
+                  v-else-if="field.hidden"
+                  :disabled="field.hidden"
+                  v-model="formData[key]"
+                  variant="outlined"
+                  dense
+                >
+                  <template v-slot:label>
+                    {{ field.label }} <span class="text-danger">*</span>
+                  </template>
+                </v-text-field>
+
+                <v-text-field
                   v-else
                   v-model="formData[key]"
                   variant="outlined"
@@ -121,14 +133,23 @@ export default {
   name: "GeneralDialog",
   setup() {
     const dialog = ref();
+
     const formData = ref();
+
     const is_form_data = ref(false);
+
     const id = ref(null);
+
     const edit = ref(false);
+
     const title = ref(null);
+
     const errors = ref([]);
+
     const formDataFields = ref();
+
     const editor = ClassicEditor;
+
     const editorConfig = reactive({
       toolbar: {
         items: ["bold", "italic", "link", "undo", "redo"],

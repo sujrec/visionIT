@@ -60,7 +60,7 @@
         </template>
 
         <template v-slot:blog_category="{ row: item }">
-          {{ item.blog_category }}
+          {{ item.category }}
         </template>
 
         <template v-slot:status="{ row: item }">
@@ -97,6 +97,7 @@ import arraySort from "array-sort";
 import event from "@/core/helpers/event";
 import BlogService from "@/core/services/cms/blog/BlogService";
 import BlogCategoryService from "@/core/services/cms/blog/category/BlogCategoryService";
+import { useRouter } from "vue-router";
 
 const blog = new BlogService();
 const blogCategory = new BlogCategoryService();
@@ -106,6 +107,8 @@ export default defineComponent({
     Datatable,
   },
   setup() {
+    const router = useRouter();
+
     const fields = reactive({
       title: [
         {
@@ -219,15 +222,17 @@ export default defineComponent({
 
     const instance = ref();
 
-    function searchBlog() {}
-
     const selectedIds = ref<Array<number>>([]);
 
     const blogs = ref([]);
 
     const search = ref<Object>({});
 
-    const blogCategories = ref<Array>([]);
+    const blogCategories = ref([]);
+
+    function searchBlog() {
+      getAllBlogCategories();
+    }
 
     function getAllBlogCategories() {
       blogCategory.getParent().then((response) => {
@@ -237,14 +242,15 @@ export default defineComponent({
         }
       });
     }
+
     function getAllBlog() {
       blog.paginate(search.value).then((response) => {
         blogs.value = response.data.data;
       });
     }
 
-    function editBlog(id, item) {
-      instance.value.parent.parent.parent.refs["toolBar"].editDialog(id, item);
+    function editBlog(id) {
+      router.push({ name: "blog-edit", params: { id: id } });
     }
 
     function create(item) {
@@ -281,7 +287,7 @@ export default defineComponent({
       );
       instance.value.parent.parent.parent.refs[
         "toolBar"
-      ].getSecondTitleAndRoute("Category", "blog-category");
+      ].getSecondTitleAndRoute("Category", "category", { type: "blog" });
       event.on("create-or-update", (data) => {
         if (data.id) {
           edit(data.id, data.fData);

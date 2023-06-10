@@ -16,7 +16,7 @@ const routes: Array<RouteRecordRaw> = [
     },
     children: [
       {
-        path: "/dashboard",
+        path: "dashboard",
         name: "dashboard",
         component: () => import("@/views/Dashboard.vue"),
         meta: {
@@ -25,7 +25,7 @@ const routes: Array<RouteRecordRaw> = [
         },
       },
       {
-        path: "/builder",
+        path: "builder",
         name: "builder",
         component: () => import("@/views/LayoutBuilder.vue"),
         meta: {
@@ -34,7 +34,7 @@ const routes: Array<RouteRecordRaw> = [
         },
       },
       {
-        path: "/admin-users",
+        path: "admin-users",
         name: "admin-users",
         component: () => import("@/views/admin-user/Index.vue"),
         meta: {
@@ -43,7 +43,7 @@ const routes: Array<RouteRecordRaw> = [
         },
       },
       {
-        path: "/faq-category",
+        path: "faq-category",
         name: "faq-category",
         component: () => import("@/views/cms/faq/category/Index.vue"),
         meta: {
@@ -52,7 +52,7 @@ const routes: Array<RouteRecordRaw> = [
         },
       },
       {
-        path: "/faq",
+        path: "faq",
         name: "faq",
         component: () => import("@/views/cms/faq/Index.vue"),
         meta: {
@@ -61,16 +61,16 @@ const routes: Array<RouteRecordRaw> = [
         },
       },
       {
-        path: "/blog-category",
-        name: "blog-category",
-        component: () => import("@/views/cms/blog/category/Index.vue"),
+        path: "category/:type",
+        name: "category",
+        component: () => import("@/views/cms/category/Index.vue"),
         meta: {
           pageTitle: "Blog Category",
           breadcrumbs: ["Blog Category"],
         },
       },
       {
-        path: "/blog",
+        path: "blog",
         name: "blog",
         component: () => import("@/views/cms/blog/Index.vue"),
         meta: {
@@ -79,7 +79,7 @@ const routes: Array<RouteRecordRaw> = [
         },
       },
       {
-        path: "/blog/create",
+        path: "blog/create",
         name: "blog-create",
         component: () => import("@/views/cms/blog/CreateAndUpdate.vue"),
         meta: {
@@ -88,7 +88,7 @@ const routes: Array<RouteRecordRaw> = [
         },
       },
       {
-        path: "/blog/:id/edit",
+        path: "blog/:id/edit",
         name: "blog-edit",
         component: () => import("@/views/cms/blog/CreateAndUpdate.vue"),
         meta: {
@@ -97,7 +97,7 @@ const routes: Array<RouteRecordRaw> = [
         },
       },
       {
-        path: "/popup",
+        path: "popup",
         name: "popup",
         component: () => import("@/views/cms/popup/Index.vue"),
         meta: {
@@ -151,8 +151,11 @@ const routes: Array<RouteRecordRaw> = [
 ];
 
 const router = createRouter({
-  history: createWebHashHistory(),
   routes,
+  end: false,
+  history: createWebHashHistory(),
+  sensitive: false,
+  strict: false,
 });
 
 router.beforeEach((to, from, next) => {

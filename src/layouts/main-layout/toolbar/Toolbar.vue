@@ -26,6 +26,7 @@
         <!--end::Secondary button-->
         <!--begin::Primary button-->
         <v-btn
+          v-if="btnTitle"
           class="btn btn-sm fw-bold bg-body btn-color-gray-700 btn-active-color-primary"
           variant="flat"
           color="blue"
@@ -48,7 +49,7 @@ import { defineComponent, ref } from "vue";
 import { toolbarWidthFluid } from "@/core/helpers/config";
 import KTPageTitle from "@/layouts/main-layout/toolbar/PageTitle.vue";
 import GeneralDialog from "@/views/components/modals/GeneralDialog.vue";
-import router from "@/router";
+import { useRouter } from "vue-router";
 
 export default defineComponent({
   name: "layout-toolbar",
@@ -57,13 +58,33 @@ export default defineComponent({
     KTPageTitle,
   },
   setup() {
+    const router = useRouter();
+
     const secondBtn = ref(null);
+
     const routeName = ref("");
+
+    const routeParams = ref(null);
+
     const btnTitle = ref(null);
+
     const dataFields = ref();
+
     const formData = ref();
+
     const isRouter = ref(null);
+
     const is_form_data = ref(false);
+
+    function resetAll() {
+      btnTitle.value = null;
+      routeName.value = "";
+      secondBtn.value = null;
+      dataFields.value = null;
+      is_form_data.value = false;
+      isRouter.value = null;
+      routeParams.value = null;
+    }
 
     function getTitleAndFields(
       buttonTitle,
@@ -77,13 +98,23 @@ export default defineComponent({
       isRouter.value = urlRouter;
     }
 
-    function getSecondTitleAndRoute(btnTitle, routerName) {
+    function getSecondTitleAndRoute(btnTitle, routerName, routerParams = null) {
       secondBtn.value = btnTitle;
       routeName.value = routerName;
+      routeParams.value = routerParams;
     }
 
     function goTo() {
-      router.push({ name: routeName.value });
+      if (routeParams.value) {
+        router.push({
+          name: routeName.value,
+          params: routeParams.value,
+        });
+      } else {
+        router.push({
+          name: routeName.value,
+        });
+      }
     }
 
     const generalDialog = ref();
@@ -145,6 +176,7 @@ export default defineComponent({
       getTitleAndFields,
       getSecondTitleAndRoute,
       editDialog,
+      resetAll,
     };
   },
 });
