@@ -61,9 +61,9 @@ const routes: Array<RouteRecordRaw> = [
         },
       },
       {
-        path: "category/:type",
-        name: "category",
-        component: () => import("@/views/cms/category/Index.vue"),
+        path: "blog-category",
+        name: "blog-category",
+        component: () => import("@/views/cms/blog/category/Index.vue"),
         meta: {
           pageTitle: "Blog Category",
           breadcrumbs: ["Blog Category"],

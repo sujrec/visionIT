@@ -216,7 +216,7 @@ export default defineComponent({
       instance.value.parent.parent.parent.refs[
         "toolBar"
       ].getSecondTitleAndRoute("Category", "faq-category");
-      event.on("create-or-update", (data) => {
+      event.on("create-or-update-faq", (data) => {
         if (data.id) {
           edit(data.id, data.fData);
         } else {

@@ -1,5 +1,5 @@
 <template>
-  <v-dialog v-model="dialog" persistent max-width="800px">
+  <v-dialog v-model="dialog" :persistent="true" max-width="800px">
     <v-card>
       <v-card-title>
         <span class="headline">{{ edit ? "Edit" : "Add" }} {{ title }}</span>
@@ -83,17 +83,17 @@
                 >
                 </ckeditor>
 
-                <v-text-field
-                  v-else-if="field.hidden"
-                  :disabled="field.hidden"
-                  v-model="formData[key]"
-                  variant="outlined"
-                  dense
-                >
-                  <template v-slot:label>
-                    {{ field.label }} <span class="text-danger">*</span>
-                  </template>
-                </v-text-field>
+                <!--                <v-text-field-->
+                <!--                  v-else-if="field.hidden"-->
+                <!--                  :disabled="field.hidden"-->
+                <!--                  v-model="formData[key]"-->
+                <!--                  variant="outlined"-->
+                <!--                  dense-->
+                <!--                >-->
+                <!--                  <template v-slot:label>-->
+                <!--                    {{ field.label }} <span class="text-danger">*</span>-->
+                <!--                  </template>-->
+                <!--                </v-text-field>-->
 
                 <v-text-field
                   v-else
@@ -132,9 +132,9 @@ import event from "@/core/helpers/event";
 export default {
   name: "GeneralDialog",
   setup() {
-    const dialog = ref();
+    const dialog = ref(false);
 
-    const formData = ref();
+    const formData = ref(null);
 
     const is_form_data = ref(false);
 
@@ -142,7 +142,9 @@ export default {
 
     const edit = ref(false);
 
-    const title = ref(null);
+    const title = ref("");
+
+    const eventName = ref(null);
 
     const errors = ref([]);
 
@@ -177,11 +179,34 @@ export default {
         tempObj[key] = fields[0][key];
       }
       formData.value = tempObj;
+
+      eventName.value = "create-or-update-" + title.value.replace(" ", "-");
+      console.log(eventName.value);
+    }
+
+    function resetForm() {
+
+      formData.value = null
+
+      is_form_data.value = false;
+
+      id.value = null;
+
+      edit.value = false;
+
+      title.value = "";
+
+      errors.value = [];
+
+      formDataFields.value = null;
+
+      eventName.value = null;
     }
 
     function closeDialog() {
       dialog.value = false;
       edit.value = false;
+      resetForm();
     }
 
     function createOrUpdate() {
@@ -195,17 +220,17 @@ export default {
     function createOrUpdateFormData() {
       let fData = convertFormData();
       if (edit.value) {
-        event.emit("create-or-update", { fData: fData, id: id.value });
+        event.emit(eventName.value, { fData: fData, id: id.value });
       } else {
-        event.emit("create-or-update", { fData: fData });
+        event.emit(eventName.value, { fData: fData });
       }
     }
 
     function createOrUpdateJson() {
       if (edit.value) {
-        event.emit("create-or-update", { fData: formData.value, id: id.value });
+        event.emit(eventName.value, { fData: formData.value, id: id.value });
       } else {
-        event.emit("create-or-update", { fData: formData.value });
+        event.emit(eventName.value, { fData: formData.value });
       }
     }
 

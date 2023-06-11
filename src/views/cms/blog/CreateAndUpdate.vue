@@ -34,41 +34,12 @@
           </div>
           <div
             class="col-12"
-            v-if="blog.blog_type == 'video' && blog.video_url != ''"
+            v-if="blog.blog_type === 'video' && blog.video_url !== ''"
           >
             <div v-html="blog.video_html"></div>
           </div>
 
           <div class="col-12">
-            <v-file-input
-              variant="outlined"
-              dense
-              v-model="blog.author_file"
-              @change="checkSize($event)"
-              label="Author image"
-              prepend-icon=""
-              prepend-inner-icon="mdi-file"
-            ></v-file-input>
-            <span class="text-danger" v-if="sizeExceed"
-              >Please upload a file upto 20MB</span
-            >
-          </div>
-          <div
-            class="col-12"
-            v-if="blog.author_image_path && blog.author_image_path['thumb']"
-          >
-            <img :src="blog.author_image_path['thumb']" alt />
-          </div>
-          <div class="col-12" v-if="blog.type != 'event'">
-            <v-text-field
-              variant="outlined"
-              dense
-              v-model="blog.author_name"
-              label="Author name"
-            ></v-text-field>
-          </div>
-
-          <div class="col-12" v-if="blog.type != 'event'">
             <v-text-field
               variant="outlined"
               dense
@@ -77,7 +48,7 @@
             ></v-text-field>
           </div>
 
-          <div class="col-12" v-if="blog.type != 'event'">
+          <div class="col-12">
             <v-text-field
               variant="outlined"
               dense
@@ -85,7 +56,7 @@
               label="Seo keywords"
             ></v-text-field>
           </div>
-          <div class="col-12" v-if="blog.type != 'event'">
+          <div class="col-12">
             <v-textarea
               label="SEO content"
               variant="outlined"
@@ -95,7 +66,7 @@
           </div>
         </div>
         <div class="col-12 col-md-4">
-          <div class="col-12" v-if="blog.type != 'event'">
+          <div class="col-12">
             <v-select
               label="Type"
               :items="blog_content_types"
@@ -140,33 +111,33 @@
             >
           </div>
 
-          <div class="col-12" v-if="blog.type == 'event'">
-            <strong class="mt-0">Event start date & time</strong>
-            <!--            <datetime class="form-control border-dark"-->
-            <!--                      value-zone="Asia/Kathmandu"-->
-            <!--                      placeholder="Event Start DateTime"-->
-            <!--                      :minute-step="15"-->
-            <!--                      format="yyyy-MM-dd hh:mm:ss"-->
-            <!--                      use12-hour-->
-            <!--                      type="datetime"-->
-            <!--                      v-model="blog.event_start">-->
-            <!--              <label for="startDate" slot="before"><i class="fas fa-calendar-alt"></i></label>-->
-            <!--            </datetime>-->
+          <div class="col-12">
+            <v-file-input
+              variant="outlined"
+              dense
+              v-model="blog.author_file"
+              @change="checkSize($event)"
+              label="Author image"
+              prepend-icon=""
+              prepend-inner-icon="mdi-file"
+            ></v-file-input>
+            <span class="text-danger" v-if="sizeExceed"
+              >Please upload a file upto 20MB</span
+            >
           </div>
-
-          <div class="col-12" v-if="blog.type == 'event'">
-            <strong class="mt-0">Event end date & time</strong>
-
-            <!--            <datetime class="form-control border-dark"-->
-            <!--                      value-zone="Asia/Kathmandu"-->
-            <!--                      placeholder="Event End DateTime"-->
-            <!--                      :minute-step="15"-->
-            <!--                      format="yyyy-MM-dd hh:mm:ss"-->
-            <!--                      use12-hour-->
-            <!--                      type="datetime"-->
-            <!--                      v-model="blog.event_end">-->
-            <!--              <label for="startDate" slot="before"><i class="fas fa-calendar-alt"></i></label>-->
-            <!--            </datetime>-->
+          <div
+            class="col-12"
+            v-if="blog.author_image_path && blog.author_image_path['thumb']"
+          >
+            <img :src="blog.author_image_path['thumb']" alt />
+          </div>
+          <div class="col-12">
+            <v-text-field
+              variant="outlined"
+              dense
+              v-model="blog.author_name"
+              label="Author name"
+            ></v-text-field>
           </div>
 
           <div class="col-12 mt-4">
@@ -294,7 +265,7 @@ export default defineComponent({
     }
 
     function getAllBlogCategories() {
-      blogCategory.getParent().then((response) => {
+      blogCategory.getAllActive().then((response) => {
         categories.value = response.data.data;
       });
     }
@@ -311,15 +282,15 @@ export default defineComponent({
       let fd = new FormData();
       for (let key in blog.value) {
         if (
-          key == "author_file" &&
+          key === "author_file" &&
           blog.value["author_file"] &&
           blog.value["author_file"] != null
         ) {
           fd.append(key, blog.value[key][0]);
-        } else if (key == "is_active" && blog.value[key] === true) {
+        } else if (key === "is_active" && blog.value[key] === true) {
           fd.append(key, blog.value[key] ? 1 : 0);
         } else {
-          if (key != "is_active" && key != "author_file") {
+          if (key !== "is_active" && key !== "author_file") {
             fd.append(key, blog.value[key]);
           }
         }
@@ -350,10 +321,7 @@ export default defineComponent({
         .then((response) => {
           if (response.data.status === "OK") {
             loading.value = false;
-            router.push({
-              name: "blog",
-              params: { type: blog.value.type },
-            });
+            redirectTo();
           }
         })
         .catch(() => {
@@ -369,10 +337,7 @@ export default defineComponent({
           loading.value = false;
           if (response.data.status === "OK") {
             loading.value = false;
-            router.push({
-              name: "blog",
-              params: { type: blog.value.type },
-            });
+            redirectTo();
           }
         })
         .catch(() => {
@@ -383,7 +348,6 @@ export default defineComponent({
     function redirectTo() {
       router.push({
         name: "blog",
-        params: { type: blog.value.type },
       });
     }
 

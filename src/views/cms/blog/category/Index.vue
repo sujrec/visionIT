@@ -80,7 +80,6 @@ import type { Sort } from "@/components/kt-datatable/table-partials/models";
 import arraySort from "array-sort";
 import event from "@/core/helpers/event";
 import BlogCategoryService from "@/core/services/cms/blog/category/BlogCategoryService";
-import {useRoute} from "vue-router";
 
 const blogCategory = new BlogCategoryService();
 
@@ -90,24 +89,12 @@ export default defineComponent({
     Datatable,
   },
   setup() {
-    const route = useRoute();
-
-    const type = route.params.type;
-
     const fields = reactive({
       title: [
         {
           title: "",
           md: 12,
           label: "Title",
-        },
-      ],
-      type: [
-        {
-          type: type,
-          md: 12,
-          label: "Type",
-          hidden: true,
         },
       ],
       description: [
@@ -195,11 +182,11 @@ export default defineComponent({
       instance.value = getCurrentInstance();
       instance.value.parent.parent.parent.refs["toolBar"].resetAll();
       instance.value.parent.parent.parent.refs["toolBar"].getTitleAndFields(
-        `${type} category`,
+        `blog category`,
         fields,
         true
       );
-      event.on("create-or-update", (data) => {
+      event.on("create-or-update-blog-category", (data) => {
         if (data.id) {
           edit(data.id, data.fData);
         } else {

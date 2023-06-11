@@ -38,8 +38,8 @@ export default class BlogCategoryService {
     return apiService.delete(url);
   }
 
-  getParent() {
-    const url = `${this.#api}/get/all`;
+  getAllActive() {
+    const url = `${this.#api}/get/active`;
     return apiService.get(url);
   }
 }

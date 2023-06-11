@@ -230,12 +230,27 @@ export default defineComponent({
 
     const blogCategories = ref([]);
 
+    onMounted(() => {
+      getAllBlog();
+      getAllBlogCategories();
+      instance.value = getCurrentInstance();
+      instance.value.parent.parent.parent.refs["toolBar"].getTitleAndFields(
+        "blog",
+        fields,
+        true,
+        "blog-create"
+      );
+      instance.value.parent.parent.parent.refs[
+        "toolBar"
+      ].getSecondTitleAndRoute("Blog Category", "blog-category");
+    });
+
     function searchBlog() {
       getAllBlogCategories();
     }
 
     function getAllBlogCategories() {
-      blogCategory.getParent().then((response) => {
+      blogCategory.getAllActive().then((response) => {
         blogCategories.value = response.data.data;
         if (fields && fields.category_id) {
           fields.category_id["items"] = blogCategories.value;
@@ -274,28 +289,6 @@ export default defineComponent({
     function closeDialog() {
       instance.value.parent.parent.parent.refs["toolBar"].closeDialog();
     }
-
-    onMounted(() => {
-      getAllBlog();
-      getAllBlogCategories();
-      instance.value = getCurrentInstance();
-      instance.value.parent.parent.parent.refs["toolBar"].getTitleAndFields(
-        "blog",
-        fields,
-        true,
-        "blog-create"
-      );
-      instance.value.parent.parent.parent.refs[
-        "toolBar"
-      ].getSecondTitleAndRoute("Category", "category", { type: "blog" });
-      event.on("create-or-update", (data) => {
-        if (data.id) {
-          edit(data.id, data.fData);
-        } else {
-          create(data.fData);
-        }
-      });
-    });
 
     const deleteFewBlogs = () => {
       selectedIds.value.forEach((item) => {
