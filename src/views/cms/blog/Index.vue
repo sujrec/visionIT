@@ -98,7 +98,6 @@ import {
 import Datatable from "@/components/kt-datatable/KTDataTable.vue";
 import type { Sort } from "@/components/kt-datatable/table-partials/models";
 import arraySort from "array-sort";
-import event from "@/core/helpers/event";
 import BlogService from "@/core/services/cms/blog/BlogService";
 import BlogCategoryService from "@/core/services/cms/blog/category/BlogCategoryService";
 import { useRouter } from "vue-router";
@@ -271,28 +270,6 @@ export default defineComponent({
 
     function editBlog(id) {
       router.push({ name: "blog-edit", params: { id: id } });
-    }
-
-    function create(item) {
-      blog.store(item).then((response) => {
-        if (response.data.status == "OK") {
-          closeDialog();
-          getAllBlog();
-        }
-      });
-    }
-
-    function edit(id, item) {
-      blog.update(id, item).then((response) => {
-        if (response.data.status == "OK") {
-          closeDialog();
-          getAllBlog();
-        }
-      });
-    }
-
-    function closeDialog() {
-      instance.value.parent.parent.parent.refs["toolBar"].closeDialog();
     }
 
     const deleteFewBlogs = () => {

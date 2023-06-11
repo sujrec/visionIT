@@ -242,7 +242,7 @@ export default defineComponent({
       instance.value.parent.parent.parent.refs["toolBar"].getTitleAndFields(
         "event",
         fields,
-        true,
+        true
       );
       event.on("create-or-update-event", (data) => {
         if (data.id) {

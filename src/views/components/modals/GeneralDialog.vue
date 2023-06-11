@@ -208,8 +208,7 @@ export default {
     }
 
     function resetForm() {
-
-      formData.value = null
+      formData.value = null;
 
       is_form_data.value = false;
 
@@ -263,23 +262,24 @@ export default {
         if (
           key === "file" &&
           formData.value[key] !== null &&
-            formData.value[key] !== undefined &&
+          formData.value[key] !== undefined &&
           formData.value[key].length > 0
         ) {
           data.append(key, formData.value[key][0]);
-        }
-        else if (
-            key === "image_file" &&
-            formData.value[key] !== null &&
-            formData.value[key] !== undefined &&
-            formData.value[key].length > 0
+        } else if (
+          key === "image_file" &&
+          formData.value[key] !== null &&
+          formData.value[key] !== undefined &&
+          formData.value[key].length > 0
         ) {
           data.append(key, formData.value[key][0]);
-        }
-        else if (key === "is_active" && formData.value[key] === true) {
+        } else if (key === "is_active" && formData.value[key] === true) {
           data.append(key, formData.value[key] ? 1 : 0);
-        }
-        else if (key !== "image_file" && key !== "file" && key !== "is_active") {
+        } else if (
+          key !== "image_file" &&
+          key !== "file" &&
+          key !== "is_active"
+        ) {
           data.append(key, formData.value[key]);
         }
       }
