@@ -174,7 +174,6 @@ router.beforeEach((to, from, next) => {
   // before page access check if page requires authentication
   if (to.meta.middleware == "auth" && to.name != "login") {
     if (authStore.isAuthenticated) {
-      authStore.verifyAuth();
       next();
     } else {
       // verify auth token before each page change
@@ -183,11 +182,9 @@ router.beforeEach((to, from, next) => {
     }
   } else {
     if (authStore.isAuthenticated) {
-      authStore.verifyAuth();
       next({ name: "dashboard" });
     } else {
       // verify auth token before each page change
-      authStore.setSanctumCSRFCookie();
       next();
     }
   }

@@ -263,6 +263,7 @@ export default {
         if (
           key === "file" &&
           formData.value[key] !== null &&
+            formData.value[key] !== undefined &&
           formData.value[key].length > 0
         ) {
           data.append(key, formData.value[key][0]);
@@ -270,6 +271,7 @@ export default {
         else if (
             key === "image_file" &&
             formData.value[key] !== null &&
+            formData.value[key] !== undefined &&
             formData.value[key].length > 0
         ) {
           data.append(key, formData.value[key][0]);
