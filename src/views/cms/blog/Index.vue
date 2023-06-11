@@ -60,7 +60,11 @@
         </template>
 
         <template v-slot:blog_category="{ row: item }">
-          {{ item.category }}
+          <ul v-if="item.categories.length > 0">
+            <li v-for="(category, index) in item.categories" :key="index">
+              {{ category.title }}
+            </li>
+          </ul>
         </template>
 
         <template v-slot:status="{ row: item }">
@@ -234,6 +238,7 @@ export default defineComponent({
       getAllBlog();
       getAllBlogCategories();
       instance.value = getCurrentInstance();
+      instance.value.parent.parent.parent.refs["toolBar"].resetAll();
       instance.value.parent.parent.parent.refs["toolBar"].getTitleAndFields(
         "blog",
         fields,

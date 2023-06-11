@@ -82,7 +82,6 @@ class ToggleComponent {
 
     // Trigger "before.toggle" event
     EventHandlerUtil.trigger(this.element, "kt.toggle.changed");
-    console.log("toggle after", EventHandlerUtil.store);
     return this;
   };
 

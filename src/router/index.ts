@@ -97,12 +97,12 @@ const routes: Array<RouteRecordRaw> = [
         },
       },
       {
-        path: "popup",
-        name: "popup",
-        component: () => import("@/views/cms/popup/Index.vue"),
+        path: "event",
+        name: "event",
+        component: () => import("@/views/cms/event/Index.vue"),
         meta: {
-          pageTitle: "Popup",
-          breadcrumbs: ["Popup"],
+          pageTitle: "Event",
+          breadcrumbs: ["Event"],
         },
       },
     ],

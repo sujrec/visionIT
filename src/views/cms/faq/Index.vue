@@ -183,7 +183,7 @@ export default defineComponent({
     }
 
     function create(item) {
-      faq.create(item).then((response) => {
+      faq.store(item).then((response) => {
         if (response.data.status == "OK") {
           closeDialog();
           getAllFaq();

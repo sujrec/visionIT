@@ -122,7 +122,7 @@
               prepend-inner-icon="mdi-file"
             ></v-file-input>
             <span class="text-danger" v-if="sizeExceed"
-              >Please upload a file upto 20MB</span
+              >Please upload a file upto 2MB</span
             >
           </div>
           <div

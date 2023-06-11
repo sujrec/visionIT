@@ -1230,6 +1230,11 @@
   "resolved" "https://registry.npmjs.org/buffer-from/-/buffer-from-1.1.2.tgz"
   "version" "1.1.2"
 
+"calendar-data-generate@^1.0.3":
+  "integrity" "sha512-B5Gzp1Z+KASQX+LdUNb5fjFvv2ONhLet4vGV6wJbvw0fFSPPW/vbundamN6vJ6RZEghiR8n09vsKLMX+f5sFpQ=="
+  "resolved" "https://registry.npmjs.org/calendar-data-generate/-/calendar-data-generate-1.0.3.tgz"
+  "version" "1.0.3"
+
 "call-bind@^1.0.0", "call-bind@^1.0.2":
   "integrity" "sha512-7O+FbCihrB5WGbFYesctwmTKae6rOiIzmz1icreWJ+0aA7LJfuqhEso2T9ncpcFtzMQtzXf2QGGueWJGTYsqrA=="
   "resolved" "https://registry.npmjs.org/call-bind/-/call-bind-1.0.2.tgz"
@@ -3423,7 +3428,7 @@
     "@volar/vue-language-core" "1.0.24"
     "@volar/vue-typescript" "1.0.24"
 
-"vue@^2.0.0 || >=3.0.0", "vue@^2.6 || ^3.0.0", "vue@^2.6.14 || ^3.2.0", "vue@^3", "vue@^3.0.0", "vue@^3.0.0 || ^2.0.0", "vue@^3.0.0-0 || ^2.6.0", "vue@^3.0.11", "vue@^3.2.0", "vue@^3.2.25", "vue@^3.2.41", "vue@> 3.0.0", "vue@3.2.45":
+"vue@^2.0.0 || >=3.0.0", "vue@^2.6 || ^3.0.0", "vue@^2.6.14 || ^3.2.0", "vue@^3", "vue@^3.0.0", "vue@^3.0.0 || ^2.0.0", "vue@^3.0.0-0 || ^2.6.0", "vue@^3.0.11", "vue@^3.2.0", "vue@^3.2.1", "vue@^3.2.25", "vue@^3.2.41", "vue@> 3.0.0", "vue@3.2.45":
   "integrity" "sha512-9Nx/Mg2b2xWlXykmCwiTUCWHbWIj53bnkizBxKai1g61f2Xit700A1ljowpTIM11e3uipOeiPcSqnmBg6gyiaA=="
   "resolved" "https://registry.npmjs.org/vue/-/vue-3.2.45.tgz"
   "version" "3.2.45"
@@ -3438,6 +3443,13 @@
   "integrity" "sha512-96qP8JDqB9vwU7bkG5nVU+E0UGQn7yYQVqUUCLQMYWDuQyu2vE77H/UFZ1yI+hwzlSTBKT9BqnNG8JsFegB3eg=="
   "resolved" "https://registry.npmjs.org/vue3-apexcharts/-/vue3-apexcharts-1.4.1.tgz"
   "version" "1.4.1"
+
+"vue3-datepicker-ui@^3.1.1-patch-1":
+  "integrity" "sha512-yQLssxfwWr+VvQY6qG3ttIu9E9dLfPCVBhU3WNHZ3PmDXZ5Vv8gRWbUYejT862wF5IiPZGe3e4sWiESygnVHGg=="
+  "resolved" "https://registry.npmjs.org/vue3-datepicker-ui/-/vue3-datepicker-ui-3.1.1-patch-1.tgz"
+  "version" "3.1.1-patch-1"
+  dependencies:
+    "calendar-data-generate" "^1.0.3"
 
 "vuetify@^3.3.2":
   "integrity" "sha512-m/R42di8FlyMaoktUe6k8JbF+A0vbJMpjQrZK7nH1ptK8VinVVQcaw+9m94wlO74IMR+LubxLh5t9I2ZtVCvjw=="

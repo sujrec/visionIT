@@ -65,6 +65,30 @@
                 </v-text-field>
 
                 <v-text-field
+                  v-else-if="field.field_type === 'date'"
+                  v-model="formData[key]"
+                  type="date"
+                  variant="outlined"
+                  dense
+                >
+                  <template v-slot:label>
+                    {{ field.label }} <span class="text-danger">*</span>
+                  </template>
+                </v-text-field>
+
+                <v-text-field
+                  v-else-if="field.field_type === 'time'"
+                  v-model="formData[key]"
+                  type="time"
+                  variant="outlined"
+                  dense
+                >
+                  <template v-slot:label>
+                    {{ field.label }} <span class="text-danger">*</span>
+                  </template>
+                </v-text-field>
+
+                <v-text-field
                   v-else-if="field.field_type === 'password'"
                   v-model="formData[key]"
                   type="password"
@@ -181,7 +205,6 @@ export default {
       formData.value = tempObj;
 
       eventName.value = "create-or-update-" + title.value.replace(" ", "-");
-      console.log(eventName.value);
     }
 
     function resetForm() {
@@ -244,10 +267,17 @@ export default {
         ) {
           data.append(key, formData.value[key][0]);
         }
-        if (key === "is_active" && formData.value[key] === true) {
+        else if (
+            key === "image_file" &&
+            formData.value[key] !== null &&
+            formData.value[key].length > 0
+        ) {
+          data.append(key, formData.value[key][0]);
+        }
+        else if (key === "is_active" && formData.value[key] === true) {
           data.append(key, formData.value[key] ? 1 : 0);
         }
-        if (key !== "file" && key !== "is_active") {
+        else if (key !== "image_file" && key !== "file" && key !== "is_active") {
           data.append(key, formData.value[key]);
         }
       }
