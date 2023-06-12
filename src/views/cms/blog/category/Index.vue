@@ -84,7 +84,7 @@ import BlogCategoryService from "@/core/services/cms/blog/category/BlogCategoryS
 const blogCategory = new BlogCategoryService();
 
 export default defineComponent({
-  name: "multiple-category",
+  name: "blog-category",
   components: {
     Datatable,
   },

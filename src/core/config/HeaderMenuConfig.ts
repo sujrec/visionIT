@@ -41,6 +41,12 @@ const HeaderMenuConfig: Array<HeaderMenuConfig> = [
         keenthemesIcon: "element-11",
         fontawesomeIcon: "fas fa-calendar",
       },
+      {
+        heading: "Team",
+        route: "team",
+        keenthemesIcon: "element-11",
+        fontawesomeIcon: "fas fa-users",
+      },
     ],
   },
 ];

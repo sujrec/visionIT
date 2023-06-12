@@ -76,6 +76,8 @@ export default defineComponent({
 
     const is_form_data = ref(false);
 
+    const generalDialog = ref();
+
     function resetAll() {
       btnTitle.value = null;
       routeName.value = "";
@@ -117,12 +119,11 @@ export default defineComponent({
       }
     }
 
-    const generalDialog = ref();
-
     function openDialog() {
       if (isRouter.value) {
         router.push({ name: isRouter.value });
       } else {
+        createOrUpdateData();
         generalDialog.value.openDialog(
           dataFields.value,
           btnTitle.value,
@@ -132,21 +133,25 @@ export default defineComponent({
       }
     }
 
-    function editDialog(id, item) {
+    function createOrUpdateData(item = null) {
       for (let key in dataFields.value) {
         if (key == "password") {
           delete dataFields.value[key];
         } else {
           let fields = dataFields.value[key];
-          if (key == "file") {
+          if (fields[0].field_type === "file") {
             fields[0][key] = [];
-          } else if (key == "is_active") {
+          } else if (fields[0].field_type === "switch") {
             fields[0][key] = !!fields[0][key];
           } else {
-            fields[0][key] = item[key];
+            fields[0][key] = item ? item[key] : "";
           }
         }
       }
+    }
+
+    function editDialog(id, item) {
+      createOrUpdateData(item);
       generalDialog.value.openDialog(
         dataFields.value,
         btnTitle.value,
