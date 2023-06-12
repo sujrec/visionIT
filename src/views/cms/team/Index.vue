@@ -65,6 +65,15 @@
 
         <template v-slot:actions="{ row: item }">
           <a
+            @click="addTeamMember(item.id)"
+            class="btn btn-sm btn-light btn-active-light-primary"
+            data-kt-menu-trigger="click"
+            data-kt-menu-placement="bottom-end"
+            data-kt-menu-flip="top-end"
+          >
+            <i class="fa-solid fa-add"></i>
+          </a>
+          <a
             @click="editTeam(item.id, item)"
             class="btn btn-sm btn-light btn-active-light-primary"
             data-kt-menu-trigger="click"
@@ -92,6 +101,7 @@ import type { Sort } from "@/components/kt-datatable/table-partials/models";
 import arraySort from "array-sort";
 import event from "@/core/helpers/event";
 import TeamService from "@/core/services/cms/team/TeamService";
+import { useRouter } from "vue-router";
 
 const team = new TeamService();
 
@@ -176,7 +186,7 @@ export default defineComponent({
 
     const instance = ref();
 
-    function searchTeam() {}
+    const router = useRouter();
 
     const selectedIds = ref<Array<number>>([]);
 
@@ -201,6 +211,14 @@ export default defineComponent({
         }
       });
     });
+
+    function addTeamMember(id) {
+      router.push({ name: "team-member", params: { teamId: id } });
+    }
+
+    function searchTeam() {
+      getAllTeam();
+    }
 
     function getAllTeam() {
       team.paginate(search.value).then((response) => {
@@ -271,6 +289,7 @@ export default defineComponent({
       sort,
       onItemSelect,
       editTeam,
+      addTeamMember,
     };
   },
 });

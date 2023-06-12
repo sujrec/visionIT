@@ -22,7 +22,7 @@
               color="blue"
               size="large"
               rounded
-              @click="searchEvent"
+              @click="searchTeamMember"
               >Search</v-btn
             >
           </v-col>
@@ -32,29 +32,27 @@
       <Datatable
         @on-sort="sort"
         @on-items-select="onItemSelect"
-        :data="events"
+        :data="teamMembers"
         :header="tableHeader"
         :enable-items-per-page-dropdown="true"
         :checkbox-enabled="true"
         checkbox-label="id"
       >
-        <template v-slot:title="{ row: item }">
+        <template v-slot:full_name="{ row: item }">
           <a
-            @click="editEvent(item.id, item)"
+            @click="editTeamMember(item.id, item)"
             class="text-gray-600 text-hover-primary mb-1"
           >
-            {{ item.title }}
+            {{ item.full_name }}
           </a>
         </template>
 
-        <template v-slot:location="{ row: item }">
-          {{ item.location }}
+        <template v-slot:job_position="{ row: item }">
+          {{ item.job_position }}
         </template>
 
-        <template v-slot:date_info="{ row: item }">
-          <b>Event time: </b>{{ item.event_time }} <br />
-          <b>Start date: </b>{{ item.start_date }} <br />
-          <b>End date: </b>{{ item.end_date }}
+        <template v-slot:position="{ row: item }">
+          {{ item.position }}
         </template>
 
         <template v-slot:status="{ row: item }">
@@ -63,7 +61,7 @@
 
         <template v-slot:actions="{ row: item }">
           <a
-            @click="editEvent(item.id, item)"
+            @click="editTeamMember(item.id, item)"
             class="btn btn-sm btn-light btn-active-light-primary"
             data-kt-menu-trigger="click"
             data-kt-menu-placement="bottom-end"
@@ -89,61 +87,40 @@ import Datatable from "@/components/kt-datatable/KTDataTable.vue";
 import type { Sort } from "@/components/kt-datatable/table-partials/models";
 import arraySort from "array-sort";
 import event from "@/core/helpers/event";
-import EventService from "@/core/services/cms/event/EventService";
+import TeamService from "@/core/services/cms/team/TeamService";
+import TeamMemberService from "@/core/services/cms/team/member/TeamMemberService";
+import { useRoute } from "vue-router";
 
-const eventService = new EventService();
+const teamService = new TeamService();
+const teamMember = new TeamMemberService();
 
 export default defineComponent({
-  name: "cms-event",
+  name: "cms-team-member",
   components: {
     Datatable,
   },
   setup() {
     const fields = reactive({
-      title: [
+      full_name: [
         {
-          title: "",
-          md: 6,
-          label: "Title",
+          full_name: "",
+          md: 12,
+          label: "Full name",
         },
       ],
       image_file: [
         {
           image_file: [],
-          md: 6,
+          md: 12,
           label: "Image",
           field_type: "file",
         },
       ],
-      location: [
+      job_position: [
         {
-          location: "",
-          md: 6,
-          label: "Location",
-        },
-      ],
-      start_date: [
-        {
-          start_date: "",
-          md: 6,
-          label: "Start date",
-          field_type: "date",
-        },
-      ],
-      end_date: [
-        {
-          end_date: "",
-          md: 6,
-          label: "End date",
-          field_type: "date",
-        },
-      ],
-      event_time: [
-        {
-          event_time: "",
-          md: 6,
-          label: "Event time",
-          field_type: "time",
+          job_position: "",
+          md: 12,
+          label: "Job position",
         },
       ],
       description: [
@@ -166,18 +143,18 @@ export default defineComponent({
 
     const tableHeader = ref([
       {
-        columnName: "Title",
-        columnLabel: "title",
+        columnName: "Full name",
+        columnLabel: "full_name",
         sortEnabled: true,
       },
       {
-        columnName: "Location",
-        columnLabel: "location",
+        columnName: "Job position",
+        columnLabel: "job_position",
         sortEnabled: true,
       },
       {
-        columnName: "Date info",
-        columnLabel: "date_info",
+        columnName: "Position",
+        columnLabel: "position",
         sortEnabled: true,
       },
       {
@@ -194,57 +171,28 @@ export default defineComponent({
 
     const instance = ref();
 
-    function searchEvent() {
-      getAllEvent();
-    }
+    const route = useRoute();
+
+    const id = route.params.teamId;
+
+    const team = ref();
 
     const selectedIds = ref<Array<number>>([]);
 
-    const events = ref([]);
+    const teamMembers = ref([]);
 
     const search = ref<Object>({});
 
-    function getAllEvent() {
-      eventService.paginate(search.value).then((response) => {
-        events.value = response.data.data;
-      });
-    }
-
-    function editEvent(id, item) {
-      instance.value.parent.parent.parent.refs["toolBar"].editDialog(id, item);
-    }
-
-    function create(item) {
-      eventService.store(item).then((response) => {
-        if (response.data.status == "OK") {
-          closeDialog();
-          getAllEvent();
-        }
-      });
-    }
-
-    function edit(id, item) {
-      eventService.update(id, item).then((response) => {
-        if (response.data.status == "OK") {
-          closeDialog();
-          getAllEvent();
-        }
-      });
-    }
-
-    function closeDialog() {
-      instance.value.parent.parent.parent.refs["toolBar"].closeDialog();
-    }
-
     onMounted(() => {
-      getAllEvent();
+      getTeam();
+      getAllTeamMember();
       instance.value = getCurrentInstance();
       instance.value.parent.parent.parent.refs["toolBar"].getTitleAndFields(
-        "event",
+        "team member",
         fields,
         true
       );
-      event.on("create-or-update-event", (data) => {
+      event.on("create-or-update-team-member", (data) => {
         if (data.id) {
           edit(data.id, data.fData);
         } else {
@@ -253,17 +201,62 @@ export default defineComponent({
       });
     });
 
-    const deleteFewEvents = () => {
+    function searchTeamMember() {
+      getAllTeamMember();
+    }
+
+    function getAllTeamMember() {
+      teamMember.paginate(search.value).then((response) => {
+        teamMembers.value = response.data.data;
+      });
+    }
+
+    function getTeam() {
+      teamService.show(id).then((response) => {
+        team.value = response.data.team;
+        instance.value.parent.parent.parent.refs["toolBar"].getPageTitle(
+          team.value.title
+        );
+      });
+    }
+
+    function editTeamMember(id, item) {
+      instance.value.parent.parent.parent.refs["toolBar"].editDialog(id, item);
+    }
+
+    function create(item) {
+      teamMember.store(item).then((response) => {
+        if (response.data.status == "OK") {
+          closeDialog();
+          getAllTeamMember();
+        }
+      });
+    }
+
+    function edit(id, item) {
+      teamMember.update(id, item).then((response) => {
+        if (response.data.status == "OK") {
+          closeDialog();
+          getAllTeamMember();
+        }
+      });
+    }
+
+    function closeDialog() {
+      instance.value.parent.parent.parent.refs["toolBar"].closeDialog();
+    }
+
+    const deleteFewTeamMembers = () => {
       selectedIds.value.forEach((item) => {
-        deleteEvent(item);
+        deleteTeamMember(item);
       });
       selectedIds.value.length = 0;
     };
 
-    const deleteEvent = (id: number) => {
-      for (let i = 0; i < events.value.length; i++) {
-        if (events.value[i] === id) {
-          events.value.splice(i, 1);
+    const deleteTeamMember = (id: number) => {
+      for (let i = 0; i < teamMembers.value.length; i++) {
+        if (teamMembers.value[i] === id) {
+          teamMembers.value.splice(i, 1);
         }
       }
     };
@@ -271,7 +264,7 @@ export default defineComponent({
     const sort = (sort: Sort) => {
       const reverse: boolean = sort.order === "asc";
       if (sort.label) {
-        arraySort(events.value, sort.label, { reverse });
+        arraySort(teamMembers.value, sort.label, { reverse });
       }
     };
 
@@ -280,16 +273,16 @@ export default defineComponent({
     };
 
     return {
-      events,
-      tableHeader,
-      deleteEvent,
-      search,
-      searchEvent,
-      selectedIds,
-      deleteFewEvents,
       sort,
+      search,
+      teamMembers,
+      tableHeader,
+      deleteTeamMember,
+      searchTeamMember,
+      selectedIds,
+      deleteFewTeamMembers,
       onItemSelect,
-      editEvent,
+      editTeamMember,
     };
   },
 });

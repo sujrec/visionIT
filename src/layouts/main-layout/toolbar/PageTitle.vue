@@ -9,7 +9,7 @@
       <h1
         class="page-heading d-flex text-dark fw-bold fs-3 flex-column justify-content-center my-0"
       >
-        {{ pageTitle }}
+        {{ newPageTitle || "" }} {{ pageTitle }}
       </h1>
       <!--end::Title-->
 
@@ -37,7 +37,9 @@
           </li>
           <!--end::Item-->
           <!--begin::Item-->
-          <li class="breadcrumb-item text-muted">{{ item }}</li>
+          <li class="breadcrumb-item text-muted">
+            {{ newPageTitle || "" }} {{ item }}
+          </li>
           <!--end::Item-->
         </template>
       </ul>
@@ -59,6 +61,7 @@ import { useRoute } from "vue-router";
 
 export default defineComponent({
   name: "layout-page-title",
+  props: ["newPageTitle"],
   components: {},
   setup() {
     const route = useRoute();

@@ -10,7 +10,7 @@
         'container-xxl': !toolbarWidthFluid,
       }"
     >
-      <KTPageTitle />
+      <KTPageTitle :new-page-title="newPageTitle" />
       <!--begin::Actions-->
       <div class="d-flex align-items-center gap-2 gap-lg-3">
         <!--begin::Secondary button-->
@@ -76,6 +76,8 @@ export default defineComponent({
 
     const is_form_data = ref(false);
 
+    const newPageTitle = ref();
+
     const generalDialog = ref();
 
     function resetAll() {
@@ -88,6 +90,10 @@ export default defineComponent({
       routeParams.value = null;
     }
 
+    function getPageTitle(pageTitle = null) {
+      newPageTitle.value = pageTitle;
+    }
+
     function getTitleAndFields(
       buttonTitle,
       fields,
@@ -98,6 +104,10 @@ export default defineComponent({
       dataFields.value = fields;
       is_form_data.value = isFormData;
       isRouter.value = urlRouter;
+      newPageTitle.value = null;
+      secondBtn.value = null;
+      routeName.value = "";
+      routeParams.value = null;
     }
 
     function getSecondTitleAndRoute(btnTitle, routerName, routerParams = null) {
@@ -182,6 +192,8 @@ export default defineComponent({
       getSecondTitleAndRoute,
       editDialog,
       resetAll,
+      getPageTitle,
+      newPageTitle,
     };
   },
 });

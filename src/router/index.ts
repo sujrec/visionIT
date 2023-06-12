@@ -115,9 +115,9 @@ const routes: Array<RouteRecordRaw> = [
         },
       },
       {
-        path: "team-member",
+        path: "team-member/:teamId",
         name: "team-member",
-        component: () => import("@/views/cms/event/Index.vue"),
+        component: () => import("@/views/cms/team/member/Index.vue"),
         meta: {
           pageTitle: "Team Member",
           breadcrumbs: ["Team Member"],
