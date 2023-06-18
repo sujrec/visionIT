@@ -54,6 +54,10 @@ export const useAuthStore = defineStore("auth", () => {
     ApiService.get("admin/logout")
       .then(() => {
         purgeAuth();
+        setTimeout(() => {
+          window.location.href = window.location.origin + "/#/login";
+          window.location.reload();
+        }, 1000);
       })
       .catch(({ response }) => {
         setError(response.data.errors);

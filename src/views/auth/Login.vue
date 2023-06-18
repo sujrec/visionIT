@@ -174,9 +174,6 @@ export default defineComponent({
     //Form submit function
     const onSubmitLogin = async (values: any) => {
       values = values as User;
-      // Clear existing errors
-      store.purgeAuth();
-
       if (submitButton.value) {
         // eslint-disable-next-line
         submitButton.value!.disabled = true;

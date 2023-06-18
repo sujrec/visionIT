@@ -302,13 +302,11 @@ import { getAssetPath } from "@/core/helpers/assets";
 import { computed, defineComponent } from "vue";
 import { useI18n } from "vue-i18n";
 import { useAuthStore } from "@/stores/auth";
-import { useRouter } from "vue-router";
 
 export default defineComponent({
   name: "kt-user-menu",
   components: {},
   setup() {
-    const router = useRouter();
     const i18n = useI18n();
     const store = useAuthStore();
 
@@ -341,7 +339,6 @@ export default defineComponent({
 
     const signOut = () => {
       store.logout();
-      router.push({ name: "login" });
     };
 
     const setLang = (lang: string) => {
