@@ -47,6 +47,30 @@ const HeaderMenuConfig: Array<HeaderMenuConfig> = [
         keenthemesIcon: "element-11",
         fontawesomeIcon: "fas fa-users",
       },
+      {
+        heading: "Popup",
+        route: "popup",
+        keenthemesIcon: "element-11",
+        fontawesomeIcon: "fas fa-arrow-up-right-from-square",
+      },
+    ],
+  },
+  {
+    heading: "Setting",
+    route: "/",
+    pages: [
+      {
+        heading: "Site Setting",
+        route: "site-setting",
+        keenthemesIcon: "element-11",
+        fontawesomeIcon: "fas fa-gear",
+      },
+      {
+        heading: "Email Template",
+        route: "email-template",
+        keenthemesIcon: "element-11",
+        fontawesomeIcon: "fas fa-envelope",
+      },
     ],
   },
 ];

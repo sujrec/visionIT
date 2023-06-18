@@ -20,7 +20,7 @@ class Event {
     }
   }
 
-  emit(eventName, data) {
+  emit(eventName, data = null) {
     if (this.event[eventName]) {
       this.event[eventName].forEach(function (fn) {
         fn(data);

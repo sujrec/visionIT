@@ -37,5 +37,4 @@ export default class TeamMemberService {
     const url = `${this.#api}/${id}`;
     return apiService.delete(url);
   }
-
 }

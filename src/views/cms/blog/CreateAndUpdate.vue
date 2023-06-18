@@ -206,8 +206,6 @@ export default defineComponent({
 
     const categories = ref([]);
 
-    const albums = ref([]);
-
     const blog_content_types = ref([
       { value: "video", title: "Video Blog" },
       { value: "text", title: "Text Blog" },
@@ -247,7 +245,6 @@ export default defineComponent({
 
     onMounted(() => {
       getAllBlogCategories();
-      getAllAlbums();
       instance.value = getCurrentInstance();
       instance.value.parent.parent.parent.refs["toolBar"].resetAll();
       if (id.value) {
@@ -269,8 +266,6 @@ export default defineComponent({
         categories.value = response.data.data;
       });
     }
-
-    function getAllAlbums() {}
 
     function checkSize(file) {
       let size = file.target.files[0].size / 1024 / 1024;
@@ -356,7 +351,6 @@ export default defineComponent({
       id,
       blog,
       editor,
-      albums,
       loading,
       getBlog,
       categories,

@@ -88,13 +88,7 @@
 </template>
 
 <script lang="ts">
-import {
-  defineComponent,
-  getCurrentInstance,
-  onMounted,
-  reactive,
-  ref,
-} from "vue";
+import { defineComponent, getCurrentInstance, onMounted, ref } from "vue";
 import Datatable from "@/components/kt-datatable/KTDataTable.vue";
 import type { Sort } from "@/components/kt-datatable/table-partials/models";
 import arraySort from "array-sort";
@@ -111,94 +105,6 @@ export default defineComponent({
   },
   setup() {
     const router = useRouter();
-
-    const fields = reactive({
-      title: [
-        {
-          title: "",
-          md: 6,
-          label: "Title",
-        },
-      ],
-      category_id: [
-        {
-          category_id: "",
-          md: 6,
-          label: "Blog category",
-          field_type: "select",
-          items: [],
-        },
-      ],
-      author_name: [
-        {
-          author_name: [],
-          md: 6,
-          label: "Author name",
-        },
-      ],
-      author_file: [
-        {
-          author_file: [],
-          md: 6,
-          label: "Author Image",
-          field_type: "file",
-        },
-      ],
-      video_url: [
-        {
-          video_url: "",
-          md: 6,
-          label: "Vide Url",
-        },
-      ],
-      seo_title: [
-        {
-          seo_title: "",
-          md: 6,
-          label: "Author name",
-        },
-      ],
-      seo_keyword: [
-        {
-          seo_title: [],
-          md: 6,
-          label: "Author name",
-          field_type: "select",
-        },
-      ],
-      seo_description: [
-        {
-          description: "",
-          md: 12,
-          label: "Description",
-          field_type: "ckeditor",
-        },
-      ],
-      description: [
-        {
-          description: "",
-          md: 12,
-          label: "Description",
-          field_type: "ckeditor",
-        },
-      ],
-      is_featured: [
-        {
-          is_featured: true,
-          md: 6,
-          label: "Is Feature",
-          field_type: "switch",
-        },
-      ],
-      is_active: [
-        {
-          is_active: true,
-          md: 6,
-          label: "Status",
-          field_type: "switch",
-        },
-      ],
-    });
 
     const tableHeader = ref([
       {
@@ -240,7 +146,7 @@ export default defineComponent({
       instance.value.parent.parent.parent.refs["toolBar"].resetAll();
       instance.value.parent.parent.parent.refs["toolBar"].getTitleAndFields(
         "blog",
-        fields,
+        null,
         true,
         "blog-create"
       );
@@ -256,9 +162,6 @@ export default defineComponent({
     function getAllBlogCategories() {
       blogCategory.getAllActive().then((response) => {
         blogCategories.value = response.data.data;
-        if (fields && fields.category_id) {
-          fields.category_id["items"] = blogCategories.value;
-        }
       });
     }
 

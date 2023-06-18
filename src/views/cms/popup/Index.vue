@@ -31,7 +31,7 @@
               color="blue"
               size="large"
               rounded
-              @click="searchFaq"
+              @click="searchPopup"
               >Search</v-btn
             >
           </v-col>
@@ -41,7 +41,7 @@
       <Datatable
         @on-sort="sort"
         @on-items-select="onItemSelect"
-        :data="faqs"
+        :data="popups"
         :header="tableHeader"
         :enable-items-per-page-dropdown="true"
         :checkbox-enabled="true"
@@ -49,15 +49,15 @@
       >
         <template v-slot:title="{ row: item }">
           <a
-            @click="editFaq(item.id, item)"
+            @click="editPopup(item)"
             class="text-gray-600 text-hover-primary mb-1"
           >
             {{ item.title }}
           </a>
         </template>
 
-        <template v-slot:faq_category="{ row: item }">
-          {{ item.faq_category }}
+        <template v-slot:type="{ row: item }">
+          {{ item.type }}
         </template>
 
         <template v-slot:status="{ row: item }">
@@ -66,7 +66,7 @@
 
         <template v-slot:actions="{ row: item }">
           <a
-            @click="editFaq(item.id, item)"
+            @click="editPopup(item)"
             class="btn btn-sm btn-light btn-active-light-primary"
             data-kt-menu-trigger="click"
             data-kt-menu-placement="bottom-end"
@@ -77,84 +77,40 @@
         </template>
       </Datatable>
     </div>
+
+    <popup-create-and-update
+      ref="singleDialog"
+      @refresh="getAllPopup()"
+    ></popup-create-and-update>
   </div>
 </template>
 
 <script lang="ts">
-import {
-  defineComponent,
-  getCurrentInstance,
-  onMounted,
-  reactive,
-  ref,
-} from "vue";
+import { defineComponent, getCurrentInstance, onMounted, ref } from "vue";
 import Datatable from "@/components/kt-datatable/KTDataTable.vue";
 import type { Sort } from "@/components/kt-datatable/table-partials/models";
 import arraySort from "array-sort";
+import PopupService from "@/core/services/cms/popup/PopupService";
+import PopupCreateAndUpdate from "@/views/cms/popup/CreateAndUpdate.vue";
 import event from "@/core/helpers/event";
-import FaqService from "@/core/services/cms/faq/FaqService";
-import FaqCategoryService from "@/core/services/cms/faq/category/FaqCategoryService";
 
-const faq = new FaqService();
-const faqCategory = new FaqCategoryService();
+const popup = new PopupService();
 export default defineComponent({
-  name: "cms-faq",
+  name: "cms-popup",
   components: {
+    PopupCreateAndUpdate,
     Datatable,
   },
   setup() {
-    const fields = reactive({
-      title: [
-        {
-          title: "",
-          md: 12,
-          label: "Title",
-        },
-      ],
-      link_url: [
-        {
-          link_url: "",
-          md: 12,
-          label: "Link URL",
-        },
-      ],
-      image: [
-        {
-          link_url: "",
-          md: 12,
-          label: "Link URL",
-        },
-      ],
-      type: [
-        {
-          type: "",
-          md: 12,
-          label: "Type",
-          field_type: "select",
-          items: [
-            { name: "Image", value: "image" },
-            { name: "Text", value: "text" },
-            { name: "Both", value: "both" },
-          ],
-        },
-      ],
-      description: [
-        {
-          description: "",
-          md: 12,
-          label: "Description",
-          field_type: "ckeditor",
-        },
-      ],
-      is_active: [
-        {
-          is_active: true,
-          md: 12,
-          label: "Status",
-          field_type: "switch",
-        },
-      ],
-    });
+    const singleDialog = ref();
+
+    const instance = ref();
+
+    const selectedIds = ref<Array<number>>([]);
+
+    const popups = ref([]);
+
+    const search = ref<Object>({});
 
     const tableHeader = ref([
       {
@@ -163,8 +119,8 @@ export default defineComponent({
         sortEnabled: true,
       },
       {
-        columnName: "Category",
-        columnLabel: "faq_category",
+        columnName: "Type",
+        columnLabel: "type",
         sortEnabled: true,
       },
       {
@@ -179,90 +135,48 @@ export default defineComponent({
       },
     ]);
 
-    const instance = ref();
-
-    function searchFaq() {}
-
-    const selectedIds = ref<Array<number>>([]);
-
-    const faqs = ref([]);
-
-    const search = ref<Object>({});
-
-    const faqCategories = ref<Object>({});
-
-    function getAllFaqCategories() {
-      faqCategory.getParent().then((response) => {
-        faqCategories.value = response.data.data;
-        if (fields && fields.faq_category_id) {
-          fields.faq_category_id["items"] = faqCategories.value;
-        }
-      });
-    }
-    function getAllFaq() {
-      faq.paginate(search.value).then((response) => {
-        faqs.value = response.data.data;
-      });
-    }
-
-    function editFaq(id, item) {
-      instance.value.parent.parent.parent.refs["toolBar"].editDialog(id, item);
-    }
-
-    function create(item) {
-      faq.create(item).then((response) => {
-        if (response.data.status == "OK") {
-          closeDialog();
-          getAllFaq();
-        }
-      });
-    }
-
-    function edit(id, item) {
-      faq.update(id, item).then((response) => {
-        if (response.data.status == "OK") {
-          closeDialog();
-          getAllFaq();
-        }
-      });
-    }
-
-    function closeDialog() {
-      instance.value.parent.parent.parent.refs["toolBar"].closeDialog();
-    }
-
     onMounted(() => {
-      getAllFaq();
-      getAllFaqCategories();
+      getAllPopup();
       instance.value = getCurrentInstance();
+      instance.value.parent.parent.parent.refs["toolBar"].resetAll();
+      instance.value.parent.parent.parent.refs["toolBar"].getSingleDialog(
+        singleDialog.value
+      );
       instance.value.parent.parent.parent.refs["toolBar"].getTitleAndFields(
-        "faq",
-        fields,
+        "popup",
+        null,
         true
       );
-      instance.value.parent.parent.parent.refs[
-        "toolBar"
-      ].getSecondTitleAndRoute("Category", "faq-category");
-      event.on("create-or-update", (data) => {
-        if (data.id) {
-          edit(data.id, data.fData);
-        } else {
-          create(data.fData);
-        }
+      event.on("refresh-popup", () => {
+        getAllPopup();
       });
     });
 
-    const deleteFewCustomers = () => {
+    function searchPopup() {
+      getAllPopup();
+    }
+
+    function editPopup(item) {
+      singleDialog.value.editDialog(item);
+    }
+
+    function getAllPopup() {
+      popup.paginate(search.value).then((response) => {
+        popups.value = response.data.data;
+      });
+    }
+
+    const deleteFewPopup = () => {
       selectedIds.value.forEach((item) => {
-        deleteCustomer(item);
+        deletePopup(item);
       });
       selectedIds.value.length = 0;
     };
 
-    const deleteCustomer = (id: number) => {
-      for (let i = 0; i < faqs.value.length; i++) {
-        if (faqs.value[i] === id) {
-          faqs.value.splice(i, 1);
+    const deletePopup = (id: number) => {
+      for (let i = 0; i < popups.value.length; i++) {
+        if (popups.value[i] === id) {
+          popups.value.splice(i, 1);
         }
       }
     };
@@ -270,7 +184,7 @@ export default defineComponent({
     const sort = (sort: Sort) => {
       const reverse: boolean = sort.order === "asc";
       if (sort.label) {
-        arraySort(faqs.value, sort.label, { reverse });
+        arraySort(popups.value, sort.label, { reverse });
       }
     };
 
@@ -279,17 +193,18 @@ export default defineComponent({
     };
 
     return {
-      faqs,
-      faqCategories,
+      popups,
+      singleDialog,
       tableHeader,
-      deleteCustomer,
+      deletePopup,
       search,
-      searchFaq,
+      searchPopup,
       selectedIds,
-      deleteFewCustomers,
+      deleteFewPopup,
       sort,
       onItemSelect,
-      editFaq,
+      editPopup,
+      getAllPopup,
     };
   },
 });

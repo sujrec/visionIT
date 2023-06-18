@@ -123,6 +123,51 @@ const routes: Array<RouteRecordRaw> = [
           breadcrumbs: ["Team Member"],
         },
       },
+      {
+        path: "popup",
+        name: "popup",
+        component: () => import("@/views/cms/popup/Index.vue"),
+        meta: {
+          pageTitle: "Popup",
+          breadcrumbs: ["Popup"],
+        },
+      },
+      {
+        path: "popup/create",
+        name: "popup-create",
+        component: () => import("@/views/cms/blog/CreateAndUpdate.vue"),
+        meta: {
+          pageTitle: "Add popup",
+          breadcrumbs: ["Add popup"],
+        },
+      },
+      {
+        path: "popup/:id/edit",
+        name: "popup-edit",
+        component: () => import("@/views/cms/blog/CreateAndUpdate.vue"),
+        meta: {
+          pageTitle: "Edit popup",
+          breadcrumbs: ["Edit popup"],
+        },
+      },
+      {
+        path: "site-setting",
+        name: "site-setting",
+        component: () => import("@/views/cms/team/member/Index.vue"),
+        meta: {
+          pageTitle: "Site Setting",
+          breadcrumbs: ["Site Setting"],
+        },
+      },
+      {
+        path: "email-template",
+        name: "email-template",
+        component: () => import("@/views/cms/team/member/Index.vue"),
+        meta: {
+          pageTitle: "Email Template",
+          breadcrumbs: ["Email Template"],
+        },
+      },
     ],
   },
   {

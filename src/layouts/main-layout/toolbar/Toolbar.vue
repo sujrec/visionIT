@@ -80,6 +80,8 @@ export default defineComponent({
 
     const generalDialog = ref();
 
+    const singleDialog = ref();
+
     function resetAll() {
       btnTitle.value = null;
       routeName.value = "";
@@ -88,6 +90,7 @@ export default defineComponent({
       is_form_data.value = false;
       isRouter.value = null;
       routeParams.value = null;
+      singleDialog.value = ref();
     }
 
     function getPageTitle(pageTitle = null) {
@@ -116,6 +119,10 @@ export default defineComponent({
       routeParams.value = routerParams;
     }
 
+    function getSingleDialog(dialog) {
+      singleDialog.value = dialog;
+    }
+
     function goTo() {
       if (routeParams.value) {
         router.push({
@@ -132,6 +139,8 @@ export default defineComponent({
     function openDialog() {
       if (isRouter.value) {
         router.push({ name: isRouter.value });
+      } else if (dataFields.value == null) {
+        singleDialog.value.createDialog();
       } else {
         createOrUpdateData();
         generalDialog.value.openDialog(
@@ -194,6 +203,7 @@ export default defineComponent({
       resetAll,
       getPageTitle,
       newPageTitle,
+      getSingleDialog,
     };
   },
 });
