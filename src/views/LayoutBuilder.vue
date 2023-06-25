@@ -1,44 +1,4 @@
 <template>
-  <!--begin::Layout Builder Notice-->
-  <div class="card mb-10">
-    <div class="card-body d-flex align-items-center py-8">
-      <!--begin::Icon-->
-      <div
-        class="d-flex h-50px w-50px h-lg-80px w-lg-80px flex-shrink-0 flex-center position-relative align-self-start align-self-lg-center mt-3 mt-lg-0"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          class="text-primary h-75px w-75px h-lg-100px w-lg-100px position-absolute opacity-5"
-        >
-          <path
-            fill="currentColor"
-            d="M10.2,21.23,4.91,18.17a3.58,3.58,0,0,1-1.8-3.11V8.94a3.58,3.58,0,0,1,1.8-3.11L10.2,2.77a3.62,3.62,0,0,1,3.6,0l5.29,3.06a3.58,3.58,0,0,1,1.8,3.11v6.12a3.58,3.58,0,0,1-1.8,3.11L13.8,21.23A3.62,3.62,0,0,1,10.2,21.23Z"
-          ></path>
-        </svg>
-        <KTIcon
-          icon-name="wrench"
-          icon-class="fs-2x fs-lg-3x text-primary position-absolute"
-        />
-      </div>
-      <!--end::Icon-->
-
-      <!--begin::Description-->
-      <div class="ms-6">
-        <p class="list-unstyled text-gray-600 fw-semobold fs-6 p-0 m-0">
-          The layout builder is to assist your set and configure your preferred
-          project layout specifications and preview it in real time and export
-          the HTML template with its includable partials of this demo. The
-          downloaded version does not include the assets folder since the layout
-          builder's main purpose is to help to generate the final HTML code
-          without hassle.
-        </p>
-      </div>
-      <!--end::Description-->
-    </div>
-  </div>
-  <!--end::Layout Builder Notice-->
-
   <div class="card mb-10">
     <!--begin::Header-->
     <div class="card-header card-header-stretch">
@@ -785,7 +745,6 @@
           >
             <div
               class="tab-pane active show"
-              id="kt_builder_header"
               role="tabpanel"
             >
               <!--begin::Form group-->
@@ -947,28 +906,12 @@
     <!--end::Form-->
   </div>
 
-  <!--begin::Card-->
-  <div class="card">
-    <!--begin::Card Body-->
-    <div class="card-body p-10 p-lg-15">
-      <!--begin::Heading-->
-      <h1 class="anchor fw-bold mb-5" id="overview">Generated configuration</h1>
-      <!--end::Heading-->
-      <div class="py-5">
-        This config is used as a <b>{{ themeName }}</b> layout config, you can
-        update default values inside file
-        <code>src/core/config/DefaultLayoutConfig.ts</code>
-      </div>
-      <CodeHighlighter lang="json">{{ config }}</CodeHighlighter>
-    </div>
-  </div>
 </template>
 
 <script lang="ts">
 import { getAssetPath } from "@/core/helpers/assets";
 import { defineComponent, onMounted, ref } from "vue";
 import { config, layout, themeMode } from "@/core/helpers/config";
-import CodeHighlighter from "@/components/highlighters/CodeHighlighter.vue";
 import { themeName } from "@/core/helpers/documentation";
 import { useThemeStore } from "@/stores/theme";
 import { LS_CONFIG_NAME_KEY, useConfigStore } from "@/stores/config";
@@ -978,9 +921,6 @@ const LS_BUILDER_TAB_NAME =
 
 export default defineComponent({
   name: "layout-builder",
-  components: {
-    CodeHighlighter,
-  },
   setup() {
     const storeTheme = useThemeStore();
     const storeBody = useConfigStore();
