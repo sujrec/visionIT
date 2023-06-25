@@ -10,18 +10,8 @@ export interface HeaderMenuConfig {
 
 const HeaderMenuConfig: Array<HeaderMenuConfig> = [
   {
-    // pages: [
-    //   {
-    //     heading: "dashboard",
-    //     route: "/dashboard",
-    //     keenthemesIcon: "element-11",
-    //     fontawesomeIcon: "bi-app-indicator",
-    //   },
-    // ],
-  },
-  {
     heading: "CMS",
-    route: "/",
+    route: "/CMS",
     pages: [
       {
         heading: "Faq",
@@ -57,7 +47,7 @@ const HeaderMenuConfig: Array<HeaderMenuConfig> = [
   },
   {
     heading: "Setting",
-    route: "/",
+    route: "/setting",
     pages: [
       {
         heading: "Site Setting",
