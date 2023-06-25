@@ -5,7 +5,7 @@ class Event {
   }
 
   on(eventName, fn) {
-    this.event[eventName] = this.event[eventName] || [];
+    this.event[eventName] = [];
     this.event[eventName].push(fn);
   }
 

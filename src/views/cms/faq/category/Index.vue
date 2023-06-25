@@ -210,28 +210,6 @@ export default defineComponent({
         }
       }
     };
-    // const searchItems = () => {
-    //   if (search.value !== "") {
-    //     let results = [];
-    //     for (let j = 0; j < faqCategories.value.length; j++) {
-    //       if (searchingFunc(faqCategories.value[j], search.value)) {
-    //         results.push(faqCategories.value[j]);
-    //       }
-    //     }
-    //     faqCategories.value.splice(0, faqCategories.value.length, ...results);
-    //   }
-    // };
-
-    // const searchingFunc = (obj: any, value: string): boolean => {
-    //   for (let key in obj) {
-    //     if (!Number.isInteger(obj[key]) && !(typeof obj[key] === "object")) {
-    //       if (obj[key].indexOf(value) != -1) {
-    //         return true;
-    //       }
-    //     }
-    //   }
-    //   return false;
-    // };
 
     const sort = (sort: Sort) => {
       const reverse: boolean = sort.order === "asc";
