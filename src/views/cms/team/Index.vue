@@ -192,7 +192,9 @@ export default defineComponent({
 
     const teams = ref([]);
 
-    const search = ref<Object>({});
+    const search = ref({
+      title: ""
+    });
 
     onMounted(() => {
       getAllTeam();

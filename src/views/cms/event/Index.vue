@@ -202,7 +202,9 @@ export default defineComponent({
 
     const events = ref([]);
 
-    const search = ref<Object>({});
+    const search = ref({
+      title: "",
+    });
 
     function getAllEvent() {
       eventService.paginate(search.value).then((response) => {

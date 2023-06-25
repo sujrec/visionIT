@@ -140,7 +140,9 @@ export default defineComponent({
 
     const faqCategories = ref([]);
 
-    const search = ref<Object>({});
+    const search = ref({
+      title: ""
+    });
 
     function getAllFaqCategory() {
       faqCategory.paginate(search.value).then((response) => {

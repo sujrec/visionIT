@@ -225,11 +225,17 @@ export default defineComponent({
 
     const instance = ref();
 
-    function searchUser() {}
-
     const selectedIds = ref<Array<number>>([]);
 
     const adminUsers = ref([]);
+
+    const search = ref({
+      full_name: "",
+    });
+
+    function searchUser() {
+      getAllAdminUser();
+    }
 
     function getAllAdminUser() {
       adminUser.paginate(search.value).then((response) => {
@@ -294,8 +300,6 @@ export default defineComponent({
         }
       }
     };
-
-    const search = ref<Object>({});
 
     // const searchItems = () => {
     //   if (search.value !== "") {

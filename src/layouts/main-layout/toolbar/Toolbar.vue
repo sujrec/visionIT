@@ -48,7 +48,7 @@
 import { defineComponent, ref } from "vue";
 import { toolbarWidthFluid } from "@/core/helpers/config";
 import KTPageTitle from "@/layouts/main-layout/toolbar/PageTitle.vue";
-import GeneralDialog from "@/views/components/modals/GeneralDialog.vue";
+import GeneralDialog from "@/components/modals/general/GeneralDialog.vue";
 import { useRouter } from "vue-router";
 
 export default defineComponent({

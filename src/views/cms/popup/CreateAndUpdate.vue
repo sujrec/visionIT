@@ -98,7 +98,7 @@
               </v-col>
 
               <v-col cols="12" v-if="popup.type == 'text'">
-                <label for class>Description</label>
+                <label class>Description</label>
                 <ckeditor
                   v-model="popup.description"
                   :editor="editor"
@@ -171,6 +171,7 @@ export default defineComponent({
       start_date: "",
       end_date: "",
       description: "",
+      file_path: [],
       is_active: true,
     });
 
@@ -303,6 +304,7 @@ export default defineComponent({
         start_date: "",
         end_date: "",
         description: "",
+        file_path: [],
         is_active: true,
       };
     }

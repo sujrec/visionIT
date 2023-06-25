@@ -110,7 +110,10 @@ export default defineComponent({
 
     const popups = ref([]);
 
-    const search = ref<Object>({});
+    const search = ref({
+      title: "",
+      type: "",
+    });
 
     const tableHeader = ref([
       {

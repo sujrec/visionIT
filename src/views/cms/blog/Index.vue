@@ -52,7 +52,7 @@
       >
         <template v-slot:title="{ row: item }">
           <a
-            @click="editBlog(item.id, item)"
+            @click="editBlog(item.id)"
             class="text-gray-600 text-hover-primary mb-1"
           >
             {{ item.title }}
@@ -73,7 +73,7 @@
 
         <template v-slot:actions="{ row: item }">
           <a
-            @click="editBlog(item.id, item)"
+            @click="editBlog(item.id)"
             class="btn btn-sm btn-light btn-active-light-primary"
             data-kt-menu-trigger="click"
             data-kt-menu-placement="bottom-end"
@@ -135,7 +135,10 @@ export default defineComponent({
 
     const blogs = ref([]);
 
-    const search = ref<Object>({});
+    const search = ref({
+      title: "",
+      category_id: "",
+    });
 
     const blogCategories = ref([]);
 

@@ -160,7 +160,9 @@ export default defineComponent({
 
     const faqs = ref([]);
 
-    const search = ref<Object>({});
+    const search = ref({
+      title: "",
+    });
 
     const faqCategories = ref<Object>({});
 

@@ -743,10 +743,7 @@
             :class="{ active: tabIndex === 'header' }"
             id="kt_builder_header"
           >
-            <div
-              class="tab-pane active show"
-              role="tabpanel"
-            >
+            <div class="tab-pane active show" role="tabpanel">
               <!--begin::Form group-->
               <div class="form-group d-flex flex-stack">
                 <!--begin::Heading-->
@@ -905,7 +902,6 @@
     </form>
     <!--end::Form-->
   </div>
-
 </template>
 
 <script lang="ts">

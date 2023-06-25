@@ -14,7 +14,6 @@
         <!--end::Wrapper-->
       </div>
       <!--end::Form-->
-
     </div>
     <!--end::Body-->
 

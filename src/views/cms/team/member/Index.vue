@@ -181,7 +181,9 @@ export default defineComponent({
 
     const teamMembers = ref([]);
 
-    const search = ref<Object>({});
+    const search = ref({
+      title: ""
+    });
 
     onMounted(() => {
       getTeam();
