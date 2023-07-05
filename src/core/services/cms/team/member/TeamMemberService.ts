@@ -6,11 +6,11 @@ export default class TeamMemberService {
   #api = null;
   constructor() {
     // @ts-ignore
-    this.#api = "admin/team-member";
+    this.#api = "admin/team";
   }
 
-  paginate(data = {}, index = null) {
-    let url = `${this.#api}`;
+  paginate(teamId, data = {}, index = null) {
+    let url = `${this.#api}/${teamId}/member`;
     if (index != null) url = `${url}?page=${index}`;
     const param = {
       params: data,
@@ -18,23 +18,23 @@ export default class TeamMemberService {
     return apiService.query(url, param);
   }
 
-  show(id) {
-    const url = `${this.#api}/${id}`;
+  show(teamId, id) {
+    const url = `${this.#api}/${teamId}/member/${id}`;
     return apiService.get(url);
   }
 
-  store(data) {
-    const url = `${this.#api}`;
+  store(teamId, data) {
+    const url = `${this.#api}/${teamId}/member`;
     return apiService.post(url, data);
   }
 
-  update(id, data) {
-    const url = `${this.#api}/${id}`;
+  update(teamId, id, data) {
+    const url = `${this.#api}/${teamId}/member/${id}`;
     return apiService.post(url, data);
   }
 
-  delete(id) {
-    const url = `${this.#api}/${id}`;
+  delete(teamId, id) {
+    const url = `${this.#api}/${teamId}/member/${id}`;
     return apiService.delete(url);
   }
 }

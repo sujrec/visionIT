@@ -193,7 +193,7 @@ export default defineComponent({
     const teams = ref([]);
 
     const search = ref({
-      title: ""
+      title: "",
     });
 
     onMounted(() => {

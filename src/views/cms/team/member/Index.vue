@@ -8,10 +8,10 @@
         <v-row>
           <v-col cols="12" md="6">
             <v-text-field
-              v-model="search.title"
+              v-model="search.full_name"
               variant="outlined"
               dense
-              label="Title"
+              label="Full name"
             ></v-text-field>
           </v-col>
 
@@ -173,7 +173,7 @@ export default defineComponent({
 
     const route = useRoute();
 
-    const id = route.params.teamId;
+    const teamId = route.params.teamId;
 
     const team = ref();
 
@@ -182,7 +182,7 @@ export default defineComponent({
     const teamMembers = ref([]);
 
     const search = ref({
-      title: ""
+      full_name: "",
     });
 
     onMounted(() => {
@@ -208,16 +208,16 @@ export default defineComponent({
     }
 
     function getAllTeamMember() {
-      teamMember.paginate(search.value).then((response) => {
+      teamMember.paginate(teamId, search.value).then((response) => {
         teamMembers.value = response.data.data;
       });
     }
 
     function getTeam() {
-      teamService.show(id).then((response) => {
+      teamService.show(teamId).then((response) => {
         team.value = response.data.team;
         instance.value.parent.parent.parent.refs["toolBar"].getPageTitle(
-          team.value.title
+          team.value.full_name
         );
       });
     }
@@ -227,7 +227,7 @@ export default defineComponent({
     }
 
     function create(item) {
-      teamMember.store(item).then((response) => {
+      teamMember.store(teamId, item).then((response) => {
         if (response.data.status == "OK") {
           closeDialog();
           getAllTeamMember();
@@ -236,7 +236,7 @@ export default defineComponent({
     }
 
     function edit(id, item) {
-      teamMember.update(id, item).then((response) => {
+      teamMember.update(teamId, id, item).then((response) => {
         if (response.data.status == "OK") {
           closeDialog();
           getAllTeamMember();
@@ -277,6 +277,7 @@ export default defineComponent({
     return {
       sort,
       search,
+      teamId,
       teamMembers,
       tableHeader,
       deleteTeamMember,

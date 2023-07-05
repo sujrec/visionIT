@@ -141,7 +141,7 @@ export default defineComponent({
     const faqCategories = ref([]);
 
     const search = ref({
-      title: ""
+      title: "",
     });
 
     function getAllFaqCategory() {

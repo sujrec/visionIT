@@ -41,7 +41,7 @@
         <!--begin::Image-->
         <img
           class="d-none d-lg-block mx-auto w-275px w-md-50 w-xl-500px mb-10 mb-lg-20"
-          :src="getAssetPath('media/misc/auth-screens.png')"
+          :src="'media/misc/auth-screens.png'"
           alt=""
         />
         <!--end::Image-->
