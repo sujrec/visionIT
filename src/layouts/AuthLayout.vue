@@ -50,25 +50,13 @@
         <h1
           class="d-none d-lg-block text-white fs-2qx fw-bolder text-center mb-7"
         >
-          Fast, Efficient and Productive
+          Vision Club International
         </h1>
         <!--end::Title-->
 
         <!--begin::Text-->
         <div class="d-none d-lg-block text-white fs-base text-center">
-          In this kind of post,
-          <a href="#" class="opacity-75-hover text-warning fw-bold me-1"
-            >the blogger</a
-          >
-
-          introduces a person they’ve interviewed <br />
-          and provides some background information about
-
-          <a href="#" class="opacity-75-hover text-warning fw-bold me-1"
-            >the interviewee</a
-          >
-          and their <br />
-          work following this is a transcript of the interview.
+          Admin Login Portal
         </div>
         <!--end::Text-->
       </div>
