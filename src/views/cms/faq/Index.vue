@@ -173,7 +173,9 @@ export default defineComponent({
 
     const instance = ref();
 
-    function searchFaq() {}
+    function searchFaq() {
+      getAllFaq();
+    }
 
     const selectedIds = ref<Array<number>>([]);
 
@@ -212,7 +214,7 @@ export default defineComponent({
       });
     }
 
-    function edit(id, item) {
+    const edit = (id, item) => {
       faq.update(id, item).then((response) => {
         if (response.data.status == "OK") {
           closeDialog();
@@ -232,7 +234,7 @@ export default defineComponent({
       instance.value.parent.parent.parent.refs["toolBar"].getTitleAndFields(
         "faq",
         fields,
-        true
+        false
       );
       instance.value.parent.parent.parent.refs[
         "toolBar"

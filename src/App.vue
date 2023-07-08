@@ -1,6 +1,5 @@
 <template>
   <RouterView />
-  <vue3-confirm-dialog></vue3-confirm-dialog>
 </template>
 
 <script lang="ts">
