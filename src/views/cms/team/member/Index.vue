@@ -61,14 +61,13 @@
 
         <template v-slot:actions="{ row: item }">
           <a
-            @click="editTeamMember(item.id, item)"
-            class="btn btn-sm btn-light btn-active-light-primary"
-            data-kt-menu-trigger="click"
-            data-kt-menu-placement="bottom-end"
-            data-kt-menu-flip="top-end"
-          >
-            <i class="fa-solid fa-ellipsis"></i>
+            @click="editTeamMember(item.id, item)">
+            <i class="cursor-pointer fa-solid fa-edit"></i>
           </a>
+          <a
+            @click="deleteTeamMember(item.id)">
+            <i class="cursor-pointer m-2 fa-solid fa-trash"></i>
+          </a> 
         </template>
       </Datatable>
     </div>

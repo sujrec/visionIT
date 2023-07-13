@@ -79,7 +79,16 @@
             data-kt-menu-placement="bottom-end"
             data-kt-menu-flip="top-end"
           >
-            <i class="fa-solid fa-ellipsis"></i>
+            <i class="fa-solid fa-edit"></i>
+          </a>
+          <a
+            @click="deleteBlog(item.id)"
+            class="m-2 btn btn-sm btn-light btn-active-light-primary"
+            data-kt-menu-trigger="click"
+            data-kt-menu-placement="bottom-end"
+            data-kt-menu-flip="top-end"
+          >
+            <i class="fa-solid fa-trash"></i>
           </a>
         </template>
       </Datatable>

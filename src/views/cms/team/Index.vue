@@ -75,12 +75,12 @@
           </a>
           <a
             @click="editTeam(item.id, item)"
-            class="btn btn-sm btn-light btn-active-light-primary"
+            class="m-2 btn btn-sm btn-light btn-active-light-primary"
             data-kt-menu-trigger="click"
             data-kt-menu-placement="bottom-end"
             data-kt-menu-flip="top-end"
           >
-            <i class="fa-solid fa-ellipsis"></i>
+            <i class="fa-solid fa-edit"></i>
           </a>
         </template>
       </Datatable>
