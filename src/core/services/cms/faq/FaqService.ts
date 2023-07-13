@@ -30,7 +30,7 @@ export default class FaqService {
 
   update(id, data) {
     const url = `${this.#api}/${id}`;
-    return apiService.post(url, data);
+    return apiService.put(url, data);
   }
 
   delete(id) {

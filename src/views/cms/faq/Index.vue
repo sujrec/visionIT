@@ -56,14 +56,34 @@
         </template>
 
         <template v-slot:actions="{ row: item }">
-          <a
-            @click="editFaq(item.id, item)">
-            <i class="cursor-pointer fa-solid fa-edit"></i>
-          </a>
-          <a
-            @click="deleteFaq(item.id)">
-            <i class="cursor-pointer m-2 fa-solid fa-trash"></i>
-          </a> 
+          <div class="dropdown">
+            <a
+              class="btn btn-sm btn-light btn-active-light-primary"
+              role="button"
+              id="dropdownMenuLink"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i class="fa-solid fa-ellipsis"></i>
+            </a>
+
+            <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+              <li>
+                <a
+                  @click="editFaq(item.id, item)"
+                  class="dropdown-item cursor-pointer"
+                  ><i class="fa-solid fa-pencil mx-4"></i>Edit</a
+                >
+              </li>
+              <li>
+                <a
+                  @click="deleteFaq(item.id)"
+                  class="dropdown-item cursor-pointer"
+                  ><i class="fa-solid fa-trash mx-4"></i>Delete</a
+                >
+              </li>
+            </ul>
+          </div>
         </template>
       </Datatable>
     </div>
@@ -153,7 +173,9 @@ export default defineComponent({
 
     const instance = ref();
 
-    function searchFaq() {}
+    function searchFaq() {
+      getAllFaq();
+    }
 
     const selectedIds = ref<Array<number>>([]);
 
@@ -192,7 +214,7 @@ export default defineComponent({
       });
     }
 
-    function edit(id, item) {
+    const edit = (id, item) => {
       faq.update(id, item).then((response) => {
         if (response.data.status == "OK") {
           closeDialog();
@@ -212,7 +234,7 @@ export default defineComponent({
       instance.value.parent.parent.parent.refs["toolBar"].getTitleAndFields(
         "faq",
         fields,
-        true
+        false
       );
       instance.value.parent.parent.parent.refs[
         "toolBar"
