@@ -221,7 +221,7 @@ export default defineComponent({
           getAllFaq();
         }
       });
-    }
+    };
 
     function closeDialog() {
       instance.value.parent.parent.parent.refs["toolBar"].closeDialog();
@@ -263,6 +263,14 @@ export default defineComponent({
       }
     };
 
+    const deleteFaq = (id: number) => {
+      faq.delete(id).then((response) => {
+        if (response.data.status == "OK") {
+          getAllFaq();
+        }
+      });
+    };
+
     const sort = (sort: Sort) => {
       const reverse: boolean = sort.order === "asc";
       if (sort.label) {
@@ -286,6 +294,7 @@ export default defineComponent({
       sort,
       onItemSelect,
       editFaq,
+      deleteFaq,
     };
   },
 });

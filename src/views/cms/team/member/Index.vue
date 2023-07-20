@@ -60,14 +60,12 @@
         </template>
 
         <template v-slot:actions="{ row: item }">
-          <a
-            @click="editTeamMember(item.id, item)">
+          <a @click="editTeamMember(item.id, item)">
             <i class="cursor-pointer fa-solid fa-edit"></i>
           </a>
-          <a
-            @click="deleteTeamMember(item.id)">
+          <a @click="deleteTeamMember(item.id)">
             <i class="cursor-pointer m-2 fa-solid fa-trash"></i>
-          </a> 
+          </a>
         </template>
       </Datatable>
     </div>

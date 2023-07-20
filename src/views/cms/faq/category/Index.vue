@@ -52,14 +52,12 @@
         </template>
 
         <template v-slot:actions="{ row: item }">
-          <a
-            @click="editFaqCategory(item.id, item)">
+          <a @click="editFaqCategory(item.id, item)">
             <i class="cursor-pointer fa-solid fa-edit"></i>
           </a>
-          <a
-            @click="deleteFaqCategory(item.id)">
+          <a @click="deleteFaqCategory(item.id)">
             <i class="cursor-pointer m-2 fa-solid fa-trash"></i>
-          </a> 
+          </a>
         </template>
       </Datatable>
     </div>
@@ -210,6 +208,14 @@ export default defineComponent({
       }
     };
 
+    const deleteFaqCategory = (id: number) => {
+      faqCategory.delete(id).then((response) => {
+        if (response.data.status == "OK") {
+          getAllFaqCategory();
+        }
+      });
+    };
+
     const sort = (sort: Sort) => {
       const reverse: boolean = sort.order === "asc";
       if (sort.label) {
@@ -232,6 +238,7 @@ export default defineComponent({
       sort,
       onItemSelect,
       editFaqCategory,
+      deleteFaqCategory,
     };
   },
 });
