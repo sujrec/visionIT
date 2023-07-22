@@ -14,6 +14,12 @@ const HeaderMenuConfig: Array<HeaderMenuConfig> = [
     route: "/CMS",
     pages: [
       {
+        heading: "Member Form",
+        route: "memberform",
+        keenthemesIcon: "element-11",
+        fontawesomeIcon: "fas fa-users",
+      },
+      {
         heading: "Faq",
         route: "faq",
         keenthemesIcon: "element-11",

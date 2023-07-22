@@ -43,6 +43,15 @@ const routes: Array<RouteRecordRaw> = [
         },
       },
       {
+        path: "memberform",
+        name: "memberform",
+        component: () => import("@/views/cms/memberform/Index.vue"),
+        meta: {
+          pageTitle: "Member Form",
+          breadcrumbs: ["Member Form"],
+        },
+      },
+      {
         path: "faq-category",
         name: "faq-category",
         component: () => import("@/views/cms/faq/category/Index.vue"),
