@@ -35,19 +35,25 @@
         :data="users"
         :header="tableHeader"
         :enable-items-per-page-dropdown="true"
+        :checkbox-enabled="true"
+        checkbox-label="id"
       >
-        <template v-slot:first_name="{ row: item }">
-          <span>{{ item.first_name }}</span>
         <template v-slot:full_name="{ row: item }">
-            <span>{{ item.full_name }}</span>
+          <a class="text-gray-600 text-hover-primary mb-1">
+            {{ item.full_name }}
+          </a>
         </template>
 
         <template v-slot:date_of_birth="{ row: item }">
-          <span>{{ item.date_of_birth }}</span>
+          {{ item.formatted_date_of_birth }}
         </template>
 
         <template v-slot:gender="{ row: item }">
-          <span>{{ item.gender }}</span>
+          <span>{{ item.gender_text }}</span>
+        </template>
+
+        <template v-slot:email="{ row: item }">
+          <span>{{ item.email }}</span>
         </template>
 
         <template v-slot:international_position="{ row: item }">
@@ -62,41 +68,40 @@
           <span>{{ item.mobile }}</span>
         </template>
 
-        <template v-slot:email="{ row: item }">
-          <span>{{ item.email }}</span>
+        <template v-slot:status="{ row: item }">
+          <span v-html="item.status"></span>
         </template>
 
-        <!--
-          <template v-slot:actions="{ row: item }">
-            <div class="dropdown">
-              <a
-                class="btn btn-sm btn-light btn-active-light-primary"
-                role="button"
-                id="dropdownMenuLink"
-                data-bs-toggle="dropdown"
-                aria-expanded="false"
-              >
-                <i class="fa-solid fa-ellipsis"></i>
-              </a>
+        <template v-slot:actions="{ row: item }">
+          <div class="dropdown">
+            <a
+              class="btn btn-sm btn-light btn-active-light-primary"
+              role="button"
+              id="dropdownMenuLink"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i class="fa-solid fa-ellipsis"></i>
+            </a>
 
-               <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
-                <li>
-                  <a
-                    @click="editFaq(item.id, item)"
-                    class="dropdown-item cursor-pointer"
-                    ><i class="fa-solid fa-pencil mx-4"></i>Edit</a
-                  >
-                </li>
-                <li>
-                  <a
-                    @click="deleteFaq(item.id)"
-                    class="dropdown-item cursor-pointer"
-                    ><i class="fa-solid fa-trash mx-4"></i>Delete</a
-                  >
-                </li>
-              </ul>
-            </div>
-          </template> -->
+            <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+              <li>
+                <a
+                  @click="editUser(item.id, item)"
+                  class="dropdown-item cursor-pointer"
+                  ><i class="fa-solid fa-pencil mx-4"></i>Edit</a
+                >
+              </li>
+              <li>
+                <a
+                  @click="deleteUser(item.id)"
+                  class="dropdown-item cursor-pointer"
+                  ><i class="fa-solid fa-trash mx-4"></i>Delete</a
+                >
+              </li>
+            </ul>
+          </div>
+        </template>
       </Datatable>
     </div>
   </div>
@@ -126,50 +131,84 @@ export default defineComponent({
       first_name: [
         {
           first_name: "",
-          md: 12,
-          label: "Name",
+          md: 4,
+          label: "First name",
+        },
+      ],
+      middle_name: [
+        {
+          middle_name: "",
+          md: 4,
+          label: "Middle name",
+        },
+      ],
+      last_name: [
+        {
+          last_name: "",
+          md: 4,
+          label: "Last name",
         },
       ],
       date_of_birth: [
         {
           date_of_birth: "",
-          md: 12,
+          md: 6,
           label: "Date Of Birth",
+          field_type: "date",
         },
       ],
       gender: [
         {
           gender: "",
-          md: 12,
+          md: 6,
           label: "Gender",
-        },
-      ],
-      international_position: [
-        {
-          international_position: "",
-          md: 12,
-          label: "Designation on international BoD",
-        },
-      ],
-      club_position: [
-        {
-          club_position: "",
-          md: 12,
-          label: "Club Designation",
+          field_type: "select",
+          items: [
+            {
+              title: "Male",
+              id: "male",
+            },
+            {
+              title: "Female",
+              id: "female",
+            },
+          ],
         },
       ],
       mobile: [
         {
           mobile: "",
-          md: 12,
+          md: 6,
           label: "Mobile",
         },
       ],
       email: [
         {
           email: "",
-          md: 12,
+          md: 6,
           label: "Email",
+        },
+      ],
+      password: [
+        {
+          password: "",
+          md: 6,
+          label: "Password",
+          field_type: "password",
+        },
+      ],
+      club_position: [
+        {
+          club_position: "",
+          md: 6,
+          label: "Club Designation",
+        },
+      ],
+      international_position: [
+        {
+          international_position: "",
+          md: 6,
+          label: "Designation on international BoD",
         },
       ],
     });
@@ -223,7 +262,7 @@ export default defineComponent({
     const users = ref([]);
 
     const search = ref({
-      first_name: "",
+      info: "",
     });
 
     function getAllUser() {
@@ -253,6 +292,14 @@ export default defineComponent({
       selectedIds.value = selectedItems;
     };
 
+    function editUser(id, item) {
+      console.log(id, item);
+    }
+
+    function deleteUser(id, item) {
+      console.log(id, item);
+    }
+
     return {
       users,
       tableHeader,
@@ -261,6 +308,8 @@ export default defineComponent({
       selectedIds,
       sort,
       onItemSelect,
+      deleteUser,
+      editUser,
     };
   },
 });

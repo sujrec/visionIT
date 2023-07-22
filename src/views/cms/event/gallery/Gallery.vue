@@ -95,9 +95,9 @@
               :key="index"
             >
               <v-img
-                v-if="gallery && gallery.image_path != null"
-                :src="gallery.image_path.thumb"
-                :lazy-src="gallery.image_path.thumb"
+                v-if="gallery && gallery.file_path != null"
+                :src="gallery.file_path.original"
+                :lazy-src="gallery.file_path.original"
                 aspect-ratio="1"
                 class="grey lighten-2"
                 width="150px"
@@ -139,12 +139,7 @@
 <script lang="ts">
 import { useRoute } from "vue-router";
 import { useNotification } from "@kyvg/vue3-notification";
-import {
-  defineComponent,
-  getCurrentInstance,
-  onMounted,
-  ref,
-} from "vue";
+import { defineComponent, getCurrentInstance, onMounted, ref } from "vue";
 import EventGalleryService from "@/core/services/cms/event/gallery/EventGalleryService";
 
 const eventGalleryService = new EventGalleryService();
@@ -180,7 +175,6 @@ export default defineComponent({
       getAllEvent();
       instance.value = getCurrentInstance();
       refFile = instance.value.refs.file;
-
     });
 
     function getAllEvent() {
@@ -201,7 +195,7 @@ export default defineComponent({
     function uploadImages() {
       let eventGallery = formData();
       eventGalleryService
-        .delete(eventId.value, eventGallery)
+        .store(eventId.value, eventGallery)
         .then((response) => {
           if (response.data.status == "OK") {
             getAllEvent();
