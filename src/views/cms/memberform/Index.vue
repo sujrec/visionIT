@@ -39,19 +39,19 @@
         checkbox-label="id"
       >
         <template v-slot:first_name="{ row: item }">
-            <span>{{ item.first_name }}</span>
+          <span>{{ item.first_name }}</span>
         </template>
 
         <template v-slot:date_of_birth="{ row: item }">
-            <span>{{ item.date_of_birth }}</span>
+          <span>{{ item.date_of_birth }}</span>
         </template>
 
         <template v-slot:gender="{ row: item }">
-            <span>{{ item.gender }}</span>
+          <span>{{ item.gender }}</span>
         </template>
-        
+
         <template v-slot:international_position="{ row: item }">
-            <span>{{ item.international_position }}</span>
+          <span>{{ item.international_position }}</span>
         </template>
 
         <template v-slot:club_position="{ row: item }">
@@ -113,12 +113,11 @@ import {
 import Datatable from "@/components/kt-datatable/KTDataTable.vue";
 import type { Sort } from "@/components/kt-datatable/table-partials/models";
 import arraySort from "array-sort";
-import event from "@/core/helpers/event";
 import UserService from "@/core/services/user/UserService";
 
 const user = new UserService();
 export default defineComponent({
-  name: "user",
+  name: "user-member",
   components: {
     Datatable,
   },

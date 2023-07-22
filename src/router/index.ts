@@ -115,6 +115,15 @@ const routes: Array<RouteRecordRaw> = [
         },
       },
       {
+        path: "event/:eventId/gallery",
+        name: "event-gallery",
+        component: () => import("@/views/cms/event/gallery/Gallery.vue"),
+        meta: {
+          pageTitle: "Event gallery",
+          breadcrumbs: ["Event gallery"],
+        },
+      },
+      {
         path: "team",
         name: "team",
         component: () => import("@/views/cms/team/Index.vue"),

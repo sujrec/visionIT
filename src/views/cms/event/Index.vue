@@ -62,24 +62,41 @@
         </template>
 
         <template v-slot:actions="{ row: item }">
-          <a
-            @click="editEvent(item.id, item)"
-            class="btn btn-sm btn-light btn-active-light-primary"
-            data-kt-menu-trigger="click"
-            data-kt-menu-placement="bottom-end"
-            data-kt-menu-flip="top-end"
-          >
-            <i class="fa-solid fa-edit"></i>
-          </a>
-          <a
-            @click="deleteEvent(item.id)"
-            class="m-2 btn btn-sm btn-light btn-active-light-primary"
-            data-kt-menu-trigger="click"
-            data-kt-menu-placement="bottom-end"
-            data-kt-menu-flip="top-end"
-          >
-            <i class="fa-solid fa-trash"></i>
-          </a>
+          <div class="dropdown">
+            <a
+              class="btn btn-sm btn-light btn-active-light-primary"
+              role="button"
+              id="dropdownMenuLink"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i class="fa-solid fa-ellipsis"></i>
+            </a>
+
+            <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+              <li>
+                <a
+                  @click="viewGallery(item.id)"
+                  class="dropdown-item cursor-pointer"
+                  ><i class="fa-solid fa-image mx-4"></i>Gallery</a
+                >
+              </li>
+              <li>
+                <a
+                  @click="editEvent(item.id, item)"
+                  class="dropdown-item cursor-pointer"
+                  ><i class="fa-solid fa-pencil mx-4"></i>Edit</a
+                >
+              </li>
+              <li>
+                <a
+                  @click="deleteEvent(item.id)"
+                  class="dropdown-item cursor-pointer"
+                  ><i class="fa-solid fa-trash mx-4"></i>Delete</a
+                >
+              </li>
+            </ul>
+          </div>
         </template>
       </Datatable>
     </div>
@@ -99,6 +116,7 @@ import type { Sort } from "@/components/kt-datatable/table-partials/models";
 import arraySort from "array-sort";
 import event from "@/core/helpers/event";
 import EventService from "@/core/services/cms/event/EventService";
+import { useRouter } from "vue-router";
 
 const eventService = new EventService();
 
@@ -203,9 +221,7 @@ export default defineComponent({
 
     const instance = ref();
 
-    function searchEvent() {
-      getAllEvent();
-    }
+    const router = useRouter();
 
     const selectedIds = ref<Array<number>>([]);
 
@@ -215,10 +231,18 @@ export default defineComponent({
       title: "",
     });
 
+    function searchEvent() {
+      getAllEvent();
+    }
+
     function getAllEvent() {
       eventService.paginate(search.value).then((response) => {
         events.value = response.data.data;
       });
+    }
+
+    function viewGallery(id) {
+      router.push({ name: "event-gallery", params: { eventId: id } });
     }
 
     function editEvent(id, item) {
@@ -300,6 +324,7 @@ export default defineComponent({
       deleteFewEvents,
       sort,
       onItemSelect,
+      viewGallery,
       editEvent,
     };
   },

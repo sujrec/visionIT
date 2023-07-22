@@ -31,6 +31,7 @@ import { initKtIcon } from "@/core/plugins/keenthemes";
 import CKEditor from "@ckeditor/ckeditor5-vue";
 
 import "@/core/plugins/prismjs";
+import Notifications from "@kyvg/vue3-notification";
 
 const app = createApp(App);
 const pinia = createPinia();
@@ -40,6 +41,7 @@ app.use(router);
 app.use(ElementPlus);
 app.use(vuetify);
 app.use(CKEditor);
+app.use(Notifications);
 
 ApiService.init(app);
 initApexCharts(app);

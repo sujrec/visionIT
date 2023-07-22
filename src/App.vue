@@ -1,5 +1,6 @@
 <template>
   <RouterView />
+  <notifications position="bottom right" />
 </template>
 
 <script lang="ts">
