@@ -35,11 +35,11 @@
         :data="users"
         :header="tableHeader"
         :enable-items-per-page-dropdown="true"
-        :checkbox-enabled="true"
-        checkbox-label="id"
       >
         <template v-slot:first_name="{ row: item }">
           <span>{{ item.first_name }}</span>
+        <template v-slot:full_name="{ row: item }">
+            <span>{{ item.full_name }}</span>
         </template>
 
         <template v-slot:date_of_birth="{ row: item }">
@@ -66,7 +66,7 @@
           <span>{{ item.email }}</span>
         </template>
 
-        <!--   
+        <!--
           <template v-slot:actions="{ row: item }">
             <div class="dropdown">
               <a
@@ -78,7 +78,7 @@
               >
                 <i class="fa-solid fa-ellipsis"></i>
               </a>
-  
+
                <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
                 <li>
                   <a
@@ -94,7 +94,7 @@
                     ><i class="fa-solid fa-trash mx-4"></i>Delete</a
                   >
                 </li>
-              </ul> 
+              </ul>
             </div>
           </template> -->
       </Datatable>
@@ -176,8 +176,8 @@ export default defineComponent({
 
     const tableHeader = ref([
       {
-        columnName: "Name",
-        columnLabel: "first_name",
+        columnName: "Full Name",
+        columnLabel: "full_name",
         sortEnabled: true,
       },
       {
