@@ -35,11 +35,9 @@
         :data="users"
         :header="tableHeader"
         :enable-items-per-page-dropdown="true"
-        :checkbox-enabled="true"
-        checkbox-label="id"
       >
-        <template v-slot:first_name="{ row: item }">
-            <span>{{ item.first_name }}</span>
+        <template v-slot:full_name="{ row: item }">
+            <span>{{ item.full_name }}</span>
         </template>
 
         <template v-slot:date_of_birth="{ row: item }">
@@ -177,8 +175,8 @@ export default defineComponent({
 
     const tableHeader = ref([
       {
-        columnName: "Name",
-        columnLabel: "first_name",
+        columnName: "Full Name",
+        columnLabel: "full_name",
         sortEnabled: true,
       },
       {
