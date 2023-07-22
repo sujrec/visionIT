@@ -61,11 +61,12 @@
                   </v-row>
                 </template>
                 <v-btn
-                  class="mt-3"
+                  class="mt-4 mx-4 float-right"
                   color="red"
                   @click="deleteImg(index)"
-                  x-small
-                  dark
+                  size="x-small"
+                  icon="$vuetify"
+                  variant="elevated"
                   right
                   absolute
                   fab
@@ -116,11 +117,12 @@
                   </v-row>
                 </template>
                 <v-btn
-                  class="mt-3"
+                  class="mt-4 mx-4 float-right"
                   color="red"
                   @click="deleteEvent(gallery.id)"
-                  x-small
-                  dark
+                  size="x-small"
+                  icon="$vuetify"
+                  variant="elevated"
                   right
                   absolute
                   fab
