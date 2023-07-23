@@ -64,6 +64,14 @@
           <span>{{ item.club_position }}</span>
         </template>
 
+        <template v-slot:join_date="{ row: item }">
+          <span>{{ item.join_date }}</span>
+        </template>
+
+        <template v-slot:member_type="{ row: item }">
+          <span>{{ item.member_type }}</span>
+        </template>
+
         <template v-slot:mobile="{ row: item }">
           <span>{{ item.mobile }}</span>
         </template>
@@ -211,6 +219,20 @@ export default defineComponent({
           label: "Designation on international BoD",
         },
       ],
+      join_date: [
+        {
+          join_date: "",
+          md: 6,
+          label: "Join Date",
+        },
+      ],
+      member_type: [
+        {
+          member_type: "",
+          md: 6,
+          label: "Member Type",
+        },
+      ],
     });
 
     const tableHeader = ref([
@@ -237,6 +259,16 @@ export default defineComponent({
       {
         columnName: "Club Designation",
         columnLabel: "club_position",
+        sortEnabled: true,
+      },
+      {
+        columnName: "Join Date",
+        columnLabel: "join_date",
+        sortEnabled: true,
+      },
+      {
+        columnName: "Member Type",
+        columnLabel: "member_type",
         sortEnabled: true,
       },
       {
