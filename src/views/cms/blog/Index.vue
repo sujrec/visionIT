@@ -207,7 +207,6 @@ export default defineComponent({
       blogCategories,
       tableHeader,
       deleteBlog,
-      search,
       searchBlog,
       selectedIds,
       deleteFewBlogs,
