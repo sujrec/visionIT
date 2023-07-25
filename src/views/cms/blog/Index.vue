@@ -144,12 +144,7 @@ export default defineComponent({
 
     const blogs = ref([]);
 
-    interface SearchField {
-      title: string | null;
-      category_id: string | null;
-    }
-
-    const search: SearchField = {
+    const search = {
       title: "",
       category_id: "",
     };
@@ -183,7 +178,7 @@ export default defineComponent({
     }
 
     function getAllBlog() {
-      blog.paginate(search.value).then((response) => {
+      blog.paginate(search).then((response) => {
         blogs.value = response.data.data;
       });
     }
