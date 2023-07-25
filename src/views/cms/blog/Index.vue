@@ -144,7 +144,7 @@ export default defineComponent({
 
     const blogs = ref([]);
 
-    const search = ref({
+    const search = ref<Object>({
       title: "",
       category_id: "",
     });

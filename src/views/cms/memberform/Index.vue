@@ -298,9 +298,12 @@ export default defineComponent({
     });
 
     function getAllUser() {
-      user.paginate(search.value).then((response) => {
-        users.value = response.data.data;
-      });
+      user
+        .paginate(search.value)
+        .then((response) => {
+          users.value = response.data.data;
+        })
+        .catch(() => {});
     }
 
     onMounted(() => {
@@ -325,11 +328,16 @@ export default defineComponent({
     };
 
     function editUser(id, item) {
-      console.log(id, item);
+      instance.value.parent.parent.parent.refs["toolBar"].editDialog(id, item);
     }
 
-    function deleteUser(id, item) {
-      console.log(id, item);
+    function deleteUser(id) {
+      user
+        .delete(id)
+        .then((response) => {
+          users.value = response.data.data;
+        })
+        .catch(() => {});
     }
 
     return {
