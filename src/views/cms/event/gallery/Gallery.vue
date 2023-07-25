@@ -154,7 +154,7 @@ export default defineComponent({
 
     const route = useRoute();
 
-    const eventGalleries = ref([]);
+    const eventGalleries = Array<any>;
 
     const images = ref<Array<string>>([]);
 
