@@ -7,17 +7,11 @@
       >
         <v-row>
           <v-col cols="12" md="4">
-            <v-text-field
-              v-model="search.title"
-              variant="outlined"
-              dense
-              label="Title"
-            ></v-text-field>
+            <v-text-field variant="outlined" dense label="Title"></v-text-field>
           </v-col>
 
           <v-col cols="12" md="4">
             <v-select
-              v-model="search.category_id"
               :items="blogCategories"
               item-title="title"
               item-value="value"
@@ -144,11 +138,6 @@ export default defineComponent({
 
     const blogs = ref([]);
 
-    const search = {
-      title: "",
-      category_id: "",
-    };
-
     const blogCategories = ref([]);
 
     onMounted(() => {
@@ -178,7 +167,7 @@ export default defineComponent({
     }
 
     function getAllBlog() {
-      blog.paginate(search).then((response) => {
+      blog.paginate({}).then((response) => {
         blogs.value = response.data.data;
       });
     }
