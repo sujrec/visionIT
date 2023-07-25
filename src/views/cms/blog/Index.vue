@@ -144,10 +144,15 @@ export default defineComponent({
 
     const blogs = ref([]);
 
-    const search = ref({
+    interface SearchField {
+      title: string | null;
+      category_id: string | null;
+    }
+
+    const search: SearchField = {
       title: "",
       category_id: "",
-    });
+    };
 
     const blogCategories = ref([]);
 
