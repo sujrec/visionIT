@@ -88,7 +88,7 @@ import Datatable from "@/components/kt-datatable/KTDataTable.vue";
 import type { Sort } from "@/components/kt-datatable/table-partials/models";
 import arraySort from "array-sort";
 import event from "@/core/helpers/event";
-import BlogCategoryService from "@/core/services/cms/blog/category/BlogCategoryService";
+import BlogCategoryService from "@/services/cms/blog/category/BlogCategoryService";
 
 const blogCategory = new BlogCategoryService();
 

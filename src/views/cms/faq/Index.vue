@@ -102,8 +102,8 @@ import Datatable from "@/components/kt-datatable/KTDataTable.vue";
 import type { Sort } from "@/components/kt-datatable/table-partials/models";
 import arraySort from "array-sort";
 import event from "@/core/helpers/event";
-import FaqService from "@/core/services/cms/faq/FaqService";
-import FaqCategoryService from "@/core/services/cms/faq/category/FaqCategoryService";
+import FaqService from "@/services/cms/faq/FaqService";
+import FaqCategoryService from "@/services/cms/faq/category/FaqCategoryService";
 
 const faq = new FaqService();
 const faqCategory = new FaqCategoryService();

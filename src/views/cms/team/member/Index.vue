@@ -84,8 +84,8 @@ import Datatable from "@/components/kt-datatable/KTDataTable.vue";
 import type { Sort } from "@/components/kt-datatable/table-partials/models";
 import arraySort from "array-sort";
 import event from "@/core/helpers/event";
-import TeamService from "@/core/services/cms/team/TeamService";
-import TeamMemberService from "@/core/services/cms/team/member/TeamMemberService";
+import TeamService from "@/services/cms/team/TeamService";
+import TeamMemberService from "@/services/cms/team/member/TeamMemberService";
 import { useRoute } from "vue-router";
 
 const teamService = new TeamService();

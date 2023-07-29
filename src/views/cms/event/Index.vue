@@ -115,7 +115,7 @@ import Datatable from "@/components/kt-datatable/KTDataTable.vue";
 import type { Sort } from "@/components/kt-datatable/table-partials/models";
 import arraySort from "array-sort";
 import event from "@/core/helpers/event";
-import EventService from "@/core/services/cms/event/EventService";
+import EventService from "@/services/cms/event/EventService";
 import { useRouter } from "vue-router";
 
 const eventService = new EventService();

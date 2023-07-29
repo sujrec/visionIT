@@ -144,7 +144,7 @@
 import { defineComponent, ref } from "vue";
 import { useVuelidate } from "@vuelidate/core";
 import { required, requiredIf } from "@vuelidate/validators";
-import PopupService from "@/core/services/cms/popup/PopupService";
+import PopupService from "@/services/cms/popup/PopupService";
 import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
 import event from "@/core/helpers/event";
 

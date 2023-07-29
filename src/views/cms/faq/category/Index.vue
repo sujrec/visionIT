@@ -76,7 +76,7 @@ import Datatable from "@/components/kt-datatable/KTDataTable.vue";
 import type { Sort } from "@/components/kt-datatable/table-partials/models";
 import arraySort from "array-sort";
 import event from "@/core/helpers/event";
-import FaqCategoryService from "@/core/services/cms/faq/category/FaqCategoryService";
+import FaqCategoryService from "@/services/cms/faq/category/FaqCategoryService";
 
 const faqCategory = new FaqCategoryService();
 export default defineComponent({

@@ -1,6 +1,32 @@
 <template>
   <div class="card">
     <div class="card-body pt-0">
+      <!--begin::Action-->
+      <v-row class="mt-2">
+        <v-col cols="12" class="text-right">
+          <div class="dropdown">
+            <a
+                class="btn btn-sm btn-light btn-active-light-primary"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+            >
+              <i class="fa-solid fa-ellipsis"></i>
+            </a>
+
+            <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+              <li>
+                <a
+                    @click="exportExcel"
+                    class="dropdown-item cursor-pointer"
+                ><i class="fa-solid fa-file-excel mx-4"></i>Export</a
+                >
+              </li>
+            </ul>
+          </div>
+        </v-col>
+      </v-row>
+      <!--end::Action-->
       <!--begin::Search-->
       <div
         class="search-wrapper border-outline mb-5 px-3 py-5 d-sm-flex justify-content-start"
@@ -29,6 +55,7 @@
         </v-row>
       </div>
       <!--end::Search-->
+
       <Datatable
         @on-sort="sort"
         @on-items-select="onItemSelect"
@@ -126,7 +153,7 @@ import {
 import Datatable from "@/components/kt-datatable/KTDataTable.vue";
 import type { Sort } from "@/components/kt-datatable/table-partials/models";
 import arraySort from "array-sort";
-import UserService from "@/core/services/user/UserService";
+import UserService from "@/services/user/UserService";
 
 const user = new UserService();
 export default defineComponent({
@@ -297,6 +324,10 @@ export default defineComponent({
       info: "",
     });
 
+    function exportExcel() {
+      user.exportExcelFile(search.value);
+    }
+
     function getAllUser() {
       user
         .paginate(search.value)
@@ -341,15 +372,16 @@ export default defineComponent({
     }
 
     return {
-      users,
-      tableHeader,
-      search,
-      searchUser,
-      selectedIds,
       sort,
-      onItemSelect,
-      deleteUser,
+      users,
+      search,
       editUser,
+      searchUser,
+      deleteUser,
+      tableHeader,
+      selectedIds,
+      exportExcel,
+      onItemSelect,
     };
   },
 });

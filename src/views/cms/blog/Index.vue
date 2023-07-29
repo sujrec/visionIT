@@ -95,8 +95,8 @@ import { defineComponent, getCurrentInstance, onMounted, ref } from "vue";
 import Datatable from "@/components/kt-datatable/KTDataTable.vue";
 import type { Sort } from "@/components/kt-datatable/table-partials/models";
 import arraySort from "array-sort";
-import BlogService from "@/core/services/cms/blog/BlogService";
-import BlogCategoryService from "@/core/services/cms/blog/category/BlogCategoryService";
+import BlogService from "@/services/cms/blog/BlogService";
+import BlogCategoryService from "@/services/cms/blog/category/BlogCategoryService";
 import { useRouter } from "vue-router";
 
 const blog = new BlogService();

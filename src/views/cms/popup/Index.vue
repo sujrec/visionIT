@@ -99,7 +99,7 @@ import { defineComponent, getCurrentInstance, onMounted, ref } from "vue";
 import Datatable from "@/components/kt-datatable/KTDataTable.vue";
 import type { Sort } from "@/components/kt-datatable/table-partials/models";
 import arraySort from "array-sort";
-import PopupService from "@/core/services/cms/popup/PopupService";
+import PopupService from "@/services/cms/popup/PopupService";
 import PopupCreateAndUpdate from "@/views/cms/popup/CreateAndUpdate.vue";
 import event from "@/core/helpers/event";
 

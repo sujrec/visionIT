@@ -142,7 +142,7 @@
 import { useRoute } from "vue-router";
 import { useNotification } from "@kyvg/vue3-notification";
 import { defineComponent, getCurrentInstance, onMounted, ref } from "vue";
-import EventGalleryService from "@/core/services/cms/event/gallery/EventGalleryService";
+import EventGalleryService from "@/services/cms/event/gallery/EventGalleryService";
 
 const eventGalleryService = new EventGalleryService();
 export default defineComponent({

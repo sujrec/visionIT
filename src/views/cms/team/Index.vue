@@ -100,7 +100,7 @@ import Datatable from "@/components/kt-datatable/KTDataTable.vue";
 import type { Sort } from "@/components/kt-datatable/table-partials/models";
 import arraySort from "array-sort";
 import event from "@/core/helpers/event";
-import TeamService from "@/core/services/cms/team/TeamService";
+import TeamService from "@/services/cms/team/TeamService";
 import { useRouter } from "vue-router";
 
 const team = new TeamService();
