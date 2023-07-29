@@ -66,13 +66,15 @@
         checkbox-label="id"
       >
         <template v-slot:full_name="{ row: item }">
-          <a class="text-gray-600 text-hover-primary mb-1">
+          <a  @click="editUser(item.id, item)" class="text-gray-600 text-hover-primary mb-1">
+            <v-avatar v-if="item.image_path" :image="item.image_path['original']" rounded size="64"></v-avatar>
+            <v-avatar v-else :image="getAssetPath('media/logos/default.png')" rounded size="64"></v-avatar>
             {{ item.full_name }}
           </a>
         </template>
 
         <template v-slot:date_of_birth="{ row: item }">
-          {{ item.formatted_date_of_birth }}
+          {{ item.formmatted_date_of_birth }}
         </template>
 
         <template v-slot:gender="{ row: item }">
@@ -154,6 +156,8 @@ import Datatable from "@/components/kt-datatable/KTDataTable.vue";
 import type { Sort } from "@/components/kt-datatable/table-partials/models";
 import arraySort from "array-sort";
 import UserService from "@/services/user/UserService";
+import event from "@/core/helpers/event";
+import { getAssetPath } from "@/core/helpers/assets";
 
 const user = new UserService();
 export default defineComponent({
@@ -182,6 +186,14 @@ export default defineComponent({
           last_name: "",
           md: 4,
           label: "Last name",
+        },
+      ],
+      image_file: [
+        {
+          image_file: "",
+          md: 6,
+          label: "Photo",
+          field_type: "file",
         },
       ],
       date_of_birth: [
@@ -308,13 +320,14 @@ export default defineComponent({
         columnLabel: "email",
         sortEnabled: true,
       },
+      {
+        columnName: "Actions",
+        columnLabel: "actions",
+        sortEnabled: false,
+      },
     ]);
 
     const instance = ref();
-
-    function searchUser() {
-      getAllUser();
-    }
 
     const selectedIds = ref<Array<number>>([]);
 
@@ -323,6 +336,27 @@ export default defineComponent({
     const search = ref({
       info: "",
     });
+
+    onMounted(() => {
+      getAllUser();
+      instance.value = getCurrentInstance();
+      instance.value.parent.parent.parent.refs["toolBar"].getTitleAndFields(
+          "user",
+          fields,
+          true
+      );
+      event.on("create-or-update-user", (data) => {
+        if (data.id) {
+          edit(data.id, data.fData);
+        } else {
+          create(data.fData);
+        }
+      });
+    });
+
+    function searchUser() {
+      getAllUser();
+    }
 
     function exportExcel() {
       user.exportExcelFile(search.value);
@@ -337,15 +371,23 @@ export default defineComponent({
         .catch(() => {});
     }
 
-    onMounted(() => {
-      getAllUser();
-      instance.value = getCurrentInstance();
-      instance.value.parent.parent.parent.refs["toolBar"].getTitleAndFields(
-        "user",
-        fields,
-        false
-      );
-    });
+    function create(item) {
+      user.store(item).then((response) => {
+        if (response.data.status == "OK") {
+          closeDialog();
+          getAllUser();
+        }
+      });
+    }
+
+    function edit(id, item) {
+      user.update(id, item).then((response) => {
+        if (response.data.status == "OK") {
+          closeDialog();
+          getAllUser();
+        }
+      });
+    }
 
     const sort = (sort: Sort) => {
       const reverse: boolean = sort.order === "asc";
@@ -371,6 +413,10 @@ export default defineComponent({
         .catch(() => {});
     }
 
+    function closeDialog() {
+      instance.value.parent.parent.parent.refs["toolBar"].closeDialog();
+    }
+
     return {
       sort,
       users,
@@ -382,6 +428,7 @@ export default defineComponent({
       selectedIds,
       exportExcel,
       onItemSelect,
+      getAssetPath,
     };
   },
 });

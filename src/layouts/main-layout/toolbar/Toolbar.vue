@@ -184,15 +184,10 @@ export default defineComponent({
       generalDialog.value.closeDialog();
     }
 
-    function submitData(data) {
-      formData.value = data;
-    }
-
     return {
       toolbarWidthFluid,
       openDialog,
       closeDialog,
-      submitData,
       generalDialog,
       btnTitle,
       goTo,

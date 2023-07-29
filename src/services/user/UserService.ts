@@ -24,7 +24,7 @@ export default class UserService {
     return apiService.get(url);
   }
 
-  create(data) {
+  store(data) {
     const url = `${this.#api}`;
     return apiService.post(url, data);
   }

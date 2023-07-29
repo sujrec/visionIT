@@ -249,6 +249,8 @@ export default {
     }
 
     function createOrUpdateJson() {
+      console.log("sasda")
+
       if (edit.value) {
         event.emit(eventName.value, { fData: formData.value, id: id.value });
       } else {
@@ -298,7 +300,6 @@ export default {
       openDialog,
       closeDialog,
       createOrUpdate,
-      convertFormData,
     };
   },
 };

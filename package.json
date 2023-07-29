@@ -27,6 +27,7 @@
     "@mdi/font": "^7.2.96",
     "@popperjs/core": "2.11.6",
     "@tinymce/tinymce-vue": "^4.0.4",
+    "@vue/typescript": "^1.8.8",
     "@vueform/multiselect": "^1.2.5",
     "@vuelidate/core": "^2.0.2",
     "@vuelidate/validators": "^2.0.2",
@@ -58,7 +59,7 @@
     "vue-inline-svg": "^3.1.0",
     "vue-router": "^4.0.13",
     "vue3-apexcharts": "^1.4.1",
-    "vuetify": "^3.3.2",
+    "vuetify": "^3.3.10",
     "yup": "^0.32.8"
   },
   "devDependencies": {
