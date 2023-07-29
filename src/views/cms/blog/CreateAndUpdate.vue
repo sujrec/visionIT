@@ -181,11 +181,11 @@ import {
   ref,
 } from "vue";
 import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
-import BlogService from "@/core/services/cms/blog/BlogService";
-import BlogCategoryService from "@/core/services/cms/blog/category/BlogCategoryService";
 import { useVuelidate } from "@vuelidate/core";
 import { required } from "@vuelidate/validators";
 import { useRoute, useRouter } from "vue-router";
+import BlogService from "../../../services/cms/blog/BlogService";
+import BlogCategoryService from "../../../services/cms/blog/category/BlogCategoryService";
 
 const blogService = new BlogService();
 const blogCategory = new BlogCategoryService();

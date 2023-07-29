@@ -296,11 +296,11 @@ export default defineComponent({
     };
 
     const deleteEvent = (id: number) => {
-      for (let i = 0; i < events.value.length; i++) {
-        if (events.value[i] === id) {
-          events.value.splice(i, 1);
+      eventService.delete(id).then((response) => {
+        if (response.data.status == "OK") {
+          getAllEvent();
         }
-      }
+      });
     };
 
     const sort = (sort: Sort) => {
