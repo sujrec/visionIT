@@ -70,8 +70,6 @@ export default defineComponent({
 
     const dataFields = ref();
 
-    const formData = ref();
-
     const isRouter = ref(null);
 
     const is_form_data = ref(false);

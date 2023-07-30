@@ -249,7 +249,7 @@ export default {
     }
 
     function createOrUpdateJson() {
-      console.log("sasda")
+      console.log("sasda");
 
       if (edit.value) {
         event.emit(eventName.value, { fData: formData.value, id: id.value });

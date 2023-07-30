@@ -6,20 +6,18 @@
         <v-col cols="12" class="text-right">
           <div class="dropdown">
             <a
-                class="btn btn-sm btn-light btn-active-light-primary"
-                role="button"
-                data-bs-toggle="dropdown"
-                aria-expanded="false"
+              class="btn btn-sm btn-light btn-active-light-primary"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
             >
               <i class="fa-solid fa-ellipsis"></i>
             </a>
 
             <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
               <li>
-                <a
-                    @click="exportExcel"
-                    class="dropdown-item cursor-pointer"
-                ><i class="fa-solid fa-file-excel mx-4"></i>Export</a
+                <a @click="exportExcel" class="dropdown-item cursor-pointer"
+                  ><i class="fa-solid fa-file-excel mx-4"></i>Export</a
                 >
               </li>
             </ul>
@@ -66,9 +64,22 @@
         checkbox-label="id"
       >
         <template v-slot:full_name="{ row: item }">
-          <a  @click="editUser(item.id, item)" class="text-gray-600 text-hover-primary mb-1">
-            <v-avatar v-if="item.image_path" :image="item.image_path['original']" rounded size="64"></v-avatar>
-            <v-avatar v-else :image="getAssetPath('media/logos/default.png')" rounded size="64"></v-avatar>
+          <a
+            @click="editUser(item.id, item)"
+            class="text-gray-600 text-hover-primary mb-1"
+          >
+            <v-avatar
+              v-if="item.image_path"
+              :image="item.image_path['original']"
+              rounded
+              size="64"
+            ></v-avatar>
+            <v-avatar
+              v-else
+              :image="getAssetPath('media/logos/default.png')"
+              rounded
+              size="64"
+            ></v-avatar>
             {{ item.full_name }}
           </a>
         </template>
@@ -341,9 +352,9 @@ export default defineComponent({
       getAllUser();
       instance.value = getCurrentInstance();
       instance.value.parent.parent.parent.refs["toolBar"].getTitleAndFields(
-          "user",
-          fields,
-          true
+        "user",
+        fields,
+        true
       );
       event.on("create-or-update-user", (data) => {
         if (data.id) {

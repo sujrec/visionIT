@@ -42,11 +42,12 @@ export default class UserService {
   exportExcelFile(data = {}) {
     let url = `${apiURL}/admin/user/export/excel`;
     if (data != null && data != "") {
-      let queryString = Object.keys(data).map((key) => {
-        return encodeURIComponent(key) + '=' + encodeURIComponent(data[key])
-      }).join('&');
-      url = url + '?' + queryString;
-
+      const queryString = Object.keys(data)
+        .map((key) => {
+          return encodeURIComponent(key) + "=" + encodeURIComponent(data[key]);
+        })
+        .join("&");
+      url = url + "?" + queryString;
     }
     window.open(url, "_blank");
   }
