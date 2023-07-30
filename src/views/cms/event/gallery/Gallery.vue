@@ -174,7 +174,7 @@ export default defineComponent({
 
     const eventId = ref();
 
-    const loading = ref(false);
+    let loading = false;
 
     let refFile;
 
@@ -201,7 +201,7 @@ export default defineComponent({
     }
 
     function uploadImages() {
-      loading.value = true;
+      loading = true;
       let eventGallery = formData();
       eventGalleryService
         .store(eventId.value, eventGallery)
@@ -210,11 +210,11 @@ export default defineComponent({
             getAllEvent();
             images.value = [];
             files.value = [];
-            loading.value = false;
+            loading = false;
           }
         })
         .catch(() => {
-          loading.value = false;
+          loading = false;
         });
     }
 
@@ -322,6 +322,7 @@ export default defineComponent({
     return {
       files,
       images,
+      loading,
       clearAll,
       maxImage,
       fileType,
