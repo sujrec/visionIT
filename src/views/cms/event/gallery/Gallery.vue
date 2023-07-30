@@ -80,7 +80,7 @@
         <v-divider></v-divider>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="primary" @click="uploadImages" variant="elevated"
+          <v-btn color="primary" :loading="loading" @click="uploadImages" variant="elevated"
             >Upload
           </v-btn>
         </v-card-actions>
@@ -170,6 +170,8 @@ export default defineComponent({
 
     const eventId = ref();
 
+    const loading = ref(false);
+
     let refFile;
 
     onMounted(() => {
@@ -195,6 +197,7 @@ export default defineComponent({
     }
 
     function uploadImages() {
+      loading.value = true;
       let eventGallery = formData();
       eventGalleryService
         .store(eventId.value, eventGallery)
@@ -203,8 +206,11 @@ export default defineComponent({
             getAllEvent();
             images.value = [];
             files.value = [];
+            loading.value = false;
           }
-        });
+        }).catch(() => {
+        loading.value = false;
+      });
     }
 
     const deleteImg = (index) => {
@@ -229,7 +235,7 @@ export default defineComponent({
           event.currentTarget.files.length + files.value.length;
       }
       if (event && event.dataTransfer && event.dataTransfer.files) {
-        totalUploadImage = event.dataTransfer.files.length + files.value.length;
+        totalUploadImage = event.dataTransfer.files.length + files.value.length + eventGalleries.value.length;
       }
       if (checkMaxFile(totalUploadImage)) {
         return;
