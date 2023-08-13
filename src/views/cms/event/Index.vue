@@ -106,7 +106,7 @@
 <script lang="ts">
 import {
   defineComponent,
-  getCurrentInstance,
+  getCurrentInstance, inject,
   onMounted,
   reactive,
   ref,
@@ -126,6 +126,8 @@ export default defineComponent({
     Datatable,
   },
   setup() {
+    const confirm: (any) = inject("vue3-confirm-dialog-box");
+
     const fields = reactive({
       title: [
         {
@@ -296,10 +298,24 @@ export default defineComponent({
     };
 
     const deleteEvent = (id: number) => {
-      eventService.delete(id).then((response) => {
-        if (response.data.status == "OK") {
-          getAllEvent();
-        }
+      confirm({
+        message: "Are you sure?",
+        button: {
+          no: "No",
+          yes: "Yes",
+        },
+        /**
+         * Callback Function
+         * @param {Boolean} confirm
+         */
+        callback: (confirm: boolean) => {
+          console.log(confirm);
+          eventService.delete(id).then((response) => {
+            if (response.data.status == "OK") {
+              getAllEvent();
+            }
+          });
+        },
       });
     };
 

@@ -1,6 +1,7 @@
 <template>
   <RouterView />
   <notifications position="bottom right" />
+  <vue3-confirm-dialog-box></vue3-confirm-dialog-box>
 </template>
 
 <script lang="ts">
