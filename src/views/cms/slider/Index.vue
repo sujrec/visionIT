@@ -80,12 +80,12 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, getCurrentInstance, onMounted, ref } from "vue";
+import { useRouter } from "vue-router";
+import {defineComponent, getCurrentInstance, inject, onMounted, ref} from "vue";
 import Datatable from "@/components/kt-datatable/KTDataTable.vue";
 import type { Sort } from "@/components/kt-datatable/table-partials/models";
 import arraySort from "array-sort";
 import SliderService from "@/services/cms/slider/SliderService";
-import { useRouter } from "vue-router";
 
 const slider = new SliderService();
 export default defineComponent({
@@ -94,6 +94,9 @@ export default defineComponent({
     Datatable,
   },
   setup() {
+    const confirm: any = inject("vue3-confirm-dialog-box");
+    const snotify: any = inject("vue3-notify");
+
     const router = useRouter();
 
     const tableHeader = ref([
@@ -154,11 +157,27 @@ export default defineComponent({
     };
 
     const deleteSlider = (id: number) => {
-      for (let i = 0; i < sliders.value.length; i++) {
-        if (sliders.value[i] === id) {
-          sliders.value.splice(i, 1);
-        }
-      }
+      confirm({
+        message: "Are you sure?",
+        button: {
+          no: "No",
+          yes: "Yes",
+        },
+        /**
+         * Callback Function
+         * @param {Boolean} confirm
+         */
+        callback: (confirm: boolean) => {
+          if (confirm) {
+            slider.delete(id).then((response) => {
+              if (response.data.status == "OK") {
+                snotify.success("Delete successfully");
+                getAllSlider();
+              }
+            });
+          }
+        },
+      });
     };
 
     const sort = (sort: Sort) => {
