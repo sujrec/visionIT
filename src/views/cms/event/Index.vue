@@ -106,7 +106,8 @@
 <script lang="ts">
 import {
   defineComponent,
-  getCurrentInstance, inject,
+  getCurrentInstance,
+  inject,
   onMounted,
   reactive,
   ref,
@@ -126,8 +127,8 @@ export default defineComponent({
     Datatable,
   },
   setup() {
-    const confirm: (any) = inject("vue3-confirm-dialog-box");
-    const snotify: (any) = inject("vue3-notify");
+    const confirm: any = inject("vue3-confirm-dialog-box");
+    const snotify: any = inject("vue3-notify");
 
     const fields = reactive({
       title: [
@@ -310,7 +311,7 @@ export default defineComponent({
          * @param {Boolean} confirm
          */
         callback: (confirm: boolean) => {
-          if(confirm) {
+          if (confirm) {
             eventService.delete(id).then((response) => {
               if (response.data.status == "OK") {
                 snotify.success("Successfully");

@@ -186,6 +186,33 @@ const routes: Array<RouteRecordRaw> = [
           breadcrumbs: ["Email Template"],
         },
       },
+      {
+        path: "slider",
+        name: "slider",
+        component: () => import("@/views/cms/slider/Index.vue"),
+        meta: {
+          pageTitle: "Slider",
+          breadcrumbs: ["Slider"],
+        },
+      },
+      {
+        path: "slider/create",
+        name: "slider-create",
+        component: () => import("@/views/cms/slider/CreateAndUpdate.vue"),
+        meta: {
+          pageTitle: "Add Slider",
+          breadcrumbs: ["Add Slider"],
+        },
+      },
+      {
+        path: "slider/:id/edit",
+        name: "slider-edit",
+        component: () => import("@/views/cms/slider/CreateAndUpdate.vue"),
+        meta: {
+          pageTitle: "Edit Slider",
+          breadcrumbs: ["Edit Slider"],
+        },
+      },
     ],
   },
   {

@@ -22,7 +22,7 @@ export default class EventGalleryService {
     const url = `${this.#api}/${eventId}/gallery/${id}`;
     return apiService.get(url);
   }
-  sort(data=[]){
+  sort(data = []) {
     const url = `${this.#api}/sort`;
     return apiService.post(url, data);
   }

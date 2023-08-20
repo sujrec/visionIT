@@ -49,6 +49,12 @@ const HeaderMenuConfig: Array<HeaderMenuConfig> = [
         keenthemesIcon: "element-11",
         fontawesomeIcon: "fas fa-arrow-up-right-from-square",
       },
+      {
+        heading: "Slider",
+        route: "slider",
+        keenthemesIcon: "element-11",
+        fontawesomeIcon: "fas fa-image",
+      },
     ],
   },
   {
