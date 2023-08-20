@@ -31,9 +31,12 @@ import { initKtIcon } from "@/core/plugins/keenthemes";
 import CKEditor from "@ckeditor/ckeditor5-vue";
 
 import "@/core/plugins/prismjs";
-import Notifications from "@kyvg/vue3-notification";
 import Vue3ConfirmDialogBox from "vue3-confirm-dialog-box";
 import "vue3-confirm-dialog-box/style";
+
+// @ts-ignore
+import snotify from "vue3-notification";
+// import "vue3-notifcation/style.css";
 
 const app = createApp(App);
 const pinia = createPinia();
@@ -43,10 +46,9 @@ app.use(router);
 app.use(ElementPlus);
 app.use(vuetify);
 app.use(CKEditor);
-app.use(Notifications);
 app.use(Vue3ConfirmDialogBox);
+app.use(snotify);
 app.component("vue3-confirm-dialog-box", Vue3ConfirmDialogBox.default);
-
 
 ApiService.init(app);
 initApexCharts(app);

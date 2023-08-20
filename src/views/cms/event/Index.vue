@@ -127,6 +127,7 @@ export default defineComponent({
   },
   setup() {
     const confirm: (any) = inject("vue3-confirm-dialog-box");
+    const snotify: (any) = inject("vue3-notify");
 
     const fields = reactive({
       title: [
@@ -309,12 +310,14 @@ export default defineComponent({
          * @param {Boolean} confirm
          */
         callback: (confirm: boolean) => {
-          console.log(confirm);
-          eventService.delete(id).then((response) => {
-            if (response.data.status == "OK") {
-              getAllEvent();
-            }
-          });
+          if(confirm) {
+            eventService.delete(id).then((response) => {
+              if (response.data.status == "OK") {
+                snotify.success("Successfully");
+                getAllEvent();
+              }
+            });
+          }
         },
       });
     };
