@@ -32,11 +32,9 @@ import CKEditor from "@ckeditor/ckeditor5-vue";
 
 import "@/core/plugins/prismjs";
 import Vue3ConfirmDialogBox from "vue3-confirm-dialog-box";
-import "vue3-confirm-dialog-box/style";
 
 // @ts-ignore
 import snotify from "vue3-notification";
-// import "vue3-notifcation/style.css";
 
 const app = createApp(App);
 const pinia = createPinia();
