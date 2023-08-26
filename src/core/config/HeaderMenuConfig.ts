@@ -55,6 +55,12 @@ const HeaderMenuConfig: Array<HeaderMenuConfig> = [
         keenthemesIcon: "element-11",
         fontawesomeIcon: "fas fa-image",
       },
+      {
+        heading: "News and updates",
+        route: "news-and-updates",
+        keenthemesIcon: "element-11",
+        fontawesomeIcon: "fas fa-newspaper",
+      },
     ],
   },
   {

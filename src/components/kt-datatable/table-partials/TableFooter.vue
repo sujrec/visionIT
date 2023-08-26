@@ -1,6 +1,7 @@
 <template>
   <div class="row">
     <TableItemsPerPageSelect
+      v-if="pageCount > 10"
       v-model:itemsPerPage="itemsCountInTable"
       :items-per-page-dropdown-enabled="itemsPerPageDropdownEnabled"
     />

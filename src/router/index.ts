@@ -213,6 +213,15 @@ const routes: Array<RouteRecordRaw> = [
           breadcrumbs: ["Edit Slider"],
         },
       },
+      {
+        path: "news-and-updates",
+        name: "news-and-updates",
+        component: () => import("@/views/cms/news-and-updates/Index.vue"),
+        meta: {
+          pageTitle: "News and updates",
+          breadcrumbs: ["News and updates"],
+        },
+      },
     ],
   },
   {

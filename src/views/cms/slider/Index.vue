@@ -3,7 +3,7 @@
     <div class="card-body pt-0">
       <!--begin::Search-->
       <div
-        class="search-wrapper border-outline mb-5 px-3 py-5 d-sm-flex justify-content-start"
+        class="search-wrapper border-outline mt-4 mb-4 pt-5 px-5 d-sm-flex justify-content-start bg-gray-200"
       >
         <v-row>
           <v-col cols="12" md="6">
@@ -81,7 +81,13 @@
 
 <script lang="ts">
 import { useRouter } from "vue-router";
-import {defineComponent, getCurrentInstance, inject, onMounted, ref} from "vue";
+import {
+  defineComponent,
+  getCurrentInstance,
+  inject,
+  onMounted,
+  ref,
+} from "vue";
 import Datatable from "@/components/kt-datatable/KTDataTable.vue";
 import type { Sort } from "@/components/kt-datatable/table-partials/models";
 import arraySort from "array-sort";

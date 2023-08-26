@@ -168,7 +168,7 @@ export default {
 
     const title = ref("");
 
-    const eventName = ref(null);
+    const eventName = ref("");
 
     const errors = ref([]);
 
@@ -204,7 +204,7 @@ export default {
       }
       formData.value = tempObj;
 
-      eventName.value = "create-or-update-" + title.value.replace(" ", "-");
+      eventName.value = "create-or-update-" + title.value.replace(/\s/g, "-");
     }
 
     function resetForm() {
@@ -249,8 +249,6 @@ export default {
     }
 
     function createOrUpdateJson() {
-      console.log("sasda");
-
       if (edit.value) {
         event.emit(eventName.value, { fData: formData.value, id: id.value });
       } else {
@@ -298,6 +296,7 @@ export default {
       editor,
       editorConfig,
       openDialog,
+      eventName,
       closeDialog,
       createOrUpdate,
     };

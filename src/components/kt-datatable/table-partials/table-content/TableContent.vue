@@ -28,7 +28,7 @@
       </TableBodyRow>
       <template v-else>
         <tr class="odd">
-          <td colspan="7" class="dataTables_empty">
+          <td colspan="10" class="dataTables_empty text-center">
             {{ emptyTableText }}
           </td>
         </tr>
