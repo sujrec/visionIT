@@ -222,6 +222,15 @@ const routes: Array<RouteRecordRaw> = [
           breadcrumbs: ["News and updates"],
         },
       },
+      {
+        path: "email-response",
+        name: "email-response",
+        component: () => import("@/views/cms/email-response/Index.vue"),
+        meta: {
+          pageTitle: "Email response",
+          breadcrumbs: ["Email response"],
+        },
+      },
     ],
   },
   {

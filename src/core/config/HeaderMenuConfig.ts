@@ -61,6 +61,12 @@ const HeaderMenuConfig: Array<HeaderMenuConfig> = [
         keenthemesIcon: "element-11",
         fontawesomeIcon: "fas fa-newspaper",
       },
+      {
+        heading: "Email response",
+        route: "email-response",
+        keenthemesIcon: "element-11",
+        fontawesomeIcon: "fas fa-envelope",
+      },
     ],
   },
   {

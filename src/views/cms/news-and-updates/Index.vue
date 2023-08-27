@@ -32,7 +32,7 @@
       <Datatable
         @on-sort="sort"
         @on-items-select="onItemSelect"
-        :data="events"
+        :data="newsAndUpdates"
         :header="tableHeader"
         :enable-items-per-page-dropdown="true"
         :checkbox-enabled="true"
@@ -118,7 +118,7 @@ import event from "@/core/helpers/event";
 import { getAssetPath } from "@/core/helpers/assets";
 import NewsAndUpdatesService from "@/services/cms/news-and-updates/NewsAndUpdatesService";
 
-const eventService = new NewsAndUpdatesService();
+const news_updates = new NewsAndUpdatesService();
 
 export default defineComponent({
   name: "cms-event",
@@ -204,7 +204,7 @@ export default defineComponent({
 
     const selectedIds = ref<Array<number>>([]);
 
-    const events = ref([]);
+    const newsAndUpdates = ref([]);
 
     const search = ref({
       title: "",
@@ -232,8 +232,8 @@ export default defineComponent({
     }
 
     function getAllNewsAndUpdates() {
-      eventService.paginate(search.value).then((response) => {
-        events.value = response.data.data;
+      news_updates.paginate(search.value).then((response) => {
+        newsAndUpdates.value = response.data.data;
       });
     }
 
@@ -242,7 +242,7 @@ export default defineComponent({
     }
 
     function create(item) {
-      eventService.store(item).then((response) => {
+      news_updates.store(item).then((response) => {
         if (response.data.status == "OK") {
           closeDialog();
           getAllNewsAndUpdates();
@@ -251,7 +251,7 @@ export default defineComponent({
     }
 
     function edit(id, item) {
-      eventService.update(id, item).then((response) => {
+      news_updates.update(id, item).then((response) => {
         if (response.data.status == "OK") {
           closeDialog();
           getAllNewsAndUpdates();
@@ -283,7 +283,7 @@ export default defineComponent({
          */
         callback: (confirm: boolean) => {
           if (confirm) {
-            eventService.delete(id).then((response) => {
+            news_updates.delete(id).then((response) => {
               if (response.data.status == "OK") {
                 snotify.success("Successfully");
                 getAllNewsAndUpdates();
@@ -297,7 +297,7 @@ export default defineComponent({
     const sort = (sort: Sort) => {
       const reverse: boolean = sort.order === "asc";
       if (sort.label) {
-        arraySort(events.value, sort.label, { reverse });
+        arraySort(newsAndUpdates.value, sort.label, { reverse });
       }
     };
 
@@ -306,7 +306,7 @@ export default defineComponent({
     };
 
     return {
-      events,
+      newsAndUpdates,
       tableHeader,
       deleteNewsAndUpdates,
       search,
