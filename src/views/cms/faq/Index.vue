@@ -95,6 +95,7 @@ import {
   defineComponent,
   getCurrentInstance,
   onMounted,
+  inject,
   reactive,
   ref,
 } from "vue";
@@ -113,6 +114,9 @@ export default defineComponent({
     Datatable,
   },
   setup() {
+    const confirm: any = inject("vue3-confirm-dialog-box");
+    const snotify: any = inject("vue3-notify");
+
     const fields = reactive({
       title: [
         {
@@ -209,6 +213,7 @@ export default defineComponent({
       faq.store(item).then((response) => {
         if (response.data.status == "OK") {
           closeDialog();
+          snotify.success("Successfully");
           getAllFaq();
         }
       });
@@ -218,6 +223,7 @@ export default defineComponent({
       faq.update(id, item).then((response) => {
         if (response.data.status == "OK") {
           closeDialog();
+          snotify.success("Successfully");
           getAllFaq();
         }
       });
@@ -264,10 +270,26 @@ export default defineComponent({
     };
 
     const deleteFaq = (id: number) => {
-      faq.delete(id).then((response) => {
-        if (response.data.status == "OK") {
-          getAllFaq();
-        }
+      confirm({
+        message: "Are you sure?",
+        button: {
+          no: "No",
+          yes: "Yes",
+        },
+        /**
+         * Callback Function
+         * @param {Boolean} confirm
+         */
+        callback: (confirm: boolean) => {
+          if (confirm) {
+            faq.delete(id).then((response) => {
+              if (response.data.status == "OK") {
+                snotify.success("Successfully");
+                getAllFaq();
+              }
+            });
+          }
+        },
       });
     };
 

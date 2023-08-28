@@ -52,12 +52,35 @@
         </template>
 
         <template v-slot:actions="{ row: item }">
-          <a @click="editFaqCategory(item.id, item)">
-            <i class="cursor-pointer fa-solid fa-edit"></i>
-          </a>
-          <a @click="deleteFaqCategory(item.id)">
-            <i class="cursor-pointer m-2 fa-solid fa-trash"></i>
-          </a>
+          <div class="dropdown">
+            <a
+              class="btn btn-sm btn-light btn-active-light-primary"
+              role="button"
+              id="dropdownMenuLink"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i class="fa-solid fa-ellipsis"></i>
+            </a>
+
+            <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+
+              <li>
+                <a
+                  @click="editFaqCategory(item.id, item)"
+                  class="dropdown-item cursor-pointer"
+                  ><i class="fa-solid fa-pencil mx-4"></i>Edit</a
+                >
+              </li>
+              <li>
+                <a
+                  @click="deleteFaqCategory(item.id)"
+                  class="dropdown-item cursor-pointer"
+                  ><i class="fa-solid fa-trash mx-4"></i>Delete</a
+                >
+              </li>
+            </ul>
+          </div>
         </template>
       </Datatable>
     </div>
@@ -68,6 +91,7 @@
 import {
   defineComponent,
   getCurrentInstance,
+  inject,
   onMounted,
   reactive,
   ref,
@@ -77,6 +101,7 @@ import type { Sort } from "@/components/kt-datatable/table-partials/models";
 import arraySort from "array-sort";
 import event from "@/core/helpers/event";
 import FaqCategoryService from "@/services/cms/faq/category/FaqCategoryService";
+import { useRouter } from "vue-router";
 
 const faqCategory = new FaqCategoryService();
 export default defineComponent({
@@ -85,6 +110,9 @@ export default defineComponent({
     Datatable,
   },
   setup() {
+    const confirm: any = inject("vue3-confirm-dialog-box");
+    const snotify: any = inject("vue3-notify");
+
     const fields = reactive({
       title: [
         {
@@ -155,6 +183,7 @@ export default defineComponent({
       faqCategory.create(item).then((response) => {
         if (response.data.status == "OK") {
           closeDialog();
+          snotify.success("Successfully");
           getAllFaqCategory();
         }
       });
@@ -209,10 +238,26 @@ export default defineComponent({
     };
 
     const deleteFaqCategory = (id: number) => {
-      faqCategory.delete(id).then((response) => {
-        if (response.data.status == "OK") {
-          getAllFaqCategory();
-        }
+      confirm({
+        message: "Are you sure?",
+        button: {
+          no: "No",
+          yes: "Yes",
+        },
+        /**
+         * Callback Function
+         * @param {Boolean} confirm
+         */
+        callback: (confirm: boolean) => {
+          if (confirm) {
+            faqCategory.delete(id).then((response) => {
+              if (response.data.status == "OK") {
+                snotify.success("Successfully");
+                getAllFaqCategory();
+              }
+            });
+          }
+        },
       });
     };
 
