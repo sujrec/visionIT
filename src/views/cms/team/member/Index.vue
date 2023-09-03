@@ -81,7 +81,7 @@
               </li>
               <li>
                 <a
-                  @click="deleteTeamMember(item.id)"
+                  @click="deleteTeamMember(item.team_id, item.id)"
                   class="dropdown-item cursor-pointer"
                   ><i class="fa-solid fa-trash mx-4"></i>Delete</a
                 >
@@ -273,14 +273,7 @@ export default defineComponent({
       instance.value.parent.parent.parent.refs["toolBar"].closeDialog();
     }
 
-    const deleteFewTeamMembers = () => {
-      selectedIds.value.forEach((item) => {
-        deleteTeamMember(item);
-      });
-      selectedIds.value.length = 0;
-    };
-
-    const deleteTeamMember = (id: number) => {
+    const deleteTeamMember = (teamId: number, id: number) => {
       confirm({
         message: "Are you sure?",
         button: {
@@ -293,7 +286,7 @@ export default defineComponent({
          */
         callback: (confirm: boolean) => {
           if (confirm) {
-            teamMember.delete(id).then((response) => {
+            teamMember.delete(teamId, id).then((response) => {
               if (response.data.status == "OK") {
                 snotify.success("Successfully");
                 getAllTeamMember();
@@ -324,7 +317,6 @@ export default defineComponent({
       deleteTeamMember,
       searchTeamMember,
       selectedIds,
-      deleteFewTeamMembers,
       onItemSelect,
       editTeamMember,
     };

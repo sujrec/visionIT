@@ -169,6 +169,27 @@ export default defineComponent({
       title: "",
     });
 
+
+    onMounted(() => {
+      getAllFaqCategory();
+      instance.value = getCurrentInstance();
+      instance.value.parent.parent.parent.refs["toolBar"].getTitleAndFields(
+          "faq category",
+          fields,
+          false
+      );
+      instance.value.parent.parent.parent.refs[
+          "toolBar"
+          ].getSecondTitleAndRoute(null, null);
+      event.on("create-or-update-faq-category", (data) => {
+        if (data.id) {
+          edit(data.id, data.fData);
+        } else {
+          create(data.fData);
+        }
+      });
+    });
+
     function getAllFaqCategory() {
       faqCategory.paginate(search.value).then((response) => {
         faqCategories.value = response.data.data;
@@ -201,26 +222,6 @@ export default defineComponent({
     function closeDialog() {
       instance.value.parent.parent.parent.refs["toolBar"].closeDialog();
     }
-
-    onMounted(() => {
-      getAllFaqCategory();
-      instance.value = getCurrentInstance();
-      instance.value.parent.parent.parent.refs["toolBar"].getTitleAndFields(
-        "faq category",
-        fields,
-        true
-      );
-      instance.value.parent.parent.parent.refs[
-        "toolBar"
-      ].getSecondTitleAndRoute(null, null);
-      event.on("create-or-update-faq-category", (data) => {
-        if (data.id) {
-          edit(data.id, data.fData);
-        } else {
-          create(data.fData);
-        }
-      });
-    });
 
     const deleteFewCustomers = () => {
       selectedIds.value.forEach((item) => {
