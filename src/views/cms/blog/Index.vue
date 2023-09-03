@@ -54,11 +54,7 @@
         </template>
 
         <template v-slot:blog_category="{ row: item }">
-          <ul v-if="item.categories.length > 0">
-            <li v-for="(category, index) in item.categories" :key="index">
-              {{ category.title }}
-            </li>
-          </ul>
+          {{ item.blog_category }}
         </template>
 
         <template v-slot:status="{ row: item }">
@@ -66,24 +62,34 @@
         </template>
 
         <template v-slot:actions="{ row: item }">
-          <a
-            @click="editBlog(item.id)"
-            class="btn btn-sm btn-light btn-active-light-primary"
-            data-kt-menu-trigger="click"
-            data-kt-menu-placement="bottom-end"
-            data-kt-menu-flip="top-end"
-          >
-            <i class="fa-solid fa-edit"></i>
-          </a>
-          <a
-            @click="deleteBlog(item.id)"
-            class="m-2 btn btn-sm btn-light btn-active-light-primary"
-            data-kt-menu-trigger="click"
-            data-kt-menu-placement="bottom-end"
-            data-kt-menu-flip="top-end"
-          >
-            <i class="fa-solid fa-trash"></i>
-          </a>
+          <div class="dropdown">
+            <a
+              class="btn btn-sm btn-light btn-active-light-primary"
+              role="button"
+              id="dropdownMenuLink"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i class="fa-solid fa-ellipsis"></i>
+            </a>
+
+            <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+              <li>
+                <a
+                  @click="editBlog(item.id, item)"
+                  class="dropdown-item cursor-pointer"
+                  ><i class="fa-solid fa-pencil mx-4"></i>Edit</a
+                >
+              </li>
+              <li>
+                <a
+                  @click="deleteBlog(item.id)"
+                  class="dropdown-item cursor-pointer"
+                  ><i class="fa-solid fa-trash mx-4"></i>Delete</a
+                >
+              </li>
+            </ul>
+          </div>
         </template>
       </Datatable>
     </div>
@@ -91,7 +97,14 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, getCurrentInstance, onMounted, ref } from "vue";
+import { 
+  defineComponent, 
+  getCurrentInstance, 
+  onMounted, 
+  inject, 
+  reactive, 
+  ref 
+} from "vue";
 import Datatable from "@/components/kt-datatable/KTDataTable.vue";
 import type { Sort } from "@/components/kt-datatable/table-partials/models";
 import arraySort from "array-sort";
@@ -107,6 +120,9 @@ export default defineComponent({
     Datatable,
   },
   setup() {
+    const confirm: any = inject("vue3-confirm-dialog-box");
+    const snotify: any = inject("vue3-notify");
+    
     const router = useRouter();
 
     const tableHeader = ref([

@@ -160,6 +160,7 @@ import {
   defineComponent,
   getCurrentInstance,
   onMounted,
+  inject,
   reactive,
   ref,
 } from "vue";
@@ -177,6 +178,9 @@ export default defineComponent({
     Datatable,
   },
   setup() {
+    const confirm: any = inject("vue3-confirm-dialog-box");
+    const snotify: any = inject("vue3-notify");
+
     const fields = reactive({
       first_name: [
         {
@@ -386,6 +390,7 @@ export default defineComponent({
       user.store(item).then((response) => {
         if (response.data.status == "OK") {
           closeDialog();
+          snotify.success("Successfully");
           getAllUser();
         }
       });
@@ -395,6 +400,7 @@ export default defineComponent({
       user.update(id, item).then((response) => {
         if (response.data.status == "OK") {
           closeDialog();
+          snotify.success("Successfully");
           getAllUser();
         }
       });
