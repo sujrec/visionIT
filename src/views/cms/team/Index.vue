@@ -93,6 +93,7 @@ import {
   defineComponent,
   getCurrentInstance,
   onMounted,
+  inject,
   reactive,
   ref,
 } from "vue";
@@ -111,6 +112,9 @@ export default defineComponent({
     Datatable,
   },
   setup() {
+    const confirm: any = inject("vue3-confirm-dialog-box");
+    const snotify: any = inject("vue3-notify");
+    
     const fields = reactive({
       title: [
         {
@@ -236,6 +240,7 @@ export default defineComponent({
       team.store(item).then((response) => {
         if (response.data.status == "OK") {
           closeDialog();
+          snotify.success("Successfully");
           getAllTeam();
         }
       });
@@ -245,6 +250,7 @@ export default defineComponent({
       team.update(id, item).then((response) => {
         if (response.data.status == "OK") {
           closeDialog();
+          snotify.success("Successfully");
           getAllTeam();
         }
       });

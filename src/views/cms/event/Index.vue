@@ -257,6 +257,7 @@ export default defineComponent({
       eventService.store(item).then((response) => {
         if (response.data.status == "OK") {
           closeDialog();
+          snotify.success("Successfully");
           getAllEvent();
         }
       });
@@ -266,6 +267,7 @@ export default defineComponent({
       eventService.update(id, item).then((response) => {
         if (response.data.status == "OK") {
           closeDialog();
+          snotify.success("Successfully");
           getAllEvent();
         }
       });

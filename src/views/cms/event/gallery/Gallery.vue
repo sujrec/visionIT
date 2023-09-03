@@ -143,10 +143,16 @@
 </template>
 
 <script lang="ts">
-import { useRoute } from "vue-router";
-import { useNotification } from "@kyvg/vue3-notification";
-import { defineComponent, getCurrentInstance, onMounted, ref } from "vue";
+import {
+  defineComponent,
+  getCurrentInstance,
+  inject,
+  onMounted,
+  reactive,
+  ref,
+} from "vue";
 import EventGalleryService from "@/services/cms/event/gallery/EventGalleryService";
+import { useRoute } from "vue-router";
 
 const eventGalleryService = new EventGalleryService();
 export default defineComponent({
@@ -154,7 +160,8 @@ export default defineComponent({
   setup() {
     const instance = ref();
 
-    const { notify } = useNotification();
+    const confirm: any = inject("vue3-confirm-dialog-box");
+    const snotify: any = inject("vue3-notify");
 
     const route = useRoute();
 
@@ -207,6 +214,7 @@ export default defineComponent({
         .store(eventId.value, eventGallery)
         .then((response) => {
           if (response.data.status == "OK") {
+            snotify.success("Successfully");
             getAllEvent();
             images.value = [];
             files.value = [];
@@ -231,7 +239,7 @@ export default defineComponent({
       let totalUploadImage = 0;
 
       if (galleries.value.length == 5)
-        return notify({
+        return snotify({
           title: "You Have Uploaded Maximum Image",
           type: "error",
         });
@@ -290,7 +298,7 @@ export default defineComponent({
       }
 
       if (fileType.value.length !== files.length) {
-        notify({
+        snotify({
           title: "Unsupported File Type !!",
           text: "Please, upload another file",
           type: "error",
@@ -302,7 +310,7 @@ export default defineComponent({
     function checkMaxFile(totalImage) {
       if (totalImage === maxImage) {
         clearAll();
-        notify({
+        snotify({
           title: "Maximum Image Upload is " + maxImage,
           type: "error",
         });
@@ -314,6 +322,7 @@ export default defineComponent({
     const deleteEvent = (id: number) => {
       eventGalleryService.delete(eventId.value, id).then((response) => {
         if (response.data.status == "OK") {
+          snotify.success("Successfully");
           getAllEvent();
         }
       });

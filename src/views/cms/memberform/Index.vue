@@ -422,16 +422,27 @@ export default defineComponent({
     }
 
     function deleteUser(id) {
-      user
-        .delete(id)
-        .then((response) => {
-          users.value = response.data.data;
-        })
-        .catch(() => {});
-    }
-
-    function closeDialog() {
-      instance.value.parent.parent.parent.refs["toolBar"].closeDialog();
+      confirm({
+        message: "Are you sure?",
+        button: {
+          no: "No",
+          yes: "Yes",
+        },
+        /**
+         * Callback Function
+         * @param {Boolean} confirm
+         */
+        callback: (confirm: boolean) => {
+          if (confirm) {
+            user.delete(id).then((response) => {
+              if (response.data.status == "OK") {
+                snotify.success("Successfully");
+                getAllUser();
+              }
+            });
+          }
+        },
+      });
     }
 
     return {

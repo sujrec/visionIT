@@ -60,12 +60,34 @@
         </template>
 
         <template v-slot:actions="{ row: item }">
-          <a @click="editTeamMember(item.id, item)">
-            <i class="cursor-pointer fa-solid fa-edit"></i>
-          </a>
-          <a @click="deleteTeamMember(item.id)">
-            <i class="cursor-pointer m-2 fa-solid fa-trash"></i>
-          </a>
+          <div class="dropdown">
+            <a
+              class="btn btn-sm btn-light btn-active-light-primary"
+              role="button"
+              id="dropdownMenuLink"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i class="fa-solid fa-ellipsis"></i>
+            </a>
+
+            <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+              <li>
+                <a
+                  @click="editTeamMember(item.id, item)"
+                  class="dropdown-item cursor-pointer"
+                  ><i class="fa-solid fa-pencil mx-4"></i>Edit</a
+                >
+              </li>
+              <li>
+                <a
+                  @click="deleteTeamMember(item.id)"
+                  class="dropdown-item cursor-pointer"
+                  ><i class="fa-solid fa-trash mx-4"></i>Delete</a
+                >
+              </li>
+            </ul>
+          </div>
         </template>
       </Datatable>
     </div>
@@ -77,6 +99,7 @@ import {
   defineComponent,
   getCurrentInstance,
   onMounted,
+  inject,
   reactive,
   ref,
 } from "vue";
@@ -97,6 +120,9 @@ export default defineComponent({
     Datatable,
   },
   setup() {
+    const confirm: any = inject("vue3-confirm-dialog-box");
+    const snotify: any = inject("vue3-notify");
+
     const fields = reactive({
       full_name: [
         {
@@ -227,6 +253,7 @@ export default defineComponent({
       teamMember.store(teamId, item).then((response) => {
         if (response.data.status == "OK") {
           closeDialog();
+          snotify.success("Successfully");
           getAllTeamMember();
         }
       });
@@ -236,6 +263,7 @@ export default defineComponent({
       teamMember.update(teamId, id, item).then((response) => {
         if (response.data.status == "OK") {
           closeDialog();
+          snotify.success("Successfully");
           getAllTeamMember();
         }
       });
@@ -253,11 +281,27 @@ export default defineComponent({
     };
 
     const deleteTeamMember = (id: number) => {
-      for (let i = 0; i < teamMembers.value.length; i++) {
-        if (teamMembers.value[i] === id) {
-          teamMembers.value.splice(i, 1);
-        }
-      }
+      confirm({
+        message: "Are you sure?",
+        button: {
+          no: "No",
+          yes: "Yes",
+        },
+        /**
+         * Callback Function
+         * @param {Boolean} confirm
+         */
+        callback: (confirm: boolean) => {
+          if (confirm) {
+            teamMember.delete(id).then((response) => {
+              if (response.data.status == "OK") {
+                snotify.success("Successfully");
+                getAllTeamMember();
+              }
+            });
+          }
+        },
+      });
     };
 
     const sort = (sort: Sort) => {
