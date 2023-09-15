@@ -123,7 +123,7 @@
                 <v-btn
                   class="mt-4 mx-4 float-right"
                   color="red"
-                  @click="deleteEvent(gallery.id)"
+                  @click="deleteEventGallery(gallery.id)"
                   size="x-small"
                   icon="$vuetify"
                   variant="elevated"
@@ -148,7 +148,6 @@ import {
   getCurrentInstance,
   inject,
   onMounted,
-  reactive,
   ref,
 } from "vue";
 import EventGalleryService from "@/services/cms/event/gallery/EventGalleryService";
@@ -173,7 +172,7 @@ export default defineComponent({
 
     const galleries = ref([]);
 
-    const maxImage = 6;
+    const maxImage = 5;
 
     const dropFiles = ref(0);
 
@@ -214,7 +213,7 @@ export default defineComponent({
         .store(eventId.value, eventGallery)
         .then((response) => {
           if (response.data.status == "OK") {
-            snotify.success("Successfully");
+            snotify.success("Upload successfully !!");
             getAllEvent();
             images.value = [];
             files.value = [];
@@ -239,10 +238,7 @@ export default defineComponent({
       let totalUploadImage = 0;
 
       if (galleries.value.length == 5)
-        return snotify({
-          title: "You Have Uploaded Maximum Image",
-          type: "error",
-        });
+        return snotify.error("You Have Uploaded Maximum Image");
       if (event && event.currentTarget && event.currentTarget.files) {
         totalUploadImage =
           event.currentTarget.files.length + files.value.length;
@@ -265,10 +261,12 @@ export default defineComponent({
         images.value.push(URL.createObjectURL(files.value[i]));
       }
     }
+
     function clearAll() {
       images.value = [];
       files.value = [];
     }
+
     function dragOrDrop(event) {
       let totalDropImage: number;
       totalDropImage =
@@ -298,33 +296,42 @@ export default defineComponent({
       }
 
       if (fileType.value.length !== files.length) {
-        snotify({
-          title: "Unsupported File Type !!",
-          text: "Please, upload another file",
-          type: "error",
-        });
-        return true;
-      }
-      return false;
-    }
-    function checkMaxFile(totalImage) {
-      if (totalImage === maxImage) {
-        clearAll();
-        snotify({
-          title: "Maximum Image Upload is " + maxImage,
-          type: "error",
-        });
+        snotify.error("Unsupported File Type !!");
         return true;
       }
       return false;
     }
 
-    const deleteEvent = (id: number) => {
-      eventGalleryService.delete(eventId.value, id).then((response) => {
-        if (response.data.status == "OK") {
-          snotify.success("Successfully");
-          getAllEvent();
-        }
+    function checkMaxFile(totalImage) {
+      if (totalImage === maxImage) {
+        clearAll();
+        snotify.error("Maximum Image Upload is " + maxImage);
+        return true;
+      }
+      return false;
+    }
+
+    const deleteEventGallery = (id: number) => {
+      confirm({
+        message: "Are you sure?",
+        button: {
+          no: "No",
+          yes: "Yes",
+        },
+        /**
+         * Callback Function
+         * @param {Boolean} confirm
+         */
+        callback: (confirm: boolean) => {
+          if (confirm) {
+            eventGalleryService.delete(eventId.value, id).then((response) => {
+              if (response.data.status == "OK") {
+                snotify.success("Delete successfully !!");
+                getAllEvent();
+              }
+            });
+          }
+        },
       });
     };
 
@@ -340,10 +347,10 @@ export default defineComponent({
       deleteImg,
       openUpload,
       dragOrDrop,
-      deleteEvent,
       uploadImages,
       previewImages,
       eventGalleries,
+      deleteEventGallery,
     };
   },
 });

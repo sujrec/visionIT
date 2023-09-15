@@ -171,7 +171,7 @@ const routes: Array<RouteRecordRaw> = [
       {
         path: "site-setting",
         name: "site-setting",
-        component: () => import("@/views/cms/team/member/Index.vue"),
+        component: () => import("@/views/cms/team/Index.vue"),
         meta: {
           pageTitle: "Site Setting",
           breadcrumbs: ["Site Setting"],
@@ -180,7 +180,7 @@ const routes: Array<RouteRecordRaw> = [
       {
         path: "email-template",
         name: "email-template",
-        component: () => import("@/views/cms/team/member/Index.vue"),
+        component: () => import("@/views/cms/team/Index.vue"),
         meta: {
           pageTitle: "Email Template",
           breadcrumbs: ["Email Template"],

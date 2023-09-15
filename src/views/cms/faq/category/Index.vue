@@ -64,7 +64,6 @@
             </a>
 
             <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
-
               <li>
                 <a
                   @click="editFaqCategory(item.id, item)"
@@ -101,7 +100,6 @@ import type { Sort } from "@/components/kt-datatable/table-partials/models";
 import arraySort from "array-sort";
 import event from "@/core/helpers/event";
 import FaqCategoryService from "@/services/cms/faq/category/FaqCategoryService";
-import { useRouter } from "vue-router";
 
 const faqCategory = new FaqCategoryService();
 export default defineComponent({
@@ -169,18 +167,17 @@ export default defineComponent({
       title: "",
     });
 
-
     onMounted(() => {
       getAllFaqCategory();
       instance.value = getCurrentInstance();
       instance.value.parent.parent.parent.refs["toolBar"].getTitleAndFields(
-          "faq category",
-          fields,
-          false
+        "faq category",
+        fields,
+        false
       );
       instance.value.parent.parent.parent.refs[
-          "toolBar"
-          ].getSecondTitleAndRoute(null, null);
+        "toolBar"
+      ].getSecondTitleAndRoute(null, null);
       event.on("create-or-update-faq-category", (data) => {
         if (data.id) {
           edit(data.id, data.fData);

@@ -64,24 +64,34 @@
         </template>
 
         <template v-slot:actions="{ row: item }">
-          <a
-            @click="addTeamMember(item.id)"
-            class="btn btn-sm btn-light btn-active-light-primary"
-            data-kt-menu-trigger="click"
-            data-kt-menu-placement="bottom-end"
-            data-kt-menu-flip="top-end"
-          >
-            <i class="fa-solid fa-add"></i>
-          </a>
-          <a
-            @click="editTeam(item.id, item)"
-            class="m-2 btn btn-sm btn-light btn-active-light-primary"
-            data-kt-menu-trigger="click"
-            data-kt-menu-placement="bottom-end"
-            data-kt-menu-flip="top-end"
-          >
-            <i class="fa-solid fa-edit"></i>
-          </a>
+          <div class="dropdown">
+            <a
+              class="btn btn-sm btn-light btn-active-light-primary"
+              role="button"
+              id="dropdownMenuLink"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i class="fa-solid fa-ellipsis"></i>
+            </a>
+
+            <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+              <li>
+                <a
+                  @click="addTeamMember(item.id)"
+                  class="dropdown-item cursor-pointer"
+                  ><i class="fa-solid fa-add mx-4"></i>Add member</a
+                >
+              </li>
+              <li>
+                <a
+                  @click="editTeam(item.id, item)"
+                  class="dropdown-item cursor-pointer"
+                  ><i class="fa-solid fa-pencil mx-4"></i>Edit</a
+                >
+              </li>
+            </ul>
+          </div>
         </template>
       </Datatable>
     </div>
@@ -114,7 +124,7 @@ export default defineComponent({
   setup() {
     const confirm: any = inject("vue3-confirm-dialog-box");
     const snotify: any = inject("vue3-notify");
-    
+
     const fields = reactive({
       title: [
         {
@@ -240,7 +250,7 @@ export default defineComponent({
       team.store(item).then((response) => {
         if (response.data.status == "OK") {
           closeDialog();
-          snotify.success("Successfully");
+          snotify.success("Create successfully");
           getAllTeam();
         }
       });
@@ -250,7 +260,7 @@ export default defineComponent({
       team.update(id, item).then((response) => {
         if (response.data.status == "OK") {
           closeDialog();
-          snotify.success("Successfully");
+          snotify.success("Update successfully");
           getAllTeam();
         }
       });
@@ -260,19 +270,28 @@ export default defineComponent({
       instance.value.parent.parent.parent.refs["toolBar"].closeDialog();
     }
 
-    const deleteFewCustomers = () => {
-      selectedIds.value.forEach((item) => {
-        deleteCustomer(item);
+    const deleteTeam = (id: number) => {
+      confirm({
+        message: "Are you sure?",
+        button: {
+          no: "No",
+          yes: "Yes",
+        },
+        /**
+         * Callback Function
+         * @param {Boolean} confirm
+         */
+        callback: (confirm: boolean) => {
+          if (confirm) {
+            team.delete(id).then((response) => {
+              if (response.data.status == "OK") {
+                snotify.success("Delete successfully");
+                getAllTeam();
+              }
+            });
+          }
+        },
       });
-      selectedIds.value.length = 0;
-    };
-
-    const deleteCustomer = (id: number) => {
-      for (let i = 0; i < teams.value.length; i++) {
-        if (teams.value[i] === id) {
-          teams.value.splice(i, 1);
-        }
-      }
     };
 
     const sort = (sort: Sort) => {
@@ -287,16 +306,15 @@ export default defineComponent({
     };
 
     return {
-      teams,
-      tableHeader,
-      deleteCustomer,
-      search,
-      searchTeam,
-      selectedIds,
-      deleteFewCustomers,
       sort,
-      onItemSelect,
+      teams,
+      search,
       editTeam,
+      deleteTeam,
+      searchTeam,
+      tableHeader,
+      selectedIds,
+      onItemSelect,
       addTeamMember,
     };
   },

@@ -95,7 +95,7 @@
 
 <script lang="ts">
 import { getAssetPath } from "@/core/helpers/assets";
-import { defineComponent } from "vue";
+import { defineComponent, getCurrentInstance, onMounted, ref } from "vue";
 import Widget1 from "@/components/dashboard-default-widgets/Widget1.vue";
 import Widget2 from "@/components/dashboard-default-widgets/Widget2.vue";
 import Widget3 from "@/components/dashboard-default-widgets/Widget3.vue";
@@ -124,6 +124,19 @@ export default defineComponent({
     MixedWidget5,
   },
   setup() {
+    const instance = ref();
+
+    onMounted(() => {
+      instance.value = getCurrentInstance();
+      instance.value.parent.parent.parent.refs["toolBar"].resetAll();
+      instance.value.parent.parent.parent.refs["toolBar"].getTitleAndFields(
+        null,
+        null,
+        true,
+        null
+      );
+    });
+
     return {
       getAssetPath,
     };

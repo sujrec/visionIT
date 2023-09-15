@@ -163,7 +163,9 @@
                 large
                 >{{ id ? "Update" : "Save" }}
               </v-btn>
-              <v-btn class="btn btn-standard" large>Cancel </v-btn>
+              <v-btn class="btn btn-standard" @click="getToBack" large
+                >Cancel
+              </v-btn>
             </div>
           </div>
         </div>
@@ -251,6 +253,10 @@ export default defineComponent({
         getBlog();
       }
     });
+
+    function getToBack() {
+      router.push({ name: "blog" });
+    }
 
     function getBlog() {
       blogService
@@ -352,10 +358,10 @@ export default defineComponent({
       blog,
       editor,
       loading,
-      getBlog,
+      checkSize,
+      getToBack,
       categories,
       sizeExceed,
-      checkSize,
       createOrUpdate,
       blog_content_types,
     };

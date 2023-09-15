@@ -54,7 +54,11 @@
         </template>
 
         <template v-slot:blog_category="{ row: item }">
-          {{ item.blog_category }}
+          <ul v-if="item.categories.length > 0">
+            <li v-for="(category, index) in item.categories" :key="index">
+              {{ category }}
+            </li>
+          </ul>
         </template>
 
         <template v-slot:status="{ row: item }">
@@ -97,13 +101,12 @@
 </template>
 
 <script lang="ts">
-import { 
-  defineComponent, 
-  getCurrentInstance, 
-  onMounted, 
-  inject, 
-  reactive, 
-  ref 
+import {
+  defineComponent,
+  getCurrentInstance,
+  inject,
+  onMounted,
+  ref,
 } from "vue";
 import Datatable from "@/components/kt-datatable/KTDataTable.vue";
 import type { Sort } from "@/components/kt-datatable/table-partials/models";
@@ -122,7 +125,7 @@ export default defineComponent({
   setup() {
     const confirm: any = inject("vue3-confirm-dialog-box");
     const snotify: any = inject("vue3-notify");
-    
+
     const router = useRouter();
 
     const tableHeader = ref([
@@ -173,7 +176,7 @@ export default defineComponent({
     });
 
     function searchBlog() {
-      getAllBlogCategories();
+      getAllBlog();
     }
 
     function getAllBlogCategories() {
@@ -200,11 +203,27 @@ export default defineComponent({
     };
 
     const deleteBlog = (id: number) => {
-      for (let i = 0; i < blogs.value.length; i++) {
-        if (blogs.value[i] === id) {
-          blogs.value.splice(i, 1);
-        }
-      }
+      confirm({
+        message: "Are you sure?",
+        button: {
+          no: "No",
+          yes: "Yes",
+        },
+        /**
+         * Callback Function
+         * @param {Boolean} confirm
+         */
+        callback: (confirm: boolean) => {
+          if (confirm) {
+            blogCategory.delete(id).then((response) => {
+              if (response.data.status == "OK") {
+                snotify.success("Successfully");
+                getAllBlog();
+              }
+            });
+          }
+        },
+      });
     };
 
     const sort = (sort: Sort) => {

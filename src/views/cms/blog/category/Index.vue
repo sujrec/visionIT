@@ -51,7 +51,7 @@
           <span v-html="item.status"></span>
         </template>
 
-                <template v-slot:actions="{ row: item }">
+        <template v-slot:actions="{ row: item }">
           <div class="dropdown">
             <a
               class="btn btn-sm btn-light btn-active-light-primary"

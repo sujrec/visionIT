@@ -54,7 +54,6 @@
                   <span class="menu-title">{{
                     translate(menuItem.heading)
                   }}</span>
-
                 </router-link>
               </div>
             </template>
