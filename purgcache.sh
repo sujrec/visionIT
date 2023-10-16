@@ -1,8 +1,8 @@
 #!/bin/bash
 
 #Auth Keys
-authEmail="sarfaraz@yelko.com"
-authKey="cfc39305e94bf0d0192ecbf5d501bfa074433"
+authEmail="anilshr25@gmail.com"
+authKey="d0c729337474d1a8234d5cb6e507366302965"
 parametersVariable="-H X-Auth-Email:$authEmail -H X-Auth-Key:$authKey"
 
 #Additional Options
@@ -10,7 +10,7 @@ contentType="\"Content-Type:application/json"\"
 dataFile='{"purge_everything":true}'
 
 #Zone IDs
-allZones=("fa433af2ee5822f33d31eaf49ca036d4", "5631575905d9ce522aa608e06856dd6f")
+allZones=("dcb6b379ab6118273b54e70ed4210344")
 
 #Purge Cache for each zone
 for zoneId in ${allZones[@]};
