@@ -13,7 +13,7 @@ export default defineConfig({
     },
   },
   server: {
-    host: "app.visionclub.local",
+    host: "app.visionclubs.local",
     https: false,
   },
   build: {

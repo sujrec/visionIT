@@ -62,7 +62,7 @@
     "vue3-confirm-dialog-box": "^1.0.1",
     "vue3-draggable-next": "^4.1.4",
     "vue3-notification": "0.0.2",
-    "vuetify": "^3.3.15",
+    "vuetify": "^3.4.3",
     "yup": "^0.32.8"
   },
   "devDependencies": {

@@ -1,4 +1,4 @@
-import ApiService from "../../../../../homestay/app/src/core/services/ApiService";
+import ApiService from "@/core/services/ApiService";
 
 const apiService = ApiService;
 

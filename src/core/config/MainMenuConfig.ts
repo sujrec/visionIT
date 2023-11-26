@@ -18,8 +18,14 @@ const MainMenuConfig: Array<MenuItem> = [
         fontawesomeIcon: "fas fa-gauge",
       },
       {
-        heading: "Admin User",
+        heading: "Admin user",
         route: "/admin-users",
+        keenthemesIcon: "element-11",
+        fontawesomeIcon: "fas fa-users",
+      },
+      {
+        heading: "Club",
+        route: "/club",
         keenthemesIcon: "element-11",
         fontawesomeIcon: "fas fa-users",
       },

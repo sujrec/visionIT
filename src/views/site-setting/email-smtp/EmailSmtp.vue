@@ -10,8 +10,6 @@
           variant="outlined"
         ></v-text-field>
       </v-col>
-    </v-row>
-    <v-row>
       <v-col cols="12" md="12">
         <v-text-field
           v-model="setting.mail_host"
@@ -21,8 +19,6 @@
           variant="outlined"
         ></v-text-field>
       </v-col>
-    </v-row>
-    <v-row>
       <v-col cols="12" md="12">
         <v-text-field
           v-model="setting.mail_port"
@@ -32,8 +28,6 @@
           variant="outlined"
         ></v-text-field>
       </v-col>
-    </v-row>
-    <v-row>
       <v-col cols="12" md="12">
         <v-text-field
           v-model="setting.mail_user_name"
@@ -52,14 +46,28 @@
           variant="outlined"
         ></v-text-field>
       </v-col>
-    </v-row>
-    <v-row>
       <v-col cols="12" md="12">
         <v-text-field
           v-model="setting.mail_encryption"
           label="Encryption"
           hint="Default Tls"
           variant="outlined"
+        ></v-text-field>
+      </v-col>
+      <v-col col="12" md="6">
+        <v-text-field
+          v-model="setting.mail_sender_name"
+          variant="outlined"
+          dense
+          label="Mail Sender Name"
+        ></v-text-field>
+      </v-col>
+      <v-col col="12" md="6">
+        <v-text-field
+          v-model="setting.mail_sender_address"
+          variant="outlined"
+          dense
+          label="Mail Sender"
         ></v-text-field>
       </v-col>
     </v-row>

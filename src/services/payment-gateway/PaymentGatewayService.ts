@@ -1,8 +1,8 @@
-import ApiService from "../../../../../homestay/app/src/core/services/ApiService";
+import ApiService from "@/core/services/ApiService";
 
 const apiService = ApiService;
 
-export default class PaymentgatewayService {
+export default class PaymentGatewayService {
   #api = null;
   constructor() {
     // @ts-ignore

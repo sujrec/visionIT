@@ -2,12 +2,17 @@
   <v-card>
     <v-card-title>
       <div class="d-flex justify-content-end mt-3 mr-4">
-        <v-btn color="primary" @click="createOrUpdate">Save</v-btn>
+        <v-btn
+          class="custom-button"
+          :loading="loading"
+          @click="createOrUpdate"
+          >{{ siteSetting && siteSetting.id ? "Update" : "Save" }}</v-btn
+        >
       </div>
     </v-card-title>
 
     <v-card-text>
-      <v-row>
+      <v-row class="mt-3">
         <v-col cols="12" md="2">
           <v-tabs v-model="tab" direction="vertical" color="primary">
             <v-tab :value="1" class="fs-6">
@@ -50,17 +55,66 @@
 
             <v-window-item :value="2">
               <v-card flat>
-                <SocialMedia
+                <social-media
                   v-model:site-setting="siteSetting"
                   @update-data="updateNewData"
-                ></SocialMedia>
+                ></social-media>
               </v-card>
             </v-window-item>
 
             <v-window-item :value="3">
-              <v-card flat>
-                <p class="fs-2 fw-bold">SMTP Setting</p>
+              <v-card flat v-if="siteSetting.display_smtp_setting">
+                <v-row>
+                  <v-col cols="6" class="text-center">
+                    <v-img
+                      class="d-flex"
+                      src="/media/misc/lock.png"
+                      lazy-src="/media/misc/lock.png"
+                      max-height="150"
+                    >
+                      <template v-slot:placeholder>
+                        <v-row
+                          class="fill-height ma-0"
+                          align="center"
+                          justify="center"
+                        >
+                          <v-progress-circular
+                            indeterminate
+                            color="grey-lighten-5"
+                          ></v-progress-circular>
+                        </v-row>
+                      </template>
+                    </v-img>
 
+                    <v-btn class="custom-button" @click="enableSmtpSetting"
+                      >Remove</v-btn
+                    >
+                  </v-col>
+
+                  <v-col cols="6">
+                    <v-card class="p-5">
+                      <v-card-title class="text-h6 text-md-h5 text-lg-h4"
+                        >Test SMTP Email</v-card-title
+                      >
+                      <v-img class="my-2" max-width="150" :src="testPath">
+                      </v-img>
+                      <v-text-field
+                        v-model="email"
+                        variant="outlined"
+                        label="email"
+                      ></v-text-field>
+                      <v-btn
+                        class="custom-button"
+                        @click="testEmail"
+                        :loading="loading"
+                        >Test</v-btn
+                      >
+                    </v-card>
+                  </v-col>
+                </v-row>
+              </v-card>
+              <v-card flat v-else>
+                <p class="fs-2 fw-bold">SMTP Setting</p>
                 <EmailSmtp
                   v-model:site-setting="siteSetting"
                   @update-data="updateNewData"
@@ -69,12 +123,68 @@
             </v-window-item>
 
             <v-window-item :value="4">
-              <v-card flat>
-                <Storage
-                  v-model:site-setting="siteSetting"
-                  @update-data="updateNewData"
-                >
-                </Storage>
+              <v-card flat v-if="!siteSetting.display_storage">
+                <v-row>
+                  <v-col cols="6" class="text-center">
+                    <v-img
+                      class="d-flex"
+                      src="/media/misc/lock.png"
+                      lazy-src="/media/misc/lock.png"
+                      max-height="150"
+                    >
+                      <template v-slot:placeholder>
+                        <v-row
+                          class="fill-height ma-0"
+                          align="center"
+                          justify="center"
+                        >
+                          <v-progress-circular
+                            indeterminate
+                            color="grey-lighten-5"
+                          ></v-progress-circular>
+                        </v-row>
+                      </template>
+                    </v-img>
+
+                    <v-btn class="custom-button" @click="enableStorage"
+                      >Remove</v-btn
+                    >
+                  </v-col>
+
+                  <v-col cols="6">
+                    <v-card class="p-5">
+                      <v-card-title class="text-h6 text-md-h5 text-lg-h4"
+                        >Test Storage</v-card-title
+                      >
+                      <v-img class="my-2" max-width="150" :src="testPath">
+                      </v-img>
+                      <v-file-input
+                        v-model="image"
+                        prepend-inner-icon="mdi-file"
+                        prepend-icon=""
+                        variant="outlined"
+                        accept="image/*"
+                        label="Image"
+                      ></v-file-input>
+                      <v-btn
+                        class="custom-button"
+                        @click="testStorage"
+                        :loading="loading"
+                        >Test</v-btn
+                      >
+                    </v-card>
+                  </v-col>
+                </v-row>
+              </v-card>
+              <v-card flat v-else>
+                <v-row justify="center">
+                  <v-col cols="12">
+                    <Storage
+                      v-model:site-setting="siteSetting"
+                      @update-data="updateNewData"
+                    />
+                  </v-col>
+                </v-row>
               </v-card>
             </v-window-item>
 
@@ -110,30 +220,30 @@ import {
   ref,
   inject,
 } from "vue";
-import ThemeStyle from "@/views/site-setting/themeStyle/ThemeStyle.vue";
+import ThemeStyle from "@/views/site-setting/theme-style/ThemeStyle.vue";
 import GeneralSetting from "@/views/site-setting/general/GeneralSetting.vue";
-import SiteSettingService from "@/services/site-setting/SiteSettingService";
 import GeneralComposable from "@/composable/GeneralComposable";
-import SocialMedia from "@/views/site-setting/socialmedia/SocialMedia.vue";
 import PaymentGateway from "@/views/site-setting/payment-gateway/PaymentGateway.vue";
 import EmailSmtp from "@/views/site-setting/email-smtp/EmailSmtp.vue";
 import Storage from "@/views/site-setting/storage/Storage.vue";
+import SocialMedia from "@/views/site-setting/social-media/SocialMedia.vue";
+import SiteSettingService from "@/services/site-setting/SiteSettingService";
 
 const siteSettingService = new SiteSettingService();
+
 export default defineComponent({
   name: "site-setting",
   components: {
-    ThemeStyle,
-    PaymentGateway,
-    GeneralSetting,
-    SocialMedia,
-    EmailSmtp,
     Storage,
+    EmailSmtp,
+    ThemeStyle,
+    SocialMedia,
+    GeneralSetting,
+    PaymentGateway,
   },
+
   setup() {
     const snotify: any = inject("vue3-notify");
-
-    const generalComposable = GeneralComposable();
 
     const tab = ref(1);
 
@@ -141,7 +251,25 @@ export default defineComponent({
 
     const siteSetting: any = ref({});
 
+    const generalComposable = GeneralComposable();
+
     const storageOptions = ref(["AWS", "Wasabi", "Local"]);
+
+    function enableStorage() {
+      siteSetting.value.display_storage = true;
+    }
+
+    function enableSmtpSetting() {
+      siteSetting.value.display_smtp_setting = false;
+    }
+
+    const image = ref([]);
+
+    const email = ref([]);
+
+    const loading = ref(false);
+
+    const testPath = ref("");
 
     const colorsVariables = ref({
       login: {
@@ -210,6 +338,7 @@ export default defineComponent({
       siteSetting.value.colors_variables = JSON.stringify(
         colorsVariables.value
       );
+      siteSetting.value.display_storage = false;
       let formData = generalComposable.convertToFormData(siteSetting.value);
       siteSettingService
         .createOrUpdate(formData)
@@ -224,6 +353,43 @@ export default defineComponent({
         });
     }
 
+    function testStorage() {
+      const formData = new FormData();
+
+      formData.append("image", image.value[0]);
+      loading.value = true;
+      siteSettingService
+        .testStorage(formData)
+        .then((response) => {
+          if (response.data.status == "OK") {
+            testPath.value = response.data.path;
+            image.value = [];
+            snotify.success("Test Successfully");
+          }
+          loading.value = false;
+        })
+        .catch(() => {
+          loading.value = false;
+          snotify.error("Failed to test storage");
+        });
+    }
+
+    function testEmail() {
+      loading.value = true;
+      siteSettingService
+        .testEmail({ email: email.value })
+        .then((response) => {
+          if (response.data.status == "OK") {
+            snotify.success("Test Successfully");
+          }
+          loading.value = false;
+        })
+        .catch(() => {
+          loading.value = false;
+          snotify.error("Failed to test email");
+        });
+    }
+
     onMounted(() => {
       instance.value = getCurrentInstance();
       getSiteSetting();
@@ -231,19 +397,25 @@ export default defineComponent({
 
     return {
       tab,
-
       siteSetting,
       createOrUpdate,
-
       storageOptions,
       updateNewData,
       colorsVariables,
+      enableStorage,
+      enableSmtpSetting,
+      testStorage,
+      image,
+      email,
+      testPath,
+      loading,
+      testEmail,
     };
   },
 });
 </script>
 
-<style>
+<style scoped>
 /*:-moz-loading *{
   background: #000 !important;
   color: #0f0 !important;
@@ -260,5 +432,14 @@ a {
 
 .text-black {
   color: black;
+}
+
+.custom-icon {
+  font-size: 5rem;
+}
+
+.custom-button {
+  background-color: #00458f;
+  color: white;
 }
 </style>

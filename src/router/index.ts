@@ -231,6 +231,33 @@ const routes: Array<RouteRecordRaw> = [
           breadcrumbs: ["Email response"],
         },
       },
+      {
+        path: "club",
+        name: "club",
+        component: () => import("@/views/club/Index.vue"),
+        meta: {
+          pageTitle: "Club",
+          breadcrumbs: ["Club"],
+        },
+      },
+      {
+        path: "club/create",
+        name: "club-create",
+        component: () => import("@/views/club/CreateAndUpdate.vue"),
+        meta: {
+          pageTitle: "Create club",
+          breadcrumbs: ["Create club"],
+        },
+      },
+      {
+        path: "club/:id/edit",
+        name: "club-edit",
+        component: () => import("@/views/club/CreateAndUpdate.vue"),
+        meta: {
+          pageTitle: "Edit club",
+          breadcrumbs: ["Edit club"],
+        },
+      },
     ],
   },
   {
