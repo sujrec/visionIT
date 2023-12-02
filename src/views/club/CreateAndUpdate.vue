@@ -89,11 +89,13 @@
 
           <div class="col-12 mb-3">
             <label for class>Description</label>
-            <v-textarea
-                variant="outlined"
-                dense
-                v-model="club.description"
-            ></v-textarea>
+            <ckeditor v-model="club.description" :editor="editor"></ckeditor>
+
+<!--            <v-textarea-->
+<!--                variant="outlined"-->
+<!--                dense-->
+<!--                v-model="club.description"-->
+<!--            ></v-textarea>-->
             <span class="text-danger" v-if="v$.description.$error"
               >This information is required</span
             >
@@ -169,22 +171,17 @@
           </div>
 
           <div class="col-12" v-if="club.country_id == 155">
-<!--            <v-select-->
-<!--              v-model="club.ward_no"-->
-<!--              :error="v$.ward_no.$error"-->
-<!--              :items="wards"-->
-<!--              item-text="ward_no"-->
-<!--              item-value="ward_no"-->
-<!--              label="Ward no"-->
-<!--              variant="outlined"-->
-<!--              dense-->
-<!--            ></v-select>-->
-            <v-text-field
-                v-model="club.ward_no"
-                label="Ward no"
-                variant="outlined"
-                dense
-            ></v-text-field>
+            <v-select
+              v-model="club.ward_no"
+              :error="v$.ward_no.$error"
+              :items="wards"
+              item-text="ward_no"
+              item-value="ward_no"
+              label="Ward no"
+              variant="outlined"
+              dense
+            ></v-select>
+
             <span class="text-danger" v-if="v$.date_active_from.$error"
               >This information is required</span
             >

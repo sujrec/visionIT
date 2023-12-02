@@ -258,6 +258,15 @@ const routes: Array<RouteRecordRaw> = [
           breadcrumbs: ["Edit club"],
         },
       },
+      {
+        path: "country",
+        name: "country",
+        component: () => import("@/views/country/Index.vue"),
+        meta: {
+          pageTitle: "Country",
+          breadcrumbs: ["Country"],
+        },
+      },
     ],
   },
   {

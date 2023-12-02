@@ -23,7 +23,7 @@ export default class CountryService {
     return apiService.get(url);
   }
 
-  create(data: any) {
+  store(data: any) {
     const url = `${this.#api}`;
     return apiService.post(url, data);
   }
@@ -40,6 +40,10 @@ export default class CountryService {
 
   getAllOperatingCountry() {
     const url = `${this.#api}/get/operating`;
+    return apiService.get(url);
+  }
+  toggleIsOperating(id:number) {
+    const url = `${this.#api}/${id}/operating/toggle`;
     return apiService.get(url);
   }
 }

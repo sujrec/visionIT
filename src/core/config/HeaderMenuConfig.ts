@@ -74,6 +74,12 @@ const HeaderMenuConfig: Array<HeaderMenuConfig> = [
     route: "/setting",
     pages: [
       {
+        heading: "Country",
+        route: "country",
+        keenthemesIcon: "element-11",
+        fontawesomeIcon: "fas fa-globe",
+      },
+      {
         heading: "Site Setting",
         route: "site-setting",
         keenthemesIcon: "element-11",
