@@ -31,14 +31,14 @@
 
           <v-col cols="12" md="3">
             <v-select
-                v-model="search.is_active"
-                v-on:keyup.enter="searchCountry"
-                :items="status"
-                item-title="name"
-                item-value="value"
-                variant="outlined"
-                dense
-                label="Status"
+              v-model="search.is_active"
+              v-on:keyup.enter="searchCountry"
+              :items="status"
+              item-title="name"
+              item-value="value"
+              variant="outlined"
+              dense
+              label="Status"
             ></v-select>
           </v-col>
 
@@ -108,7 +108,12 @@
                 <a
                   @click="enableOperatingCountry(item.id)"
                   class="dropdown-item cursor-pointer"
-                  ><i class="fa-solid fa-globe mx-4"></i>{{item.is_operating_country ? "Disable operating" : "Enable operating"}}</a
+                  ><i class="fa-solid fa-globe mx-4"></i
+                  >{{
+                    item.is_operating_country
+                      ? "Disable operating"
+                      : "Enable operating"
+                  }}</a
                 >
               </li>
               <li>
@@ -257,22 +262,22 @@ export default defineComponent({
     });
 
     const operatingCountry = ref<Array<Object>>([
-      {name: "Yes", value: 1},
-      {name: "No", value: 0},
+      { name: "Yes", value: 1 },
+      { name: "No", value: 0 },
     ]);
 
     const status = ref<Array<Object>>([
-      {name: "Active", value: 1},
-      {name: "Inactive", value: 0},
+      { name: "Active", value: 1 },
+      { name: "Inactive", value: 0 },
     ]);
 
     onMounted(() => {
       getAllCountry();
       instance.value = getCurrentInstance();
       instance.value.parent.parent.parent.refs["toolBar"].getTitleAndFields(
-          "country",
-          fields,
-          false
+        "country",
+        fields,
+        false
       );
       event.on("create-or-update-country", (data: any) => {
         if (data.id) {
@@ -325,7 +330,6 @@ export default defineComponent({
       });
       selectedIds.value.length = 0;
     };
-
 
     const enableOperatingCountry = (id: number) => {
       confirm({
@@ -399,7 +403,7 @@ export default defineComponent({
       onItemSelect,
       editCountry,
       deleteFewCountries,
-      enableOperatingCountry
+      enableOperatingCountry,
     };
   },
 });

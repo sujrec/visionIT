@@ -91,11 +91,11 @@
             <label for class>Description</label>
             <ckeditor v-model="club.description" :editor="editor"></ckeditor>
 
-<!--            <v-textarea-->
-<!--                variant="outlined"-->
-<!--                dense-->
-<!--                v-model="club.description"-->
-<!--            ></v-textarea>-->
+            <!--            <v-textarea-->
+            <!--                variant="outlined"-->
+            <!--                dense-->
+            <!--                v-model="club.description"-->
+            <!--            ></v-textarea>-->
             <span class="text-danger" v-if="v$.description.$error"
               >This information is required</span
             >
@@ -194,9 +194,9 @@
               variant="outlined"
               dense
             ></v-text-field>
-<!--            <span class="text-danger" v-if="v$.zipcode.$error"-->
-<!--              >This information is required</span-->
-<!--            >-->
+            <!--            <span class="text-danger" v-if="v$.zipcode.$error"-->
+            <!--              >This information is required</span-->
+            <!--            >-->
           </div>
 
           <div class="col-12">
@@ -219,7 +219,6 @@
               variant="outlined"
               dense
             ></v-text-field>
-
           </div>
 
           <div class="col-12">

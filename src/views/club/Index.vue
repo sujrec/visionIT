@@ -84,11 +84,11 @@
         <template v-slot:actions="{ row: club }">
           <div class="dropdown">
             <a
-                class="btn btn-sm btn-light btn-active-light-primary"
-                role="button"
-                id="dropdownMenuLink"
-                data-bs-toggle="dropdown"
-                aria-expanded="false"
+              class="btn btn-sm btn-light btn-active-light-primary"
+              role="button"
+              id="dropdownMenuLink"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
             >
               <i class="fa-solid fa-ellipsis"></i>
             </a>
@@ -96,16 +96,16 @@
             <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
               <li>
                 <a
-                    @click="editClub(club.id)"
-                    class="dropdown-item cursor-pointer"
-                ><i class="fa-solid fa-pencil mx-4"></i>Edit</a
+                  @click="editClub(club.id)"
+                  class="dropdown-item cursor-pointer"
+                  ><i class="fa-solid fa-pencil mx-4"></i>Edit</a
                 >
               </li>
               <li>
                 <a
-                    @click="deleteClub(club.id)"
-                    class="dropdown-item cursor-pointer"
-                ><i class="fa-solid fa-trash mx-4"></i>Delete</a
+                  @click="deleteClub(club.id)"
+                  class="dropdown-item cursor-pointer"
+                  ><i class="fa-solid fa-trash mx-4"></i>Delete</a
                 >
               </li>
             </ul>
@@ -117,12 +117,18 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, onMounted, getCurrentInstance, ref, inject } from "vue";
+import {
+  defineComponent,
+  onMounted,
+  getCurrentInstance,
+  ref,
+  inject,
+} from "vue";
 import Datatable from "@/components/kt-datatable/KTDataTable.vue";
 import type { Sort } from "@/components/kt-datatable/table-partials/models";
 import arraySort from "array-sort";
 import ClubService from "@/services/club/ClubService";
-import {useRouter} from "vue-router";
+import { useRouter } from "vue-router";
 
 const club = new ClubService();
 export default defineComponent({

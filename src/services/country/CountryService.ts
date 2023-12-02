@@ -42,7 +42,7 @@ export default class CountryService {
     const url = `${this.#api}/get/operating`;
     return apiService.get(url);
   }
-  toggleIsOperating(id:number) {
+  toggleIsOperating(id: number) {
     const url = `${this.#api}/${id}/operating/toggle`;
     return apiService.get(url);
   }
