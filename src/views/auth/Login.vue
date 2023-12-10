@@ -134,6 +134,7 @@ export default defineComponent({
         }, 3000);
       } else {
         loading.value = true;
+        user.value.token = token;
         store.login(user.value);
         setTimeout(() => {
           loading.value = false;
