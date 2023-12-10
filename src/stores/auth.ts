@@ -2,6 +2,7 @@ import { ref } from "vue";
 import { defineStore } from "pinia";
 import ApiService from "@/core/services/ApiService";
 import JwtService from "@/core/services/JwtService";
+import { useRouter } from "vue-router";
 
 export interface User {
   name: string;
@@ -15,6 +16,7 @@ export const useAuthStore = defineStore("auth", () => {
   const errors = ref({});
   const user = ref<User>({} as User);
   const isAuthenticated = ref(!!JwtService.getToken());
+  const router = useRouter();
 
   function setSanctumCSRFCookie() {
     ApiService.get("sanctum/csrf-cookie")
@@ -41,9 +43,12 @@ export const useAuthStore = defineStore("auth", () => {
   }
 
   function login(credentials: User) {
-    return ApiService.post("admin/login", credentials)
+    ApiService.post("admin/login", credentials)
       .then(({ data }) => {
-        setAuth(data.user);
+        if (data.user) {
+          setAuth(data.user);
+          router.push({ name: "dashboard" });
+        }
       })
       .catch(({ response }) => {
         setError(response.data.errors);
@@ -55,8 +60,8 @@ export const useAuthStore = defineStore("auth", () => {
       .then(() => {
         purgeAuth();
         setTimeout(() => {
-          window.location.href = window.location.origin + "/#/login";
-          window.location.reload();
+          router.push({ name: "login" });
+          // window.location.reload();
         }, 1000);
       })
       .catch(({ response }) => {
