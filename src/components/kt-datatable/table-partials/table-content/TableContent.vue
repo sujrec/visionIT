@@ -16,10 +16,12 @@
       <TableBodyRow
         v-if="data.length !== 0"
         @onSelect="itemsSelect"
+        @onChangeSort="sortItems"
         :currentlySelectedItems="selectedItems"
         :data="data"
         :header="header"
         :checkbox-enabled="checkboxEnabled"
+        :draggable-sort="draggableSort"
         :checkbox-label="checkboxLabel"
       >
         <template v-for="(_, name) in $slots" v-slot:[name]="{ row: item }">
@@ -60,8 +62,9 @@ export default defineComponent({
     checkboxEnabled: { type: Boolean, required: false, default: false },
     checkboxLabel: { type: String, required: false, default: "id" },
     loading: { type: Boolean, required: false, default: false },
+    draggableSort: { type: Boolean, required: false, default: false },
   },
-  emits: ["on-sort", "on-items-select"],
+  emits: ["on-sort", "on-items-select", "on-sort-items"],
   components: {
     TableHeadRow,
     TableBodyRow,
@@ -107,6 +110,10 @@ export default defineComponent({
         if (!selectedItems.value.includes(item)) selectedItems.value.push(item);
       });
     };
+    const sortItems = (items: any) => {
+      console.log(items);
+      emit("on-sort-items", items);
+    };
 
     const onSort = (sort: Sort) => {
       emit("on-sort", sort);
@@ -134,11 +141,12 @@ export default defineComponent({
     });
 
     return {
-      onSort,
-      selectedItems,
-      selectAll,
-      itemsSelect,
       check,
+      onSort,
+      selectAll,
+      sortItems,
+      itemsSelect,
+      selectedItems,
     };
   },
 });

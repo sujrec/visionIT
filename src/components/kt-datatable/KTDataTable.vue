@@ -3,6 +3,7 @@
     <TableContent
       @on-items-select="onItemSelect"
       @on-sort="onSort"
+      @on-sort-items="onSortItems"
       :header="header"
       :data="dataToDisplay"
       :checkboxEnabled="checkboxEnabled"
@@ -10,6 +11,7 @@
       :empty-table-text="emptyTableText"
       :sort-label="sortLabel"
       :sort-order="sortOrder"
+      :draggable-sort="true"
       :loading="loading"
     >
       <template v-for="(_, name) in $slots" v-slot:[name]="{ row: item }">
@@ -17,9 +19,10 @@
       </template>
     </TableContent>
     <TableFooter
+      v-if="paginate"
       @page-change="pageChange"
       :current-page="currentPage"
-      v-model:itemsPerPage="itemsInTable"
+      v-model:itemsPerPage="itemsPerPage"
       :count="totalItems"
       :items-per-page-dropdown-enabled="itemsPerPageDropdownEnabled"
     />
@@ -37,7 +40,7 @@ export default defineComponent({
   props: {
     header: { type: Array, required: true },
     data: { type: Array, required: true },
-    itemsPerPage: { type: Number, default: 10 },
+    itemsPerPage: { type: Number, default: 20 },
     itemsPerPageDropdownEnabled: {
       type: Boolean,
       required: false,
@@ -47,6 +50,7 @@ export default defineComponent({
     checkboxLabel: { type: String, required: false, default: "id" },
     total: { type: Number, required: false },
     loading: { type: Boolean, required: false, default: false },
+    paginate: { type: Boolean, required: false, default: true },
     sortLabel: { type: String, required: false, default: null },
     sortOrder: {
       type: String as () => "asc" | "desc",
@@ -61,6 +65,7 @@ export default defineComponent({
     "on-sort",
     "on-items-select",
     "on-items-per-page-change",
+    "sort-items",
   ],
   components: {
     TableContent,
@@ -85,7 +90,7 @@ export default defineComponent({
 
     const dataToDisplay = computed(() => {
       if (props.data) {
-        if (props.data.length <= itemsInTable.value) {
+        if (props.data.length <= itemsInTable.value || itemsInTable.value === 0) {
           return props.data;
         } else {
           let sliceFrom = (currentPage.value - 1) * itemsInTable.value;
@@ -115,11 +120,16 @@ export default defineComponent({
       emit("on-items-select", selectedItems);
     };
 
+    const onSortItems = (items: any) => {
+      emit("sort-items", items);
+    };
+
     return {
       pageChange,
       dataToDisplay,
       onSort,
       onItemSelect,
+      onSortItems,
       itemsInTable,
       totalItems,
     };

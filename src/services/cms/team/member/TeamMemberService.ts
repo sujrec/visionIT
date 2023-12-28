@@ -23,6 +23,11 @@ export default class TeamMemberService {
     return apiService.get(url);
   }
 
+  sort(teamId, data) {
+    const url = `${this.#api}/${teamId}/member/get/sort`;
+    return apiService.post(url, data);
+  }
+
   store(teamId, data) {
     const url = `${this.#api}/${teamId}/member`;
     return apiService.post(url, data);

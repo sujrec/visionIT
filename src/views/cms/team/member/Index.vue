@@ -32,10 +32,13 @@
       <Datatable
         @on-sort="sort"
         @on-items-select="onItemSelect"
+        @sort-items="sortData"
         :data="teamMembers"
         :header="tableHeader"
         :enable-items-per-page-dropdown="true"
+        :items-per-page="0"
         :checkbox-enabled="true"
+        :paginate="false"
         checkbox-label="id"
       >
         <template v-slot:full_name="{ row: item }">
@@ -49,10 +52,6 @@
 
         <template v-slot:job_position="{ row: item }">
           {{ item.job_position }}
-        </template>
-
-        <template v-slot:position="{ row: item }">
-          {{ item.position }}
         </template>
 
         <template v-slot:status="{ row: item }">
@@ -173,11 +172,6 @@ export default defineComponent({
       {
         columnName: "Job position",
         columnLabel: "job_position",
-        sortEnabled: true,
-      },
-      {
-        columnName: "Position",
-        columnLabel: "position",
         sortEnabled: true,
       },
       {
@@ -308,10 +302,22 @@ export default defineComponent({
       selectedIds.value = selectedItems;
     };
 
+    const sortData = (items: Array<number>) => {
+      teamMember
+        .sort(team.value.id, items)
+        .then((response) => {
+          if (response.data.status == "OK") {
+            snotify.success("Sort successfully !!");
+          }
+        })
+        .catch(() => {});
+    };
+
     return {
       sort,
       search,
       teamId,
+      sortData,
       teamMembers,
       tableHeader,
       deleteTeamMember,
