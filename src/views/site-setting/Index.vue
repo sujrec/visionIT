@@ -123,7 +123,7 @@
             </v-window-item>
 
             <v-window-item :value="4">
-              <v-card flat v-if="!siteSetting.display_storage">
+              <v-card flat v-if="siteSetting.display_storage">
                 <v-row>
                   <v-col cols="6" class="text-center">
                     <v-img
@@ -256,7 +256,32 @@ export default defineComponent({
     const storageOptions = ref(["AWS", "Wasabi", "Local"]);
 
     function enableStorage() {
-      siteSetting.value.display_storage = true;
+      let siteSettingCopy = { ...siteSetting.value };
+
+      siteSettingCopy.storage_type = "local";
+
+      siteSettingCopy.storage_access_key = "";
+      siteSettingCopy.storage_secret_key = "";
+      siteSettingCopy.storage_region = "";
+      siteSettingCopy.storage_endpoint = "";
+      siteSettingCopy.storage_bucket_name = "";
+
+
+      siteSetting.value.colors_variables = JSON.stringify(
+        colorsVariables.value
+      );
+
+      siteSettingService
+        .createOrUpdate(siteSettingCopy)
+        .then((response) => {
+          if (response.data.status == "OK") {
+            snotify.success("Update Successfully");
+            getSiteSetting();
+          }
+        })
+        .catch(() => {
+          snotify.error("Failed to save social media settings");
+        });
     }
 
     function enableSmtpSetting() {
@@ -335,11 +360,15 @@ export default defineComponent({
     }
 
     function createOrUpdate() {
+
+     
       siteSetting.value.colors_variables = JSON.stringify(
         colorsVariables.value
       );
-      siteSetting.value.display_storage = false;
+
       let formData = generalComposable.convertToFormData(siteSetting.value);
+
+
       siteSettingService
         .createOrUpdate(formData)
         .then((response) => {

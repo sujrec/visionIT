@@ -522,12 +522,12 @@
 
 <script lang="ts">
 import { defineComponent, onMounted, ref, inject, computed } from "vue";
+import PaymentgatewayService from "@/services/payment-gateway/PaymentGatewayService";
 import { required } from "@vuelidate/validators";
 import { useVuelidate } from "@vuelidate/core";
 import GeneralComposable from "@/composable/GeneralComposable";
-import PaymentGatewayService from "@/services/payment-gateway/PaymentGatewayService";
 
-const paymentGatewayService = new PaymentGatewayService();
+const paymentgatewayService = new PaymentgatewayService();
 export default defineComponent({
   name: "payment-gateway",
   props: ["siteSetting"],
@@ -722,9 +722,9 @@ export default defineComponent({
               v$.value.bank.$reset();
             }, 3000);
           } else {
-            savePayment(bank.value);
+            savePayement(bank.value);
           }
-          savePayment(bank.value);
+          savePayement(bank.value);
           break;
         case "khalti":
           v$.value.khalti.$touch();
@@ -733,7 +733,7 @@ export default defineComponent({
               v$.value.khalti.$reset();
             }, 3000);
           } else {
-            savePayment(khalti.value);
+            savePayement(khalti.value);
           }
           break;
         case "esewa":
@@ -743,7 +743,7 @@ export default defineComponent({
               v$.value.esewa.$reset();
             }, 3000);
           } else {
-            savePayment(esewa.value);
+            savePayement(esewa.value);
           }
           break;
         case "paypal":
@@ -753,7 +753,7 @@ export default defineComponent({
               v$.value.paypal.$reset();
             }, 3000);
           } else {
-            savePayment(paypal.value);
+            savePayement(paypal.value);
           }
           break;
         case "stripe":
@@ -763,7 +763,7 @@ export default defineComponent({
               v$.value.stripe.$reset();
             }, 3000);
           } else {
-            savePayment(stripe.value);
+            savePayement(stripe.value);
           }
           break;
         default:
@@ -771,17 +771,17 @@ export default defineComponent({
       }
     }
 
-    function savePayment(payment: any) {
+    function savePayement(payment: any) {
       let fd = generalComposable.convertToFormData(payment);
       if (payment.id == null) {
-        paymentGatewayService.store(fd).then((response) => {
+        paymentgatewayService.store(fd).then((response) => {
           if (response.data.status == "OK") {
             snotify.success("Payment gateway updated");
             getPaymentGateways();
           }
         });
       } else {
-        paymentGatewayService.update(payment.id, fd).then((response) => {
+        paymentgatewayService.update(payment.id, fd).then((response) => {
           if (response.data.status == "OK") {
             snotify.success("Payment gateway updated");
             getPaymentGateways();
@@ -791,7 +791,7 @@ export default defineComponent({
     }
 
     function getPaymentGateways() {
-      paymentGatewayService.getPaymentGateways().then((response) => {
+      paymentgatewayService.getPaymentGateways().then((response) => {
         if (response.data.khalti) {
           khalti.value = response.data.khalti;
           showKhalti.value = false;

@@ -3,17 +3,17 @@
     <div class="col-2">
       <v-tabs v-model="tab" direction="vertical" color="primary">
         <v-tab :value="1">
-          <v-icon> mdi-account </v-icon>
+          <v-icon start> mdi-account </v-icon>
           General
         </v-tab>
 
         <v-tab :value="2">
-          <v-icon> mdi-pencil-ruler </v-icon>
+          <v-icon start> mdi-pencil-ruler </v-icon>
           Logo&Favicon
         </v-tab>
 
         <v-tab :value="3">
-          <v-icon> mdi-contacts </v-icon>
+          <v-icon start> mdi-contacts </v-icon>
           Contact
         </v-tab>
       </v-tabs>

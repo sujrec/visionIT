@@ -44,8 +44,9 @@
         <template v-slot:full_name="{ row: item }">
           <a
             @click="editTeamMember(item.id, item)"
-            class="text-gray-600 text-hover-primary mb-1"
+            class="text-gray-600 text-hover-primary mb-1 cursor-move"
           >
+            <i class="mr-3 fas fa-bars"></i>
             {{ item.full_name }}
           </a>
         </template>
@@ -167,12 +168,12 @@ export default defineComponent({
       {
         columnName: "Full name",
         columnLabel: "full_name",
-        sortEnabled: true,
+        sortEnabled: false,
       },
       {
         columnName: "Job position",
         columnLabel: "job_position",
-        sortEnabled: true,
+        sortEnabled: false,
       },
       {
         columnName: "Status",
