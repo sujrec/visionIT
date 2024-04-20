@@ -29,7 +29,6 @@
 
   <!--begin::Modals-->
   <NewCardModal></NewCardModal>
-  <CreateAccountModal></CreateAccountModal>
   <!--end::Modals-->
 </template>
 
@@ -40,7 +39,6 @@ import Products from "@/components/subscriptions/add/Products.vue";
 import PaymentMethod from "@/components/subscriptions/add/PaymentMethod.vue";
 import AddSummary from "@/components/subscriptions/add/Summary.vue";
 import NewCardModal from "@/components/modals/forms/NewCardModal.vue";
-import CreateAccountModal from "@/components/modals/wizards/CreateAccountModal.vue";
 
 export default defineComponent({
   name: "kt-add-subscription",
@@ -50,7 +48,6 @@ export default defineComponent({
     Products,
     PaymentMethod,
     NewCardModal,
-    CreateAccountModal,
   },
 });
 </script>

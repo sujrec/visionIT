@@ -7,10 +7,11 @@
     />
     <TablePagination
       v-if="pageCount > 1"
+      :items-per-page-dropdown-enabled="itemsPerPageDropdownEnabled"
       :total-pages="pageCount"
       :total="count"
       :per-page="itemsPerPage"
-      :current-page="page"
+      :current-page="currentPage"
       @page-change="pageChange"
     />
   </div>
@@ -36,11 +37,12 @@ export default defineComponent({
   },
   props: {
     count: { type: Number, required: false, default: 5 },
+    pageCount: { type: Number, required: true, default: 1 },
     itemsPerPage: { type: Number, default: 5 },
     itemsPerPageDropdownEnabled: {
       type: Boolean,
       required: false,
-      default: true,
+      default: false,
     },
     currentPage: { type: Number, required: false, default: 1 },
   },
@@ -82,13 +84,8 @@ export default defineComponent({
       },
     });
 
-    const pageCount = computed(() => {
-      return Math.ceil(props.count / itemsCountInTable.value);
-    });
-
     return {
       pageChange,
-      pageCount,
       page,
       itemsCountInTable,
       inputItemsPerPage,

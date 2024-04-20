@@ -22,7 +22,8 @@
       v-if="paginate"
       @page-change="pageChange"
       :current-page="currentPage"
-      v-model:itemsPerPage="itemsPerPage"
+      :page-count="pageCount"
+      v-model:itemsPerPage="itemsInTable"
       :count="totalItems"
       :items-per-page-dropdown-enabled="itemsPerPageDropdownEnabled"
     />
@@ -44,7 +45,7 @@ export default defineComponent({
     itemsPerPageDropdownEnabled: {
       type: Boolean,
       required: false,
-      default: true,
+      default: false,
     },
     checkboxEnabled: { type: Boolean, required: false, default: false },
     checkboxLabel: { type: String, required: false, default: "id" },
@@ -59,10 +60,12 @@ export default defineComponent({
     },
     emptyTableText: { type: String, required: false, default: "No data found" },
     currentPage: { type: Number, required: false, default: 1 },
+    pageCount: { type: Number, required: false, default: 1 },
   },
   emits: [
     "page-change",
     "on-sort",
+    "on-page-change",
     "on-items-select",
     "on-items-per-page-change",
     "sort-items",
@@ -85,17 +88,12 @@ export default defineComponent({
 
     const pageChange = (page: number) => {
       currentPage.value = page;
-      emit("page-change", page);
+      emit("on-page-change", page);
     };
 
     const dataToDisplay = computed(() => {
       if (props.data) {
-        if (props.data.length <= itemsInTable.value || itemsInTable.value === 0) {
-          return props.data;
-        } else {
-          let sliceFrom = (currentPage.value - 1) * itemsInTable.value;
-          return props.data.slice(sliceFrom, sliceFrom + itemsInTable.value);
-        }
+        return props.data;
       }
       return [];
     });
@@ -115,7 +113,6 @@ export default defineComponent({
       emit("on-sort", sort);
     };
 
-    //eslint-disable-next-line
     const onItemSelect = (selectedItems: any) => {
       emit("on-items-select", selectedItems);
     };

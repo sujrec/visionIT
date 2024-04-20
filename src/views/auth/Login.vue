@@ -94,7 +94,7 @@ import { defineComponent, onBeforeMount, ref } from "vue";
 import { VueRecaptcha } from "vue-recaptcha";
 import { useVuelidate } from "@vuelidate/core";
 import { required, email } from "@vuelidate/validators";
-import type { User } from "@/stores/auth";
+import type { AdminUser } from "@/stores/auth";
 import { useAuthStore } from "@/stores/auth";
 
 export default defineComponent({
@@ -107,14 +107,14 @@ export default defineComponent({
 
     const loading = ref<boolean>(false);
 
-    const siteKey = ref<String>("");
+    const siteKey = ref("");
 
     const invisibleRecaptcha = ref<any>();
 
     const submitButton = ref<HTMLButtonElement | null>(null);
 
     //Create form validation object
-    const user = ref<User>({} as User);
+    const user = ref<AdminUser>({} as AdminUser);
 
     const rules = {
       email: { required, email },

@@ -80,7 +80,7 @@
             <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
               <li>
                 <a
-                  @click="editBlog(item.id, item)"
+                  @click="editBlog(item.id)"
                   class="dropdown-item cursor-pointer"
                   ><i class="fa-solid fa-pencil mx-4"></i>Edit</a
                 >

@@ -61,11 +61,11 @@ class ApiService {
 
   /**
    * @description set the POST HTTP request
-   * @param resource: string
-   * @param params: AxiosRequestConfig
    * @returns Promise<AxiosResponse>
+   * @param resource
+   * @param params
    */
-  public static post(resource: string, params: any): Promise<AxiosResponse> {
+  public static post(resource: string, params = {}): Promise<AxiosResponse> {
     return ApiService.vueInstance.axios.post(`${resource}`, params);
   }
 

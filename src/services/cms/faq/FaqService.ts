@@ -28,6 +28,11 @@ export default class FaqService {
     return apiService.post(url, data);
   }
 
+  sort(data) {
+    const url = `${this.#api}/get/sort`;
+    return apiService.post(url, data);
+  }
+
   update(id, data) {
     const url = `${this.#api}/${id}`;
     return apiService.put(url, data);

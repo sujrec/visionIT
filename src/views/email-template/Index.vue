@@ -24,12 +24,15 @@
             ></v-select>
           </v-col>
           <v-col cols="12" md="3">
-            <v-text-field
-              v-model="search.Status"
+            <v-select
+              :items="statuses"
+              item-title="title"
+              item-value="value"
+              v-model="search.is_active"
               variant="outlined"
               dense
               label="Status"
-            ></v-text-field>
+            ></v-select>
           </v-col>
 
           <v-col cols="3" md="3" class="text-right">
@@ -176,6 +179,11 @@ export default defineComponent({
       { title: "Admin", value: "admin" },
     ]);
 
+    const statuses = ref([
+      { title: "Active", value: "1" },
+      { title: "Inactive", value: "0" },
+    ]);
+
     const instance = ref();
 
     function searchEmailTemplate() {
@@ -218,7 +226,7 @@ export default defineComponent({
       instance.value.parent.parent.parent.refs["toolBar"].closeDialog();
     }
 
-    const search = ref<Object>({
+    const search = ref({
       title: "",
       role: "",
       is_active: "",
@@ -288,7 +296,7 @@ export default defineComponent({
       onItemSelect,
       emailTemplates,
       editEmailTemplate,
-      getAllEmailTemplate,
+      statuses,
       searchEmailTemplate,
     };
   },
