@@ -145,6 +145,21 @@
                   :src="setting.fav_icon_path.original"
                 ></v-img>
               </v-col>
+              <v-col cols="12">
+                <v-file-input
+                  v-model="setting.background_intmember_file"
+                  prepend-inner-icon="mdi-file"
+                  prepend-icon=""
+                  variant="outlined"
+                  accept="image/*"
+                  label="Background international member"
+                ></v-file-input>
+                <v-img
+                  max-width="150"
+                  v-if="setting.background_intmember_path"
+                  :src="setting.background_intmember_path.original"
+                ></v-img>
+              </v-col>
             </v-row>
           </v-card>
         </v-window-item>
