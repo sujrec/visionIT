@@ -217,13 +217,6 @@ export default defineComponent({
       );
     });
 
-    const deleteFewClubs = () => {
-      selectedIds.value.forEach((item) => {
-        deleteClub(item.id);
-      });
-      selectedIds.value.length = 0;
-    };
-
     const deleteClub = (id: number) => {
       confirm({
         message: "Are you sure?",
@@ -266,7 +259,6 @@ export default defineComponent({
       search,
       searchClub,
       selectedIds,
-      deleteFewClubs,
       sort,
       onItemSelect,
       editClub,

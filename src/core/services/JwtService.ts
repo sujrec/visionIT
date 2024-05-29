@@ -1,3 +1,6 @@
+import type { UnwrapRef } from "vue";
+import type { AdminUser } from "@/stores/auth";
+
 const ID_TOKEN_KEY = "id_token" as string;
 
 /**
@@ -9,9 +12,8 @@ export const getToken = (): string | null => {
 
 /**
  * @description save token into localStorage
- * @param token: string
  */
-export const saveToken = (token: string): void => {
+export const saveToken = (value: UnwrapRef<AdminUser>, token: string): void => {
   window.localStorage.setItem(ID_TOKEN_KEY, token);
 };
 

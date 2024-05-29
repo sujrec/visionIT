@@ -30,7 +30,7 @@
       </div>
       <!--end::Search-->
       <Datatable
-        @on-sort="sort"
+        @sort-items="sortItems"
         @on-items-select="onItemSelect"
         :data="faqs"
         :header="tableHeader"
@@ -100,8 +100,6 @@ import {
   ref,
 } from "vue";
 import Datatable from "@/components/kt-datatable/KTDataTable.vue";
-import type { Sort } from "@/components/kt-datatable/table-partials/models";
-import arraySort from "array-sort";
 import event from "@/core/helpers/event";
 import FaqService from "@/services/cms/faq/FaqService";
 import FaqCategoryService from "@/services/cms/faq/category/FaqCategoryService";
@@ -113,6 +111,7 @@ export default defineComponent({
   components: {
     Datatable,
   },
+  emits: ["on-sort", "sort-items", "on-items-select"],
   setup() {
     const confirm: any = inject("vue3-confirm-dialog-box");
     const snotify: any = inject("vue3-notify");
@@ -156,12 +155,12 @@ export default defineComponent({
       {
         columnName: "Title",
         columnLabel: "title",
-        sortEnabled: true,
+        sortEnabled: false,
       },
       {
         columnName: "Category",
         columnLabel: "faq_category",
-        sortEnabled: true,
+        sortEnabled: false,
       },
       {
         columnName: "Status",
@@ -254,21 +253,6 @@ export default defineComponent({
       });
     });
 
-    const deleteFewCustomers = () => {
-      selectedIds.value.forEach((item) => {
-        deleteCustomer(item);
-      });
-      selectedIds.value.length = 0;
-    };
-
-    const deleteCustomer = (id: number) => {
-      for (let i = 0; i < faqs.value.length; i++) {
-        if (faqs.value[i] === id) {
-          faqs.value.splice(i, 1);
-        }
-      }
-    };
-
     const deleteFaq = (id: number) => {
       confirm({
         message: "Are you sure?",
@@ -293,30 +277,37 @@ export default defineComponent({
       });
     };
 
-    const sort = (sort: Sort) => {
-      const reverse: boolean = sort.order === "asc";
-      if (sort.label) {
-        arraySort(faqs.value, sort.label, { reverse });
-      }
+    const onItemSelect = (selectedItems: Array<number>) => {
+      console.log(selectedItems);
+
+      selectedIds.value = selectedItems;
     };
 
-    const onItemSelect = (selectedItems: Array<number>) => {
-      selectedIds.value = selectedItems;
+    const sortItems = (items: any) => {
+      console.log(items);
+
+      // faq
+      //   .sort(items)
+      //   .then((response) => {
+      //     if (response.data.status == "OK") {
+      //       snotify.success("Sort successfully !!");
+      //       getAllFaq();
+      //     }
+      //   })
+      //   .catch(() => {});
     };
 
     return {
       faqs,
       faqCategories,
       tableHeader,
-      deleteCustomer,
+      deleteFaq,
       search,
       searchFaq,
       selectedIds,
-      deleteFewCustomers,
-      sort,
       onItemSelect,
+      sortItems,
       editFaq,
-      deleteFaq,
     };
   },
 });

@@ -1,6 +1,10 @@
 <template>
   <div
-    class="col-sm-12 col-md-7 d-flex align-items-center justify-content-center justify-content-md-end"
+    class="d-flex align-items-end justify-content-end justify-content-md-end"
+    :class="{
+      'col-sm-12 col-md-12': !itemsPerPageDropdownEnabled,
+      'col-sm-12 col-md-7': itemsPerPageDropdownEnabled,
+    }"
   >
     <div class="dataTables_paginate paging_simple_numbers">
       <ul class="pagination">
@@ -91,6 +95,11 @@ export default defineComponent({
     currentPage: {
       type: Number,
       required: true,
+    },
+    itemsPerPageDropdownEnabled: {
+      type: Boolean,
+      required: false,
+      default: false,
     },
   },
   emits: ["page-change"],

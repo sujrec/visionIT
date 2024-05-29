@@ -26,7 +26,7 @@
     </template>
   </tbody>
   <draggable
-    :list="items"
+    :list="data"
     tag="tbody"
     item-key="full_name"
     @change="onChangeSort"
@@ -104,7 +104,7 @@ export default defineComponent({
       emit("on-select", selectedItems.value);
     };
     const onChangeSort = () => {
-      emit("on-change-sort", items);
+      emit("on-change-sort", props.data);
     };
 
     return {

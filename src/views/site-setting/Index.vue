@@ -266,7 +266,6 @@ export default defineComponent({
       siteSettingCopy.storage_endpoint = "";
       siteSettingCopy.storage_bucket_name = "";
 
-
       siteSetting.value.colors_variables = JSON.stringify(
         colorsVariables.value
       );
@@ -360,14 +359,11 @@ export default defineComponent({
     }
 
     function createOrUpdate() {
-
-     
       siteSetting.value.colors_variables = JSON.stringify(
         colorsVariables.value
       );
 
       let formData = generalComposable.convertToFormData(siteSetting.value);
-
 
       siteSettingService
         .createOrUpdate(formData)

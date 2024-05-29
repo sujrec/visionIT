@@ -10,7 +10,7 @@ export default class UserService {
     this.#api = "admin/user";
   }
 
-  paginate(data = {}, index = null) {
+  paginate(data = {}, index = 1) {
     let url = `${this.#api}`;
     if (index != null) url = `${url}?page=${index}`;
     const param = {

@@ -443,8 +443,8 @@
                     Private Key is required
                   </p>
                   <v-btn
+                    variant="text"
                     @click="savePaymentGateways('stripe')"
-                    text
                     class="btn btn-primary"
                   >
                     {{ stripe.id ? "Update" : "Save" }}
@@ -512,7 +512,7 @@
         <v-card-actions>
           <v-spacer></v-spacer>
 
-          <v-btn text @click="closeDialog">Close</v-btn>
+          <v-btn variant="text" @click="closeDialog">Close</v-btn>
           <v-btn class="btn btn-primary" dark @click="update">Update</v-btn>
         </v-card-actions>
       </v-card>

@@ -111,7 +111,6 @@ export default defineComponent({
       });
     };
     const sortItems = (items: any) => {
-      console.log(items);
       emit("on-sort-items", items);
     };
 

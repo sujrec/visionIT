@@ -1,4 +1,3 @@
-
 <template>
   <div>
     <p class="fs-2 fw-bold">Storage Setting</p>
@@ -33,24 +32,32 @@
           ></v-text-field>
         </v-col>
       </v-row>
-      <v-row v-if="setting.storage_type === 'wasabi' && setting.storage_type !== 'local'">
+      <v-row
+        v-if="
+          setting.storage_type === 'wasabi' && setting.storage_type !== 'local'
+        "
+      >
         <v-col cols="12" md="12">
           <v-select
             v-model="setting.storage_region"
             :items="wasabiRegions"
-            item-text="title"  
-            item-value="value" 
+            item-text="title"
+            item-value="value"
             label="Storage Region"
             variant="outlined"
           ></v-select>
         </v-col>
       </v-row>
-      <v-row v-else-if="setting.storage_type === 'aws' && setting.storage_type !== 'local'">
+      <v-row
+        v-else-if="
+          setting.storage_type === 'aws' && setting.storage_type !== 'local'
+        "
+      >
         <v-col cols="12" md="12">
           <v-select
             v-model="setting.storage_region"
             :items="awsRegions"
-            item-text="title"  
+            item-text="title"
             item-value="value"
             label="Storage Region"
             variant="outlined"
@@ -97,48 +104,48 @@ export default defineComponent({
     const storageOptions = ref(["aws", "wasabi", "local"]);
 
     const wasabiRegions = ref([
-  { title: "Oregon", value: "us-west-1" },
-  { title: "London, England", value: "eu-west-1" },
-  { title: "Tokyo, Japan", value: "ap-northeast-1" },
-  { title: "Virginia 1", value: "us-east-1" },
-  { title: "Virginia 2", value: "us-east-2" },
-  { title: "Paris, France", value: "eu-west-2" },
-  { title: "Osaka, Japan", value: "ap-northeast-2" },
-  { title: "Singapore", value: "ap-southeast-1" },
-  { title: "Amsterdam, Netherlands", value: "eu-central-1" },
-  { title: "Sydney, Australia", value: "ap-southeast-2" },
-  { title: "Toronto, Canada", value: "ca-central-1" },
-  { title: "Plano, TX", value: "us-central-1" },
-  { title: "Frankfurt, Germany", value: "eu-central-2" },
-]);
+      { title: "Oregon", value: "us-west-1" },
+      { title: "London, England", value: "eu-west-1" },
+      { title: "Tokyo, Japan", value: "ap-northeast-1" },
+      { title: "Virginia 1", value: "us-east-1" },
+      { title: "Virginia 2", value: "us-east-2" },
+      { title: "Paris, France", value: "eu-west-2" },
+      { title: "Osaka, Japan", value: "ap-northeast-2" },
+      { title: "Singapore", value: "ap-southeast-1" },
+      { title: "Amsterdam, Netherlands", value: "eu-central-1" },
+      { title: "Sydney, Australia", value: "ap-southeast-2" },
+      { title: "Toronto, Canada", value: "ca-central-1" },
+      { title: "Plano, TX", value: "us-central-1" },
+      { title: "Frankfurt, Germany", value: "eu-central-2" },
+    ]);
 
-const awsRegions = ref([
-  { title: "US East (Ohio)", value: "us-east-2" },
-  { title: "US East (N. Virginia)", value: "us-east-1" },
-  { title: "US West (N. California)", value: "us-west-1" },
-  { title: "US West (Oregon)", value: "us-west-2" },
-  { title: "Africa (Cape Town)", value: "af-south-1" },
-  { title: "Asia Pacific (Hong Kong)", value: "p-east-1" },
-  { title: "Asia Pacific (Mumbai)", value: "ap-south-1" },
-  { title: "Asia Pacific (Osaka)", value: "ap-northeast-3" },
-  { title: "Asia Pacific (Seoul)", value: "ap-northeast-2" },
-  { title: "Asia Pacific (Singapore)", value: "ap-southeast-1" },
-  { title: "Asia Pacific (Sydney)", value: "ap-southeast-2" },
-  { title: "Asia Pacific (Tokyo)", value: "ap-northeast-1" },
-  { title: "Canada (Central)", value: "ca-central-1" },
-  { title: "China (Beijing)", value: "cn-north-1" },
-  { title: "China (Ningxia)", value: "cn-northwest-1" },
-  { title: "Europe (Frankfurt)", value: "eu-central-1" },
-  { title: "Europe (Ireland)", value: "eu-west-1" },
-  { title: "Europe (London)", value: "eu-west-3" },
-  { title: "Europe (Milan)", value: "eu-south-1" },
-  { title: "Europe (Paris)", value: "eu-west-3" },
-  { title: "Europe (Stockholm)", value: "eu-north-1" },
-  { title: "Middle East (Bahrain)", value: "me-south-1" },
-  { title: "South America (São Paulo)", value: "sa-east-1" },
-  { title: "AWS GovCloud (US-East)", value: "us-gov-east-1" },
-  { title: "AWS GovCloud (US-West)", value: "us-gov-west-1" },
-]);
+    const awsRegions = ref([
+      { title: "US East (Ohio)", value: "us-east-2" },
+      { title: "US East (N. Virginia)", value: "us-east-1" },
+      { title: "US West (N. California)", value: "us-west-1" },
+      { title: "US West (Oregon)", value: "us-west-2" },
+      { title: "Africa (Cape Town)", value: "af-south-1" },
+      { title: "Asia Pacific (Hong Kong)", value: "p-east-1" },
+      { title: "Asia Pacific (Mumbai)", value: "ap-south-1" },
+      { title: "Asia Pacific (Osaka)", value: "ap-northeast-3" },
+      { title: "Asia Pacific (Seoul)", value: "ap-northeast-2" },
+      { title: "Asia Pacific (Singapore)", value: "ap-southeast-1" },
+      { title: "Asia Pacific (Sydney)", value: "ap-southeast-2" },
+      { title: "Asia Pacific (Tokyo)", value: "ap-northeast-1" },
+      { title: "Canada (Central)", value: "ca-central-1" },
+      { title: "China (Beijing)", value: "cn-north-1" },
+      { title: "China (Ningxia)", value: "cn-northwest-1" },
+      { title: "Europe (Frankfurt)", value: "eu-central-1" },
+      { title: "Europe (Ireland)", value: "eu-west-1" },
+      { title: "Europe (London)", value: "eu-west-3" },
+      { title: "Europe (Milan)", value: "eu-south-1" },
+      { title: "Europe (Paris)", value: "eu-west-3" },
+      { title: "Europe (Stockholm)", value: "eu-north-1" },
+      { title: "Middle East (Bahrain)", value: "me-south-1" },
+      { title: "South America (São Paulo)", value: "sa-east-1" },
+      { title: "AWS GovCloud (US-East)", value: "us-gov-east-1" },
+      { title: "AWS GovCloud (US-West)", value: "us-gov-west-1" },
+    ]);
 
     return {
       tab,

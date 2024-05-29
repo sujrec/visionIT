@@ -18,23 +18,23 @@ export default class AdminUserService {
     return apiService.query(url, param);
   }
 
-  show(id) {
+  show(id: any) {
     const url = `${this.#api}/${id}`;
     return apiService.get(url);
   }
 
-  create(data) {
+  create(data: any) {
     const url = `${this.#api}`;
     return apiService.post(url, data);
   }
 
-  update(id, data) {
+  update(id: any, data: any) {
     const url = `${this.#api}/${id}`;
     return apiService.post(url, data);
   }
 
-  delete(adminUserId) {
-    const url = `${this.#api}/${adminUserId}`;
+  delete(id: any) {
+    const url = `${this.#api}/${id}`;
     return apiService.delete(url);
   }
 }

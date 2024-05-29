@@ -62,6 +62,13 @@
         :enable-items-per-page-dropdown="true"
         :checkbox-enabled="true"
         checkbox-label="id"
+        @on-page-change="pageChange"
+        @non-items-select="onItemSelect"
+        :loading="loading"
+        :itemsPerPage="perPage"
+        :currentPage="currentPage"
+        :page-count="lastPage"
+        :total="total"
       >
         <template v-slot:full_name="{ row: item }">
           <a
@@ -180,6 +187,20 @@ export default defineComponent({
   setup() {
     const confirm: any = inject("vue3-confirm-dialog-box");
     const snotify: any = inject("vue3-notify");
+
+    const loading = ref(false);
+
+    const total = ref(0);
+
+    const page = ref(1);
+
+    const perPage = ref(0);
+
+    const lastPage = ref(0);
+
+    const currentPage = ref(0);
+
+    const users = ref([]);
 
     const fields = reactive({
       first_name: [
@@ -306,7 +327,7 @@ export default defineComponent({
         sortEnabled: true,
       },
       {
-        columnName: "Designation on international BoD",
+        columnName: "International BoD",
         columnLabel: "international_position",
         sortEnabled: true,
       },
@@ -346,8 +367,6 @@ export default defineComponent({
 
     const selectedIds = ref<Array<number>>([]);
 
-    const users = ref([]);
-
     const search = ref({
       info: "",
     });
@@ -377,11 +396,23 @@ export default defineComponent({
       user.exportExcelFile(search.value);
     }
 
+    const pageChange = (pageNo: any) => {
+      page.value = pageNo;
+      getAllUser();
+    };
+
     function getAllUser() {
+      loading.value = true;
       user
-        .paginate(search.value)
+        .paginate(search.value, page.value)
         .then((response) => {
           users.value = response.data.data;
+          page.value = parseInt(response.data.meta.current_page);
+          total.value = response.data.meta.total;
+          perPage.value = response.data.meta.per_page;
+          lastPage.value = response.data.meta.last_page;
+          currentPage.value = response.data.meta.current_page;
+          loading.value = false;
         })
         .catch(() => {});
     }
@@ -389,7 +420,6 @@ export default defineComponent({
     function create(item) {
       user.store(item).then((response) => {
         if (response.data.status == "OK") {
-          closeDialog();
           snotify.success("Successfully");
           getAllUser();
         }
@@ -399,7 +429,6 @@ export default defineComponent({
     function edit(id, item) {
       user.update(id, item).then((response) => {
         if (response.data.status == "OK") {
-          closeDialog();
           snotify.success("Successfully");
           getAllUser();
         }
@@ -447,11 +476,18 @@ export default defineComponent({
 
     return {
       sort,
+      loading,
+      page,
+      total,
+      perPage,
+      lastPage,
+      currentPage,
       users,
       search,
       editUser,
       searchUser,
       deleteUser,
+      pageChange,
       tableHeader,
       selectedIds,
       exportExcel,

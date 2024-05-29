@@ -324,13 +324,6 @@ export default defineComponent({
       instance.value.parent.parent.parent.refs["toolBar"].closeDialog();
     }
 
-    const deleteFewCountries = () => {
-      selectedIds.value.forEach((item) => {
-        deleteCountry(item.id);
-      });
-      selectedIds.value.length = 0;
-    };
-
     const enableOperatingCountry = (id: number) => {
       confirm({
         message: "Are you sure?",
@@ -402,7 +395,6 @@ export default defineComponent({
       selectedIds,
       onItemSelect,
       editCountry,
-      deleteFewCountries,
       enableOperatingCountry,
     };
   },
