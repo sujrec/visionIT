@@ -23,6 +23,7 @@
           <img
             src="/media/payment-options/manual-payment-icon.png"
             class="payment-partner-logo"
+            alt="manual-payment-icon.png"
           />
           <p>Setup manual payment options</p>
         </div>
@@ -55,18 +56,14 @@
                     v-if="bank.bank_qr_code_path"
                     :src="bank.bank_qr_code_path.original"
                   ></v-img>
-                  <v-textarea
-                    id="textarea"
+                  <ckeditor
+                    :editor="editor"
                     v-model="bank.description"
-                    placeholder="Enter instructions for payment..."
-                    rows="3"
-                    max-rows="6"
-                    variant="outlined"
-                  ></v-textarea>
+                  ></ckeditor>
 
                   <v-btn
                     @click="savePaymentGateways('bank')"
-                    class="btn btn-primary"
+                    class="mt-3 btn btn-primary"
                   >
                     {{ bank.id ? "Update" : "Save" }}
                   </v-btn>
@@ -92,11 +89,14 @@
         </div>
       </div>
 
+      <v-divider></v-divider>
+
       <div class="row my-2" v-if="setting.payment_gateways.includes('khalti')">
         <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12">
           <img
             src="/media/payment-options/khalti-logo.png"
             class="payment-partner-logo"
+            alt="khalti-logo.png"
           />
           <p>
             For more details on stripe merchant registration, visit
@@ -191,11 +191,14 @@
         </div>
       </div>
 
+      <v-divider v-if="setting.payment_gateways.includes('khalti')"></v-divider>
+
       <div class="row my-2" v-if="setting.payment_gateways.includes('esewa')">
         <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12">
           <img
             src="/media/payment-options/esewa-logo.png"
             class="payment-partner-logo"
+            alt="esewa-logo.png"
           />
           <p>
             For more details on stripe merchant registration, visit
@@ -277,11 +280,14 @@
         </div>
       </div>
 
+      <v-divider v-if="setting.payment_gateways.includes('esewa')"></v-divider>
+
       <div class="row my-2" v-if="setting.payment_gateways.includes('paypal')">
         <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12">
           <img
             src="/media/payment-options/paypal-logo.png"
             class="payment-partner-logo"
+            alt="paypal-logo.png"
           />
           <p>
             For more details on paypal business registration, visit
@@ -358,10 +364,22 @@
             </div>
             <div class="col-md-5 p-5">
               <div class="payment_details">
-                <img src="/media/payment-options/paypal-icon.png" />
-                <img src="/media/payment-options/visa-icon.png" />
-                <img src="/media/payment-options/mastercard-icon.png" />
-                <img src="/media/payment-options/invoicing-icon.png" />
+                <img
+                  src="/media/payment-options/paypal-icon.png"
+                  alt="paypal-logo.png"
+                />
+                <img
+                  src="/media/payment-options/visa-icon.png"
+                  alt="visa-icon.png"
+                />
+                <img
+                  src="/media/payment-options/mastercard-icon.png"
+                  alt="mastercard-icon.png"
+                />
+                <img
+                  src="/media/payment-options/invoicing-icon.png"
+                  alt="invoicing-icon.png"
+                />
                 <hr />
                 <h6>Supported payment</h6>
                 <ul>
@@ -375,11 +393,14 @@
         </div>
       </div>
 
+      <v-divider v-if="setting.payment_gateways.includes('paypal')"></v-divider>
+
       <div class="row my-2" v-if="setting.payment_gateways.includes('stripe')">
         <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12">
           <img
             src="/media/payment-options/stripe-logo.png"
             class="payment-partner-logo"
+            alt="stripe-logo.png"
           />
           <p>
             For more details on stripe merchant registration, visit
@@ -465,9 +486,18 @@
             </div>
             <div class="col-md-5 p-5">
               <div class="payment_details">
-                <img src="/media/payment-options/visa-icon.png" />
-                <img src="/media/payment-options/mastercard-icon.png" />
-                <img src="/media/payment-options/invoicing-icon.png" />
+                <img
+                  src="/media/payment-options/visa-icon.png"
+                  alt="visa-icon.png"
+                />
+                <img
+                  src="/media/payment-options/mastercard-icon.png"
+                  alt="mastercard-icon.png"
+                />
+                <img
+                  src="/media/payment-options/invoicing-icon.png"
+                  alt="invoicing-icon.png"
+                />
                 <hr />
                 <h6>Supported payment</h6>
                 <ul>
@@ -522,12 +552,13 @@
 
 <script lang="ts">
 import { defineComponent, onMounted, ref, inject, computed } from "vue";
-import PaymentgatewayService from "@/services/payment-gateway/PaymentGatewayService";
-import { required } from "@vuelidate/validators";
+import PaymentGatewayService from "@/services/payment-gateway/PaymentGatewayService";
+import { required, requiredIf } from "@vuelidate/validators";
 import { useVuelidate } from "@vuelidate/core";
 import GeneralComposable from "@/composable/GeneralComposable";
+import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
 
-const paymentgatewayService = new PaymentgatewayService();
+const paymentGatewayService = new PaymentGatewayService();
 export default defineComponent({
   name: "payment-gateway",
   props: ["siteSetting"],
@@ -565,6 +596,8 @@ export default defineComponent({
 
     const showBank = ref(false);
 
+    const editor = ClassicEditor;
+
     const types = ref([
       { title: "Bank", value: "bank" },
       { title: "Khalti", value: "khalti" },
@@ -590,7 +623,11 @@ export default defineComponent({
         private_key: { required },
       },
       bank: {
-        bank_qr_code_file: { required },
+        bank_qr_code_file: {
+          required: requiredIf(function () {
+            return !bank.value.id;
+          }),
+        },
       },
       setting: {
         payment_gateways: { required },
@@ -722,9 +759,8 @@ export default defineComponent({
               v$.value.bank.$reset();
             }, 3000);
           } else {
-            savePayement(bank.value);
+            savePayment(bank.value);
           }
-          savePayement(bank.value);
           break;
         case "khalti":
           v$.value.khalti.$touch();
@@ -733,7 +769,7 @@ export default defineComponent({
               v$.value.khalti.$reset();
             }, 3000);
           } else {
-            savePayement(khalti.value);
+            savePayment(khalti.value);
           }
           break;
         case "esewa":
@@ -743,7 +779,7 @@ export default defineComponent({
               v$.value.esewa.$reset();
             }, 3000);
           } else {
-            savePayement(esewa.value);
+            savePayment(esewa.value);
           }
           break;
         case "paypal":
@@ -753,7 +789,7 @@ export default defineComponent({
               v$.value.paypal.$reset();
             }, 3000);
           } else {
-            savePayement(paypal.value);
+            savePayment(paypal.value);
           }
           break;
         case "stripe":
@@ -763,7 +799,7 @@ export default defineComponent({
               v$.value.stripe.$reset();
             }, 3000);
           } else {
-            savePayement(stripe.value);
+            savePayment(stripe.value);
           }
           break;
         default:
@@ -771,17 +807,17 @@ export default defineComponent({
       }
     }
 
-    function savePayement(payment: any) {
+    function savePayment(payment: any) {
       let fd = generalComposable.convertToFormData(payment);
       if (payment.id == null) {
-        paymentgatewayService.store(fd).then((response) => {
+        paymentGatewayService.store(fd).then((response) => {
           if (response.data.status == "OK") {
             snotify.success("Payment gateway updated");
             getPaymentGateways();
           }
         });
       } else {
-        paymentgatewayService.update(payment.id, fd).then((response) => {
+        paymentGatewayService.update(payment.id, fd).then((response) => {
           if (response.data.status == "OK") {
             snotify.success("Payment gateway updated");
             getPaymentGateways();
@@ -791,31 +827,31 @@ export default defineComponent({
     }
 
     function getPaymentGateways() {
-      paymentgatewayService.getPaymentGateways().then((response) => {
+      paymentGatewayService.getPaymentGateways().then((response) => {
         if (response.data.khalti) {
           khalti.value = response.data.khalti;
-          showKhalti.value = false;
-          if (khalti.value.is_sandbox) showKhalti.value = true;
+
+          showKhalti.value = !!khalti.value.is_sandbox;
         }
         if (response.data.esewa) {
           esewa.value = response.data.esewa;
-          showEsewa.value = false;
-          if (esewa.value.is_sandbox) showEsewa.value = true;
+
+          showEsewa.value = !!esewa.value.is_sandbox;
         }
         if (response.data.stripe) {
           stripe.value = response.data.stripe;
-          showStripe.value = false;
-          if (stripe.value.is_sandbox) showStripe.value = true;
+
+          showStripe.value = !!stripe.value.is_sandbox;
         }
         if (response.data.paypal) {
           paypal.value = response.data.paypal;
-          showPaypal.value = false;
-          if (paypal.value.is_sandbox) showPaypal.value = true;
+
+          showPaypal.value = !!paypal.value.is_sandbox;
         }
         if (response.data.bank) {
           bank.value = response.data.bank;
-          showBank.value = false;
-          if (bank.value.is_sandbox) showBank.value = true;
+
+          showBank.value = !!bank.value.is_sandbox;
         }
       });
     }
@@ -837,6 +873,7 @@ export default defineComponent({
       showStripe,
       showPaypal,
       showBank,
+      editor,
       openDialog,
       closeDialog,
       verification,

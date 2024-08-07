@@ -101,12 +101,12 @@
                       <v-text-field
                         v-model="email"
                         variant="outlined"
-                        label="email"
+                        label="Enter an email"
                       ></v-text-field>
                       <v-btn
                         class="custom-button"
                         @click="testEmail"
-                        :loading="loading"
+                        :loading="isLoading"
                         >Test</v-btn
                       >
                     </v-card>
@@ -256,30 +256,30 @@ export default defineComponent({
     const storageOptions = ref(["AWS", "Wasabi", "Local"]);
 
     function enableStorage() {
-      let siteSettingCopy = { ...siteSetting.value };
+      let storageSetting = { ...siteSetting.value };
 
-      siteSettingCopy.storage_type = "local";
+      storageSetting.storage_type = "local";
 
-      siteSettingCopy.storage_access_key = "";
-      siteSettingCopy.storage_secret_key = "";
-      siteSettingCopy.storage_region = "";
-      siteSettingCopy.storage_endpoint = "";
-      siteSettingCopy.storage_bucket_name = "";
+      storageSetting.storage_access_key = "";
+      storageSetting.storage_secret_key = "";
+      storageSetting.storage_region = "";
+      storageSetting.storage_endpoint = "";
+      storageSetting.storage_bucket_name = "";
 
       siteSetting.value.colors_variables = JSON.stringify(
         colorsVariables.value
       );
 
       siteSettingService
-        .createOrUpdate(siteSettingCopy)
+        .createOrUpdate(storageSetting)
         .then((response) => {
           if (response.data.status == "OK") {
-            snotify.success("Update Successfully");
+            snotify.success("Update successfully");
             getSiteSetting();
           }
         })
         .catch(() => {
-          snotify.error("Failed to save social media settings");
+          snotify.error("Failed to update settings");
         });
     }
 
@@ -293,6 +293,8 @@ export default defineComponent({
 
     const loading = ref(false);
 
+    const isLoading = ref(false);
+
     const testPath = ref("");
 
     const colorsVariables = ref({
@@ -304,35 +306,32 @@ export default defineComponent({
 
       header: {
         bg_color: "#00458f",
-        primary_color: "#00458f",
         text_color: "#ffffff",
-        active_menu_color: "#00458f",
+        active_menu_bg_color: "#00458f",
         active_menu_text_color: "#ffffff",
       },
 
       sidebar: {
         bg_color: "#00458f",
-        primary_color: "#00458f",
         text_color: "#ffffff",
-        active_menu_color: "#00458f",
+        active_menu_bg_color: "#00458f",
         active_menu_text_color: "#ffffff",
       },
 
       button: {
         bg_color: "#00458f",
-        primary_color: "#00458f",
         text_color: "#ffffff",
-        active_menu_color: "#00458f",
+        active_menu_bg_color: "#00458f",
         active_menu_text_color: "#ffffff",
-        pagination_color: "#00458f",
+        pagination_bg_color: "#00458f",
+        pagination_text_color: "#00458f",
       },
 
       email: {
         header_bg_color: "#00458f",
-        header_text_color: "#ffffff",
-        footer_color: "#00458f",
-        footer_text_color: "#ffffff",
-        primary: "#00458f",
+        header_text_color: "#FFFFFF",
+        footer_bg_color: "#00458f",
+        footer_text_color: "#FFFFFF",
       },
     });
 
@@ -374,7 +373,7 @@ export default defineComponent({
           }
         })
         .catch(() => {
-          snotify.error("Failed to save social media settings");
+          snotify.error("Failed to update settings");
         });
     }
 
@@ -400,23 +399,24 @@ export default defineComponent({
     }
 
     function testEmail() {
-      loading.value = true;
+      isLoading.value = true;
       siteSettingService
         .testEmail({ email: email.value })
         .then((response) => {
           if (response.data.status == "OK") {
             snotify.success("Test Successfully");
           }
-          loading.value = false;
+          isLoading.value = false;
         })
         .catch(() => {
-          loading.value = false;
+          isLoading.value = false;
           snotify.error("Failed to test email");
         });
     }
 
     onMounted(() => {
       instance.value = getCurrentInstance();
+      instance.value.parent.parent.parent.refs["toolBar"].resetAll();
       getSiteSetting();
     });
 
@@ -434,6 +434,7 @@ export default defineComponent({
       email,
       testPath,
       loading,
+      isLoading,
       testEmail,
     };
   },

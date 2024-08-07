@@ -26,6 +26,7 @@
     </template>
   </tbody>
   <draggable
+    v-else
     :list="data"
     tag="tbody"
     item-key="full_name"

@@ -31,7 +31,7 @@
       <v-col cols="12" md="12">
         <v-text-field
           v-model="setting.mail_user_name"
-          label="Email Address"
+          label="Username Address"
           persistent-hint
           variant="outlined"
         ></v-text-field>
@@ -41,18 +41,19 @@
       <v-col cols="12" md="12">
         <v-text-field
           v-model="setting.mail_password"
-          label="Email Password"
+          label="Password"
           persistent-hint
           variant="outlined"
         ></v-text-field>
       </v-col>
       <v-col cols="12" md="12">
-        <v-text-field
+        <v-select
           v-model="setting.mail_encryption"
+          :items="['tls', 'ssl']"
           label="Encryption"
           hint="Default Tls"
           variant="outlined"
-        ></v-text-field>
+        ></v-select>
       </v-col>
       <v-col col="12" md="6">
         <v-text-field

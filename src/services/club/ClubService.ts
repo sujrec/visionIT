@@ -18,7 +18,7 @@ export default class ClubService {
     return apiService.query(url, param);
   }
 
-  show(id: number) {
+  show(id: any) {
     const url = `${this.#api}/${id}`;
     return apiService.get(url);
   }

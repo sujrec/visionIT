@@ -9,16 +9,20 @@ export interface HeaderMenuConfig {
 }
 
 const HeaderMenuConfig: Array<HeaderMenuConfig> = [
+  // Single route
+  {
+    pages: [
+      {
+        heading: "Donation",
+        route: "donation",
+      },
+    ],
+  },
+
   {
     heading: "CMS",
     route: "/CMS",
     pages: [
-      {
-        heading: "Member Form",
-        route: "memberform",
-        keenthemesIcon: "element-11",
-        fontawesomeIcon: "fas fa-users",
-      },
       {
         heading: "Faq",
         route: "faq",
@@ -69,6 +73,7 @@ const HeaderMenuConfig: Array<HeaderMenuConfig> = [
       },
     ],
   },
+
   {
     heading: "Setting",
     route: "/setting",
@@ -84,6 +89,12 @@ const HeaderMenuConfig: Array<HeaderMenuConfig> = [
         route: "site-setting",
         keenthemesIcon: "element-11",
         fontawesomeIcon: "fas fa-gear",
+      },
+      {
+        heading: "Id card template",
+        route: "template-id-card",
+        keenthemesIcon: "element-11",
+        fontawesomeIcon: "fas fa-id-card",
       },
       {
         heading: "Email Template",

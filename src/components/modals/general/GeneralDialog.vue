@@ -27,7 +27,8 @@
                   dense
                 >
                   <template v-slot:label>
-                    {{ field.label }} <span class="text-danger">*</span>
+                    {{ field.label }}
+                    <span v-if="field.requires" class="text-danger">*</span>
                   </template>
                 </v-select>
 
@@ -158,7 +159,9 @@ export default {
   setup() {
     const dialog = ref(false);
 
-    const formData = ref(null);
+    const formData = ref([]);
+
+    const fieldTypes = ref([]);
 
     const is_form_data = ref(false);
 
@@ -197,18 +200,17 @@ export default {
       dialog.value = true;
       formDataFields.value = formFields;
       is_form_data.value = isFormData;
-      let tempObj = {};
       for (let key in formFields) {
-        let fields = formFields[key];
-        tempObj[key] = fields[0][key];
+        formData.value[key] = formFields[key][0][key];
+        fieldTypes.value[key] = formFields[key][0]["field_type"];
       }
-      formData.value = tempObj;
-
       eventName.value = "create-or-update-" + title.value.replace(/\s/g, "-");
     }
 
     function resetForm() {
-      formData.value = null;
+      formData.value = [];
+
+      fieldTypes.value = [];
 
       is_form_data.value = false;
 
@@ -234,8 +236,10 @@ export default {
     function createOrUpdate() {
       if (is_form_data.value) {
         createOrUpdateFormData();
+        closeDialog();
       } else {
         createOrUpdateJson();
+        closeDialog();
       }
     }
 
@@ -258,28 +262,19 @@ export default {
 
     function convertFormData() {
       const data = new FormData();
-      for (let key in formData.value) {
+      for (let key in fieldTypes.value) {
         if (
-          key === "file" &&
+          fieldTypes.value[key] === "file" &&
           formData.value[key] !== null &&
           formData.value[key] !== undefined &&
           formData.value[key].length > 0
         ) {
           data.append(key, formData.value[key][0]);
-        } else if (
-          key === "image_file" &&
-          formData.value[key] !== null &&
-          formData.value[key] !== undefined &&
-          formData.value[key].length > 0
-        ) {
-          data.append(key, formData.value[key][0]);
-        } else if (key === "is_active" && formData.value[key] === true) {
-          data.append(key, formData.value[key] ? 1 : 0);
-        } else if (
-          key !== "image_file" &&
-          key !== "file" &&
-          key !== "is_active"
-        ) {
+        } else if (fieldTypes.value[key] === "switch") {
+          data.append(key, formData.value[key] ? "1" : "0");
+        } else if (fieldTypes.value[key] === "checkbox") {
+          data.append(key, formData.value[key] ? "1" : "0");
+        } else {
           data.append(key, formData.value[key]);
         }
       }

@@ -32,6 +32,7 @@
       <Datatable
         @on-sort="sort"
         @on-items-select="onItemSelect"
+        :loading="loading"
         :data="clubs"
         :header="tableHeader"
         :enable-items-per-page-dropdown="true"
@@ -96,6 +97,13 @@
             <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
               <li>
                 <a
+                  @click="viewMember(club.id)"
+                  class="dropdown-item cursor-pointer"
+                  ><i class="fa-solid fa-users mx-4"></i>View member</a
+                >
+              </li>
+              <li>
+                <a
                   @click="editClub(club.id)"
                   class="dropdown-item cursor-pointer"
                   ><i class="fa-solid fa-pencil mx-4"></i>Edit</a
@@ -141,6 +149,18 @@ export default defineComponent({
     const snotify: any = inject("vue3-notify");
 
     const router = useRouter();
+
+    const loading = ref(false);
+
+    const total = ref(0);
+
+    const page = ref(1);
+
+    const perPage = ref(0);
+
+    const lastPage = ref(0);
+
+    const currentPage = ref(0);
 
     const tableHeader = ref([
       {
@@ -191,19 +211,30 @@ export default defineComponent({
       is_active: "",
     });
 
-    function searchClub() {
+    const searchClub = () => {
+      page.value = 1;
       getAllClub();
-    }
+    };
 
-    function getAllClub() {
+    const getAllClub = () => {
       club.paginate(search.value).then((response) => {
         clubs.value = response.data.data;
+        page.value = parseInt(response.data.meta.current_page);
+        total.value = response.data.meta.total;
+        perPage.value = response.data.meta.per_page;
+        lastPage.value = response.data.meta.last_page;
+        currentPage.value = response.data.meta.current_page;
+        loading.value = false;
       });
-    }
+    };
 
-    function editClub(id: number) {
+    const editClub = (id: number) => {
       router.push({ name: "club-edit", params: { id: id } });
-    }
+    };
+
+    const viewMember = (id: number) => {
+      router.push({ name: "club-member", params: { clubId: id } });
+    };
 
     onMounted(() => {
       getAllClub();
@@ -232,7 +263,7 @@ export default defineComponent({
           if (confirm) {
             club.delete(id).then((response) => {
               if (response.data.status == "OK") {
-                snotify.success("Delete successfully");
+                snotify.success("Club delete successfully");
                 getAllClub();
               }
             });
@@ -253,6 +284,12 @@ export default defineComponent({
     };
 
     return {
+      loading,
+      page,
+      total,
+      perPage,
+      lastPage,
+      currentPage,
       clubs,
       tableHeader,
       deleteClub,
@@ -262,6 +299,7 @@ export default defineComponent({
       sort,
       onItemSelect,
       editClub,
+      viewMember,
     };
   },
 });

@@ -43,12 +43,12 @@ const routes: Array<RouteRecordRaw> = [
         },
       },
       {
-        path: "memberform",
-        name: "memberform",
-        component: () => import("@/views/cms/memberform/Index.vue"),
+        path: "country",
+        name: "country",
+        component: () => import("@/views/country/Index.vue"),
         meta: {
-          pageTitle: "Member Form",
-          breadcrumbs: ["Member Form"],
+          pageTitle: "Country",
+          breadcrumbs: ["Country"],
         },
       },
       {
@@ -259,12 +259,48 @@ const routes: Array<RouteRecordRaw> = [
         },
       },
       {
-        path: "country",
-        name: "country",
-        component: () => import("@/views/country/Index.vue"),
+        path: "club/:clubId/member",
+        name: "club-member",
+        component: () => import("@/views/club/member/Index.vue"),
         meta: {
-          pageTitle: "Country",
-          breadcrumbs: ["Country"],
+          pageTitle: "Club member",
+          breadcrumbs: ["club member"],
+        },
+      },
+      {
+        path: "donation",
+        name: "donation",
+        component: () => import("@/views/donation/Index.vue"),
+        meta: {
+          pageTitle: "Donation",
+          breadcrumbs: ["Donation"],
+        },
+      },
+      {
+        path: "template/id-card",
+        name: "template-id-card",
+        component: () => import("@/views/template/id-card/Index.vue"),
+        meta: {
+          pageTitle: "Id Card template",
+          breadcrumbs: ["Id Card template"],
+        },
+      },
+      {
+        path: "template/id-card/create",
+        name: "template-id-card-create",
+        component: () => import("@/views/template/id-card/CreateAndUpdate.vue"),
+        meta: {
+          pageTitle: "Create Id Card template",
+          breadcrumbs: ["Create Id Card template"],
+        },
+      },
+      {
+        path: "template/id-card/:id/edit",
+        name: "template-id-card-edit",
+        component: () => import("@/views/template/id-card/CreateAndUpdate.vue"),
+        meta: {
+          pageTitle: "Edit Id Card template",
+          breadcrumbs: ["Edit Id Card template"],
         },
       },
     ],

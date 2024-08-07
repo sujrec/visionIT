@@ -88,6 +88,7 @@ export default defineComponent({
       is_form_data.value = false;
       isRouter.value = null;
       routeParams.value = null;
+      newPageTitle.value = null;
       singleDialog.value = ref();
     }
 
@@ -96,9 +97,9 @@ export default defineComponent({
     }
 
     function getTitleAndFields(
-      buttonTitle,
-      fields,
-      isFormData,
+      buttonTitle: any,
+      fields: any,
+      isFormData = false,
       urlRouter = null
     ) {
       btnTitle.value = buttonTitle;
