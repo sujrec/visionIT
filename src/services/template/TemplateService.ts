@@ -39,6 +39,11 @@ export default class TemplateService {
     return apiService.delete(url);
   }
 
+  setAsDefault(id: number, type: string) {
+    const url = `${this.#api}/${id}/get/${type}/set-default`;
+    return apiService.post(url);
+  }
+
   previewDemoIDCard(id: any) {
     const url = `${apiURL}/admin/template/${id}/preview/demo`;
     window.open(url, "_blank");

@@ -217,15 +217,18 @@ export default defineComponent({
     };
 
     const getAllClub = () => {
-      club.paginate(search.value).then((response) => {
-        clubs.value = response.data.data;
-        page.value = parseInt(response.data.meta.current_page);
-        total.value = response.data.meta.total;
-        perPage.value = response.data.meta.per_page;
-        lastPage.value = response.data.meta.last_page;
-        currentPage.value = response.data.meta.current_page;
-        loading.value = false;
-      });
+      club
+        .paginate(search.value)
+        .then((response) => {
+          clubs.value = response.data.data;
+          page.value = parseInt(response.data.meta.current_page);
+          total.value = response.data.meta.total;
+          perPage.value = response.data.meta.per_page;
+          lastPage.value = response.data.meta.last_page;
+          currentPage.value = response.data.meta.current_page;
+          loading.value = false;
+        })
+        .catch(() => {});
     };
 
     const editClub = (id: number) => {

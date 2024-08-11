@@ -29,6 +29,12 @@ const MainMenuConfig: Array<MenuItem> = [
         keenthemesIcon: "element-11",
         fontawesomeIcon: "fas fa-users",
       },
+      {
+        heading: "Printing",
+        route: "/printing",
+        keenthemesIcon: "element-11",
+        fontawesomeIcon: "fas fa-print",
+      },
     ],
   },
 ];

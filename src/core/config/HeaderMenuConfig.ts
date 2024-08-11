@@ -97,6 +97,12 @@ const HeaderMenuConfig: Array<HeaderMenuConfig> = [
         fontawesomeIcon: "fas fa-id-card",
       },
       {
+        heading: "Printer",
+        route: "printer",
+        keenthemesIcon: "element-11",
+        fontawesomeIcon: "fas fa-print",
+      },
+      {
         heading: "Email Template",
         route: "email-template",
         keenthemesIcon: "element-11",

@@ -37,4 +37,9 @@ export default class ClubService {
     const url = `${this.#api}/${id}`;
     return apiService.delete(url);
   }
+
+  all() {
+    const url = `${this.#api}/get/all`;
+    return apiService.get(url);
+  }
 }

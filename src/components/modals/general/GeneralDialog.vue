@@ -159,7 +159,7 @@ export default {
   setup() {
     const dialog = ref(false);
 
-    const formData = ref([]);
+    const formData = ref({});
 
     const fieldTypes = ref([]);
 
@@ -208,7 +208,7 @@ export default {
     }
 
     function resetForm() {
-      formData.value = [];
+      formData.value = {};
 
       fieldTypes.value = [];
 

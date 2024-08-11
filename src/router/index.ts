@@ -303,6 +303,24 @@ const routes: Array<RouteRecordRaw> = [
           breadcrumbs: ["Edit Id Card template"],
         },
       },
+      {
+        path: "printer",
+        name: "printer",
+        component: () => import("@/views/printer/Printer.vue"),
+        meta: {
+          pageTitle: "Printer",
+          breadcrumbs: ["Printer"],
+        },
+      },
+      {
+        path: "printing",
+        name: "printing",
+        component: () => import("@/views/printing/AllPrinting.vue"),
+        meta: {
+          pageTitle: "Printing",
+          breadcrumbs: ["Printing"],
+        },
+      },
     ],
   },
   {

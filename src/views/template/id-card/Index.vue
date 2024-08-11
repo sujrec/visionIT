@@ -39,7 +39,6 @@
         :checkbox-enabled="true"
         checkbox-label="id"
       >
-
         <template v-slot:title="{ row: template }">
           <span class="text-gray-600 text-hover-primary mb-1">
             {{ template.title }}
@@ -77,6 +76,13 @@
             </a>
 
             <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+              <li>
+                <a
+                  @click="setAsDefault(template.id, template.type)"
+                  class="dropdown-item cursor-pointer"
+                  ><i class="fa-solid fa-eye mx-4"></i>Set as default</a
+                >
+              </li>
               <li>
                 <a
                   @click="previewDemoIDCard(template.id)"
@@ -225,6 +231,30 @@ export default defineComponent({
       );
     });
 
+    const setAsDefault = (id: number, type: string) => {
+      confirm({
+        message: "Are you sure?",
+        button: {
+          no: "No",
+          yes: "Yes",
+        },
+        /**
+         * Callback Function
+         * @param {Boolean} confirm
+         */
+        callback: (confirm: boolean) => {
+          if (confirm) {
+            template.setAsDefault(id, type).then((response) => {
+              if (response.data.status == "OK") {
+                snotify.success("Template delete successfully");
+                getAllTemplate();
+              }
+            });
+          }
+        },
+      });
+    };
+
     const deleteTemplate = (id: number) => {
       confirm({
         message: "Are you sure?",
@@ -276,6 +306,7 @@ export default defineComponent({
       sort,
       onItemSelect,
       editTemplate,
+      setAsDefault,
       previewDemoIDCard,
     };
   },
