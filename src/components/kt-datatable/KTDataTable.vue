@@ -11,7 +11,7 @@
       :empty-table-text="emptyTableText"
       :sort-label="sortLabel"
       :sort-order="sortOrder"
-      :draggable-sort="true"
+      :draggable-sort="draggableSort"
       :loading="loading"
     >
       <template v-for="(_, name) in $slots" v-slot:[name]="{ row: item }">
@@ -61,6 +61,7 @@ export default defineComponent({
     emptyTableText: { type: String, required: false, default: "No data found" },
     currentPage: { type: Number, required: false, default: 1 },
     pageCount: { type: Number, required: false, default: 1 },
+    draggableSort: { type: Boolean, required: false, default: false },
   },
   emits: [
     "page-change",

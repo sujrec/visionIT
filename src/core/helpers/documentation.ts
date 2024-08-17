@@ -1,5 +1,7 @@
-import { computed } from "vue";
+import { computed, inject } from "vue";
 import ClipboardJS from "clipboard";
+import { util } from "prismjs";
+import type = util.type;
 /* eslint-disable  @typescript-eslint/no-explicit-any */
 
 /**
@@ -28,29 +30,33 @@ export const demo = computed(() => {
 
 //code copy button initialization
 export const useCopyClipboard = () => {
-  const _init = (element: any) => {
+  const _init = (element: any, elementName: string = null) => {
     let elements = element;
-
     if (typeof elements === "undefined") {
-      elements = document.querySelectorAll(".highlight");
+      elements = document.querySelectorAll(".clipboard");
     }
 
-    if (elements && elements.length > 0) {
+    if (typeof elements === "object" && elements && elements.length > 0) {
       for (let i = 0; i < elements.length; ++i) {
         const highlight = elements[i];
-        const copy = highlight.querySelector(".highlight-copy");
+
+        let copy = highlight.querySelector(`.clipboard-copy`);
+        if (copy == null) {
+          copy = highlight.querySelector(`.${elementName}-copy`);
+        }
 
         if (copy) {
           const clipboard = new ClipboardJS(copy, {
             target: (trigger): any => {
-              const highlight = trigger.closest(".highlight");
+              const highlight = trigger.closest(`.${elementName}`);
 
               if (highlight) {
-                let el: Element | null =
-                  highlight.querySelector(".tab-pane.active");
+                let el: Element | null = highlight.querySelector(
+                  `.${elementName}-text`
+                );
 
                 if (el == null) {
-                  el = highlight.querySelector(".highlight-code");
+                  el = highlight.querySelector(".clipboard-text");
                 }
 
                 return el as Element;
@@ -62,8 +68,7 @@ export const useCopyClipboard = () => {
 
           clipboard.on("success", (e) => {
             const caption = e.trigger.innerHTML;
-
-            e.trigger.innerHTML = "copied";
+            e.trigger.innerHTML = "Copied";
             e.clearSelection();
 
             setTimeout(function () {
@@ -76,8 +81,8 @@ export const useCopyClipboard = () => {
   };
 
   return {
-    init: (element?: any) => {
-      _init(element);
+    init: (element?: any, elementName?: string) => {
+      _init(element, elementName);
     },
   };
 };

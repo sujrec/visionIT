@@ -80,7 +80,7 @@ export default defineComponent({
 
     const singleDialog = ref();
 
-    function resetAll() {
+    const resetAll = () => {
       btnTitle.value = null;
       routeName.value = "";
       secondBtn.value = null;
@@ -90,18 +90,18 @@ export default defineComponent({
       routeParams.value = null;
       newPageTitle.value = null;
       singleDialog.value = ref();
-    }
+    };
 
-    function getPageTitle(pageTitle = null) {
+    const getPageTitle = (pageTitle = null) => {
       newPageTitle.value = pageTitle;
-    }
+    };
 
-    function getTitleAndFields(
+    const getTitleAndFields = (
       buttonTitle: any,
       fields: any,
       isFormData = false,
       urlRouter = null
-    ) {
+    ) => {
       btnTitle.value = buttonTitle;
       dataFields.value = fields;
       is_form_data.value = isFormData;
@@ -110,19 +110,23 @@ export default defineComponent({
       secondBtn.value = null;
       routeName.value = "";
       routeParams.value = null;
-    }
+    };
 
-    function getSecondTitleAndRoute(btnTitle, routerName, routerParams = null) {
+    const getSecondTitleAndRoute = (
+      btnTitle,
+      routerName,
+      routerParams = null
+    ) => {
       secondBtn.value = btnTitle;
       routeName.value = routerName;
       routeParams.value = routerParams;
-    }
+    };
 
-    function getSingleDialog(dialog) {
+    const getSingleDialog = (dialog) => {
       singleDialog.value = dialog;
-    }
+    };
 
-    function goTo() {
+    const goTo = () => {
       if (routeParams.value) {
         router.push({
           name: routeName.value,
@@ -133,9 +137,9 @@ export default defineComponent({
           name: routeName.value,
         });
       }
-    }
+    };
 
-    function openDialog() {
+    const openDialog = () => {
       if (isRouter.value) {
         router.push({ name: isRouter.value });
       } else if (dataFields.value == null) {
@@ -149,9 +153,9 @@ export default defineComponent({
           is_form_data.value
         );
       }
-    }
+    };
 
-    function createOrUpdateData(item = null) {
+    const createOrUpdateData = (item = null) => {
       for (let key in dataFields.value) {
         if (key == "password") {
           delete dataFields.value[key];
@@ -166,9 +170,9 @@ export default defineComponent({
           }
         }
       }
-    }
+    };
 
-    function editDialog(id, item) {
+    const editDialog = (id, item) => {
       createOrUpdateData(item);
       generalDialog.value.openDialog(
         dataFields.value,
@@ -177,11 +181,11 @@ export default defineComponent({
         is_form_data.value,
         id
       );
-    }
+    };
 
-    function closeDialog() {
+    const closeDialog = () => {
       generalDialog.value.closeDialog();
-    }
+    };
 
     return {
       toolbarWidthFluid,

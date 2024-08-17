@@ -97,6 +97,13 @@
             <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
               <li>
                 <a
+                  @click="openDonor(item.id)"
+                  class="dropdown-item cursor-pointer"
+                  ><i class="fa-solid fa-users mx-4"></i>Donor</a
+                >
+              </li>
+              <li>
+                <a
                   @click="editDonation(item.id, item)"
                   class="dropdown-item cursor-pointer"
                   ><i class="fa-solid fa-pencil mx-4"></i>Edit</a
@@ -131,6 +138,7 @@ import type { Sort } from "@/components/kt-datatable/table-partials/models";
 import arraySort from "array-sort";
 import event from "@/core/helpers/event";
 import DonationService from "@/services/donation/DonationService";
+import { useRouter } from "vue-router";
 
 const donation = new DonationService();
 export default defineComponent({
@@ -141,6 +149,8 @@ export default defineComponent({
   setup() {
     const confirm: any = inject("vue3-confirm-dialog-box");
     const snotify: any = inject("vue3-notify");
+
+    const router = useRouter();
 
     const fields = reactive({
       title: [
@@ -229,6 +239,7 @@ export default defineComponent({
         value: "1",
       },
     ]);
+
     const paymentStatus = ref([
       {
         title: "Yes",
@@ -243,14 +254,13 @@ export default defineComponent({
     onMounted(() => {
       getAllDonation();
       instance.value = getCurrentInstance();
+      instance.value.parent.parent.parent.refs["toolBar"].resetAll();
       instance.value.parent.parent.parent.refs["toolBar"].getTitleAndFields(
         "donation",
         fields,
         true
       );
-      instance.value.parent.parent.parent.refs[
-        "toolBar"
-      ].getSecondTitleAndRoute(null, null);
+
       event.on("create-or-update-donation", (data: any) => {
         if (data.id) {
           edit(data.id, data.fData);
@@ -260,37 +270,41 @@ export default defineComponent({
       });
     });
 
-    function searchDonation() {
+    const searchDonation = () => {
       getAllDonation();
-    }
+    };
 
-    function getAllDonation() {
+    const getAllDonation = () => {
       donation.paginate(search.value).then((response) => {
         donations.value = response.data.data;
       });
-    }
+    };
 
-    function editDonation(id: any, item: any) {
+    const openDonor = (id: any) => {
+      router.push({ name: "donor", params: { donationId: id } });
+    };
+
+    const editDonation = (id: any, item: any) => {
       instance.value.parent.parent.parent.refs["toolBar"].editDialog(id, item);
-    }
+    };
 
-    function create(item: any) {
+    const create = (item: any) => {
       donation.create(item).then((response) => {
         if (response.data.status == "OK") {
           snotify.success("Add successfully!!");
           getAllDonation();
         }
       });
-    }
+    };
 
-    function edit(id: any, item: any) {
+    const edit = (id: any, item: any) => {
       donation.update(id, item).then((response) => {
         if (response.data.status == "OK") {
           snotify.success("Update successfully!!");
           getAllDonation();
         }
       });
-    }
+    };
 
     const sortData = (items: Array<number>) => {
       donation
@@ -318,7 +332,7 @@ export default defineComponent({
           if (confirm) {
             donation.delete(id).then((response) => {
               if (response.data.status == "OK") {
-                snotify.success("Successfully");
+                snotify.success("Delete Successfully");
                 getAllDonation();
               }
             });
@@ -342,14 +356,15 @@ export default defineComponent({
       donations,
       tableHeader,
       search,
+      status,
+      sort,
       searchDonation,
       selectedIds,
-      sort,
       sortData,
       onItemSelect,
       editDonation,
       deleteDonation,
-      status,
+      openDonor,
       paymentStatus,
     };
   },

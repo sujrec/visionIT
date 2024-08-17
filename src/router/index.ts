@@ -277,6 +277,24 @@ const routes: Array<RouteRecordRaw> = [
         },
       },
       {
+        path: "donor/:donationId",
+        name: "donor",
+        component: () => import("@/views/donor/AllDonor.vue"),
+        meta: {
+          pageTitle: "Donor",
+          breadcrumbs: ["Donor"],
+        },
+      },
+      {
+        path: "donor/:donationId/create",
+        name: "donor-create",
+        component: () => import("@/views/donor/CreateDonor.vue"),
+        meta: {
+          pageTitle: "Create Donor",
+          breadcrumbs: ["Create Donor"],
+        },
+      },
+      {
         path: "template/id-card",
         name: "template-id-card",
         component: () => import("@/views/template/id-card/Index.vue"),

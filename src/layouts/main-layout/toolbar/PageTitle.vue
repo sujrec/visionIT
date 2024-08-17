@@ -9,7 +9,7 @@
       <h1
         class="page-heading d-flex text-dark fw-bold fs-3 flex-column justify-content-center my-0"
       >
-        {{ newPageTitle || "" }} {{ pageTitle }}
+        {{ pageTitle }}
       </h1>
       <!--end::Title-->
 
@@ -38,7 +38,7 @@
           <!--end::Item-->
           <!--begin::Item-->
           <li class="breadcrumb-item text-muted">
-            {{ newPageTitle || "" }} {{ item }}
+            {{ `${newPageTitle} - ` || "" }} {{ item }}
           </li>
           <!--end::Item-->
         </template>
