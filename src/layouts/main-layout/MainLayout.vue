@@ -27,7 +27,6 @@
   </div>
   <!--end::App-->
 
-  <KTDrawers />
   <KTScrollTop />
   <KTCustomize />
 </template>
@@ -45,7 +44,6 @@ import KTSidebar from "@/layouts/main-layout/sidebar/Sidebar.vue";
 import KTContent from "@/layouts/main-layout/content/Content.vue";
 import KTToolbar from "@/layouts/main-layout/toolbar/Toolbar.vue";
 import KTFooter from "@/layouts/main-layout/footer/Footer.vue";
-import KTDrawers from "@/layouts/main-layout/drawers/Drawers.vue";
 import KTScrollTop from "@/layouts/main-layout/extras/ScrollTop.vue";
 import KTCustomize from "@/layouts/main-layout/extras/Customize.vue";
 import { useRoute } from "vue-router";
@@ -60,7 +58,6 @@ export default defineComponent({
     KTContent,
     KTToolbar,
     KTFooter,
-    KTDrawers,
     KTScrollTop,
     KTCustomize,
   },

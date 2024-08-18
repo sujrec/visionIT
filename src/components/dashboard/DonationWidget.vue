@@ -14,26 +14,6 @@
         >
       </h3>
       <!--end::Title-->
-
-      <!--begin::Toolbar-->
-      <div class="card-toolbar">
-        <!--begin::Menu-->
-        <button
-          class="btn btn-icon btn-color-gray-400 btn-active-color-primary justify-content-end"
-          data-kt-menu-trigger="click"
-          data-kt-menu-placement="bottom-end"
-          data-kt-menu-overflow="true"
-        >
-          <KTIcon
-            icon-name="dots-square"
-            icon-class="fs-1 text-gray-300 me-n1"
-          />
-        </button>
-
-        <Dropdown2 />
-        <!--end::Menu-->
-      </div>
-      <!--end::Toolbar-->
     </div>
     <!--end::Header-->
 
@@ -188,13 +168,9 @@
 <script lang="ts">
 import { getAssetPath } from "@/core/helpers/assets";
 import { defineComponent } from "vue";
-import Dropdown2 from "@/components/dropdown/Dropdown2.vue";
 
 export default defineComponent({
-  name: "default-dashboard-widget-7",
-  components: {
-    Dropdown2,
-  },
+  name: "donation-widget",
   props: {
     className: { type: String, required: false },
   },

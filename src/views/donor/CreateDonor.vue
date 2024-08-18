@@ -273,7 +273,7 @@
 import { computed, getCurrentInstance, onMounted, ref } from "vue";
 import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
 import { useVuelidate } from "@vuelidate/core";
-import { required, requiredIf } from "@vuelidate/validators";
+import { required } from "@vuelidate/validators";
 import { useRoute, useRouter } from "vue-router";
 import ClubService from "@/services/club/ClubService";
 import CountryComposable from "@/composable/CountryComposable";
@@ -289,12 +289,8 @@ const instance = ref(null);
 
 const loading = ref(false);
 
-const {
-  countries,
-  states,
-  getAllOperatingCountry,
-  getStatesByCountry,
-} = CountryComposable();
+const { countries, states, getAllOperatingCountry, getStatesByCountry } =
+  CountryComposable();
 
 const club = ref({
   first_name: "",
@@ -304,8 +300,7 @@ const club = ref({
   address_line_1: "",
   address_line_2: "",
   mobile_no: "",
-  email: ""
-
+  email: "",
 });
 
 const rules = {

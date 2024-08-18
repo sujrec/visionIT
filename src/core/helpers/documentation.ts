@@ -1,7 +1,5 @@
-import { computed, inject } from "vue";
+import { computed } from "vue";
 import ClipboardJS from "clipboard";
-import { util } from "prismjs";
-import type = util.type;
 /* eslint-disable  @typescript-eslint/no-explicit-any */
 
 /**
@@ -30,7 +28,7 @@ export const demo = computed(() => {
 
 //code copy button initialization
 export const useCopyClipboard = () => {
-  const _init = (element: any, elementName: string = null) => {
+  const _init = (element: any, elementName: string | null = null) => {
     let elements = element;
     if (typeof elements === "undefined") {
       elements = document.querySelectorAll(".clipboard");

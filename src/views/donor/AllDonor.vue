@@ -364,7 +364,7 @@ const searchDonor = () => {
 const getAllDonor = () => {
   loading.value = true;
   donor
-    .paginate(donationId.value, search.value,page.value)
+    .paginate(donationId.value, search.value, page.value)
     .then((response) => {
       donors.value = response.data.data;
       setTimeout(() => {

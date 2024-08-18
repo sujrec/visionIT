@@ -37,8 +37,18 @@
           </li>
           <!--end::Item-->
           <!--begin::Item-->
+          <li class="breadcrumb-item text-muted" v-if="newPageTitle">
+            {{ newPageTitle }}
+          </li>
+          <!--end::Item-->
+          <!--begin::Item-->
+          <li class="breadcrumb-item" v-if="newPageTitle">
+            <span class="bullet bg-gray-400 w-5px h-2px"></span>
+          </li>
+          <!--end::Item-->
+          <!--begin::Item-->
           <li class="breadcrumb-item text-muted">
-            {{ `${newPageTitle} - ` || "" }} {{ item }}
+            {{ item }}
           </li>
           <!--end::Item-->
         </template>

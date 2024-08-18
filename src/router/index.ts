@@ -324,7 +324,7 @@ const routes: Array<RouteRecordRaw> = [
       {
         path: "printer",
         name: "printer",
-        component: () => import("@/views/printer/Printer.vue"),
+        component: () => import("@/views/printer/AllPrinter.vue"),
         meta: {
           pageTitle: "Printer",
           breadcrumbs: ["Printer"],
