@@ -268,6 +268,15 @@ const routes: Array<RouteRecordRaw> = [
         },
       },
       {
+        path: "club-members",
+        name: "club-members",
+        component: () => import("@/views/club/member/all/Index.vue"),
+        meta: {
+          pageTitle: "All Club members",
+          breadcrumbs: ["All club members"],
+        },
+      },
+      {
         path: "donation",
         name: "donation",
         component: () => import("@/views/donation/Index.vue"),

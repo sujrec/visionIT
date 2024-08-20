@@ -6,12 +6,12 @@
       <!--begin::Title-->
       <h3 class="card-title align-items-start flex-column">
         <span class="card-label fw-bold text-gray-800"
-          >Authors Achievements</span
+          >Chart by donations</span
         >
 
-        <span class="text-gray-400 mt-1 fw-semibold fs-6"
-          >Avg. 69.34% Conv. Rate</span
-        >
+<!--        <span class="text-gray-400 mt-1 fw-semibold fs-6"-->
+<!--          >Avg. 69.34% Conv. Rate</span-->
+<!--        >-->
       </h3>
       <!--end::Title-->
     </div>
@@ -21,7 +21,7 @@
     <div class="card-body pt-6">
       <!--begin::Nav-->
       <ul class="nav nav-pills nav-pills-custom mb-3">
-        <template v-for="(item, i) in items" :key="i">
+        <template v-for="(item, i) in donations" :key="i">
           <!--begin::Item-->
           <li class="nav-item mb-3 me-3 me-lg-6">
             <!--begin::Link-->
@@ -32,14 +32,8 @@
               data-bs-toggle="pill"
               :href="`#kt_stats_widget_16_tab_${i}`"
             >
-              <!--begin::Icon-->
-              <div class="nav-icon mb-3">
-                <KTIcon :icon-name="item.icon" icon-class="fs-1 p-0" />
-              </div>
-              <!--end::Icon-->
-
               <!--begin::Title-->
-              <span class="nav-text text-gray-800 fw-bold fs-6 lh-1">
+              <span class="nav-text text-gray-800 fw-bold fs-6 lh-1 text-break">
                 {{ item.title }}
               </span>
               <!--end::Title-->
@@ -173,6 +167,7 @@ export default defineComponent({
   name: "donation-widget",
   props: {
     className: { type: String, required: false },
+    donations: { type: Array<any>, required: true },
   },
   setup() {
     const items = [

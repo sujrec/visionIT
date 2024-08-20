@@ -3,7 +3,7 @@ interface General {
   primaryColor: "#50CD89";
   pageWidth: string;
   layout: "dark-sidebar" | "light-sidebar" | "light-header" | "dark-header";
-  iconsType: "duotone" | "solid" | "outline";
+  iconsType: "duotone" | "fontawesome" | "solid" | "outline";
 }
 
 interface Illustrations {

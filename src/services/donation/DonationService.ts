@@ -18,6 +18,11 @@ export default class DonationService {
     return apiService.query(url, param);
   }
 
+  all() {
+    const url = `${this.#api}/get/all`;
+    return apiService.get(url);
+  }
+
   sort(data: any) {
     const url = `${this.#api}/get/sort`;
     return apiService.post(url, data);

@@ -1,5 +1,13 @@
 <template>
   <i
+    v-if="currentIconType === 'fontawesome'"
+    :class="`fas fa-${props.iconName}${
+      props.iconClass ? ' ' + props.iconClass : ''
+    }`"
+  >
+  </i>
+  <i
+    v-else
     :class="`ki-${currentIconType} ki-${props.iconName}${
       props.iconClass ? ' ' + props.iconClass : ''
     }`"

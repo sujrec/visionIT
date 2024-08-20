@@ -1,6 +1,6 @@
 <template>
   <!--begin::Wrapper-->
-  <div class="w-lg-500px p-10">
+  <div class="pl-md-15 pl-xl-10 w-lg-500px">
     <!--begin::Form-->
     <!--begin::Heading-->
     <div class="text-center mb-10">
@@ -84,7 +84,6 @@
       size="invisible"
     ></vue-recaptcha>
   </div>
-
   <!--end::Wrapper-->
 </template>
 

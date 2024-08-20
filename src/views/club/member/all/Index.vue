@@ -127,36 +127,6 @@
           <span v-html="item.status"></span>
         </template>
 
-        <template v-slot:actions="{ row: item }">
-          <div class="dropdown">
-            <a
-              class="btn btn-sm btn-light btn-active-light-primary"
-              role="button"
-              id="dropdownMenuLink"
-              data-bs-toggle="dropdown"
-              aria-expanded="false"
-            >
-              <i class="fa-solid fa-ellipsis"></i>
-            </a>
-
-            <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
-              <li>
-                <a
-                  @click="editUser(item.id, item)"
-                  class="dropdown-item cursor-pointer"
-                  ><i class="fa-solid fa-pencil mx-4"></i>Edit</a
-                >
-              </li>
-              <li>
-                <a
-                  @click="deleteUser(item.id)"
-                  class="dropdown-item cursor-pointer"
-                  ><i class="fa-solid fa-trash mx-4"></i>Delete</a
-                >
-              </li>
-            </ul>
-          </div>
-        </template>
       </Datatable>
     </div>
   </div>
@@ -167,27 +137,21 @@ import {
   defineComponent,
   getCurrentInstance,
   onMounted,
-  inject,
-  reactive,
   ref,
 } from "vue";
 import Datatable from "@/components/kt-datatable/KTDataTable.vue";
 import type { Sort } from "@/components/kt-datatable/table-partials/models";
 import arraySort from "array-sort";
-import UserService from "@/services/user/UserService";
-import event from "@/core/helpers/event";
 import { getAssetPath } from "@/core/helpers/assets";
+import ClubMemberService from "@/services/club/member/ClubMemberService";
 
-const user = new UserService();
+const member = new ClubMemberService();
 export default defineComponent({
-  name: "user-member",
+  name: "all-member",
   components: {
     Datatable,
   },
   setup() {
-    const confirm: any = inject("vue3-confirm-dialog-box");
-    const snotify: any = inject("vue3-notify");
-
     const loading = ref(false);
 
     const total = ref(0);
@@ -201,114 +165,6 @@ export default defineComponent({
     const currentPage = ref(0);
 
     const users = ref([]);
-
-    const fields = reactive({
-      first_name: [
-        {
-          first_name: "",
-          md: 4,
-          label: "First name",
-        },
-      ],
-      middle_name: [
-        {
-          middle_name: "",
-          md: 4,
-          label: "Middle name",
-        },
-      ],
-      last_name: [
-        {
-          last_name: "",
-          md: 4,
-          label: "Last name",
-        },
-      ],
-      image_file: [
-        {
-          image_file: "",
-          md: 6,
-          label: "Photo",
-          field_type: "file",
-        },
-      ],
-      date_of_birth: [
-        {
-          date_of_birth: "",
-          md: 6,
-          label: "Date Of Birth",
-          field_type: "date",
-        },
-      ],
-      gender: [
-        {
-          gender: "",
-          md: 6,
-          label: "Gender",
-          field_type: "select",
-          items: [
-            {
-              title: "Male",
-              id: "male",
-            },
-            {
-              title: "Female",
-              id: "female",
-            },
-          ],
-        },
-      ],
-      mobile: [
-        {
-          mobile: "",
-          md: 6,
-          label: "Mobile",
-        },
-      ],
-      email: [
-        {
-          email: "",
-          md: 6,
-          label: "Email",
-        },
-      ],
-      password: [
-        {
-          password: "",
-          md: 6,
-          label: "Password",
-          field_type: "password",
-        },
-      ],
-      club_position: [
-        {
-          club_position: "",
-          md: 6,
-          label: "Club Designation",
-        },
-      ],
-      international_position: [
-        {
-          international_position: "",
-          md: 6,
-          label: "Designation on international BoD",
-        },
-      ],
-      join_date: [
-        {
-          join_date: "",
-          md: 6,
-          label: "Join Date",
-        },
-      ],
-      member_type: [
-        {
-          member_type: "",
-          md: 6,
-          label: "Member Type",
-        },
-      ],
-    });
 
     const tableHeader = ref([
       {
@@ -355,12 +211,7 @@ export default defineComponent({
         columnName: "Email",
         columnLabel: "email",
         sortEnabled: true,
-      },
-      {
-        columnName: "Actions",
-        columnLabel: "actions",
-        sortEnabled: false,
-      },
+      }
     ]);
 
     const instance = ref();
@@ -373,27 +224,16 @@ export default defineComponent({
 
     onMounted(() => {
       getAllUser();
-      instance.value = getCurrentInstance();
-      instance.value.parent.parent.parent.refs["toolBar"].getTitleAndFields(
-        "user",
-        fields,
-        true
-      );
-      event.on("create-or-update-user", (data) => {
-        if (data.id) {
-          edit(data.id, data.fData);
-        } else {
-          create(data.fData);
-        }
-      });
+
     });
 
     function searchUser() {
+      page.value = 1;
       getAllUser();
     }
 
     function exportExcel() {
-      user.exportExcelFile(search.value);
+      member.exportExcelFile(search.value);
     }
 
     const pageChange = (pageNo: any) => {
@@ -403,7 +243,7 @@ export default defineComponent({
 
     function getAllUser() {
       loading.value = true;
-      user
+      member
         .paginate(search.value, page.value)
         .then((response) => {
           users.value = response.data.data;
@@ -417,24 +257,6 @@ export default defineComponent({
         .catch(() => {});
     }
 
-    function create(item) {
-      user.store(item).then((response) => {
-        if (response.data.status == "OK") {
-          snotify.success("Successfully");
-          getAllUser();
-        }
-      });
-    }
-
-    function edit(id, item) {
-      user.update(id, item).then((response) => {
-        if (response.data.status == "OK") {
-          snotify.success("Successfully");
-          getAllUser();
-        }
-      });
-    }
-
     const sort = (sort: Sort) => {
       const reverse: boolean = sort.order === "asc";
       if (sort.label) {
@@ -446,33 +268,6 @@ export default defineComponent({
       selectedIds.value = selectedItems;
     };
 
-    function editUser(id, item) {
-      instance.value.parent.parent.parent.refs["toolBar"].editDialog(id, item);
-    }
-
-    function deleteUser(id) {
-      confirm({
-        message: "Are you sure?",
-        button: {
-          no: "No",
-          yes: "Yes",
-        },
-        /**
-         * Callback Function
-         * @param {Boolean} confirm
-         */
-        callback: (confirm: boolean) => {
-          if (confirm) {
-            user.delete(id).then((response) => {
-              if (response.data.status == "OK") {
-                snotify.success("Successfully");
-                getAllUser();
-              }
-            });
-          }
-        },
-      });
-    }
 
     return {
       sort,
@@ -484,9 +279,7 @@ export default defineComponent({
       currentPage,
       users,
       search,
-      editUser,
       searchUser,
-      deleteUser,
       pageChange,
       tableHeader,
       selectedIds,
