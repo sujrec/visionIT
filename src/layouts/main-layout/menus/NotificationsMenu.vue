@@ -132,36 +132,7 @@ export default defineComponent({
       return hours * 60 + minutes; // Convert time to minutes for easy comparison
     };
 
-    const notifications = ref([
-      {
-        title: "Notification 1",
-        description: "This is a high priority notification",
-        icon: "menu",
-        priority: "high",
-        time: "5:00 am",
-      },
-      {
-        title: "Notification 2",
-        description: "This is a low priority notification",
-        icon: "menu",
-        priority: "low",
-        time: "6:00 am",
-      },
-      {
-        title: "Notification 3",
-        description: "This is a medium priority notification",
-        icon: "menu",
-        priority: "medium",
-        time: "7:00 am",
-      },
-      {
-        title: "Notification 4",
-        description: "Another high priority notification",
-        icon: "menu",
-        priority: "high",
-        time: "6:00 am",
-      },
-    ]);
+    const notifications = ref<any>([]);
 
     const getBadgeStatus = (priority: string) => {
       if (priority === "high") {

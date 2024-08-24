@@ -294,15 +294,15 @@ const routes: Array<RouteRecordRaw> = [
           breadcrumbs: ["Donor"],
         },
       },
-      {
-        path: "donor/:donationId/create",
-        name: "donor-create",
-        component: () => import("@/views/donor/CreateDonor.vue"),
-        meta: {
-          pageTitle: "Create Donor",
-          breadcrumbs: ["Create Donor"],
-        },
-      },
+      // {
+      //   path: "donor/:donationId/create",
+      //   name: "donor-create",
+      //   component: () => import("@/views/donor/CreateDonor.vue"),
+      //   meta: {
+      //     pageTitle: "Create Donor",
+      //     breadcrumbs: ["Create Donor"],
+      //   },
+      // },
       {
         path: "template/id-card",
         name: "template-id-card",

@@ -71,10 +71,7 @@
         :total="total"
       >
         <template v-slot:full_name="{ row: item }">
-          <a
-            @click="editUser(item.id, item)"
-            class="text-gray-600 text-hover-primary mb-1"
-          >
+          <span class="text-gray-600 text-hover-primary mb-1">
             <v-avatar
               v-if="item.image_path"
               :image="item.image_path['original']"
@@ -88,7 +85,7 @@
               size="64"
             ></v-avatar>
             {{ item.full_name }}
-          </a>
+          </span>
         </template>
 
         <template v-slot:date_of_birth="{ row: item }">
@@ -126,19 +123,13 @@
         <template v-slot:status="{ row: item }">
           <span v-html="item.status"></span>
         </template>
-
       </Datatable>
     </div>
   </div>
 </template>
 
 <script lang="ts">
-import {
-  defineComponent,
-  getCurrentInstance,
-  onMounted,
-  ref,
-} from "vue";
+import { defineComponent, getCurrentInstance, onMounted, ref } from "vue";
 import Datatable from "@/components/kt-datatable/KTDataTable.vue";
 import type { Sort } from "@/components/kt-datatable/table-partials/models";
 import arraySort from "array-sort";
@@ -211,7 +202,7 @@ export default defineComponent({
         columnName: "Email",
         columnLabel: "email",
         sortEnabled: true,
-      }
+      },
     ]);
 
     const instance = ref();
@@ -223,8 +214,9 @@ export default defineComponent({
     });
 
     onMounted(() => {
+      instance.value = getCurrentInstance();
+      instance.value.parent.parent.parent.refs["toolBar"].resetAll();
       getAllUser();
-
     });
 
     function searchUser() {
@@ -267,7 +259,6 @@ export default defineComponent({
     const onItemSelect = (selectedItems: Array<number>) => {
       selectedIds.value = selectedItems;
     };
-
 
     return {
       sort,

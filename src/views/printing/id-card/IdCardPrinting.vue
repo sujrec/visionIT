@@ -385,7 +385,7 @@ const closeDialog = () => {
   dialog.value = false;
   v$.value.$reset();
   id_card = {
-    file_nane: "",
+    file_name: "",
     expiry_date: "",
     printer_id: null,
   };

@@ -233,7 +233,7 @@ const donation = ref();
 
 const selectedIds = ref<Array<number>>([]);
 
-const donors = ref([]);
+const donors = ref<any>([]);
 
 const loading = ref(false);
 

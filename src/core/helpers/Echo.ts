@@ -4,7 +4,7 @@ import Pusher from "pusher-js";
 import { CookieComponent } from "@/assets/ts/components";
 import { generateHmacSignature } from "@/core/helpers/hmac";
 
-window.Pusher = Pusher;
+(window as any).Pusher = Pusher;
 
 const cookie = CookieComponent.get("XSRF-TOKEN");
 const tokenKey = CookieComponent.get("XSRF-TOKEN") || "";

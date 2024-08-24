@@ -88,7 +88,7 @@ import KTThemeModeSwitcher from "@/layouts/main-layout/theme-mode/ThemeModeSwitc
 import { ThemeModeComponent } from "@/assets/ts/layout";
 import { useThemeStore } from "@/stores/theme";
 import KTIcon from "@/core/helpers/kt-icon/KTIcon.vue";
-import echo from "@/core/config/Echo";
+import echo from "@/core/helpers/Echo";
 import event from "@/core/helpers/event";
 
 export default defineComponent({

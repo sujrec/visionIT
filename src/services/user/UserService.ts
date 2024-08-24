@@ -1,8 +1,6 @@
 import ApiService from "@/core/services/ApiService";
 
 const apiService = ApiService;
-const apiURL = import.meta.env.VITE_APP_API_URL;
-
 export default class UserService {
   #api = null;
   constructor() {
@@ -38,5 +36,4 @@ export default class UserService {
     const url = `${this.#api}/${userId}`;
     return apiService.delete(url);
   }
-
 }

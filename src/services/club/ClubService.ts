@@ -28,7 +28,7 @@ export default class ClubService {
     return apiService.post(url, data);
   }
 
-  update(id: number, data: any) {
+  update(id: any, data: any) {
     const url = `${this.#api}/${id}`;
     return apiService.post(url, data);
   }
