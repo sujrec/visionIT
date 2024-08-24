@@ -23,11 +23,11 @@ const echo = new Echo({
   authEndpoint: `${import.meta.env.VITE_APP_API_URL}/broadcasting/auth`,
   key: import.meta.env.VITE_REVERB_APP_KEY,
   wsHost: import.meta.env.VITE_REVERB_HOST,
-  wsPort: import.meta.env.VITE_REVERB_PORT ?? 80,
-  wssPort: import.meta.env.VITE_REVERB_PORT ?? 443,
+  wsPort: import.meta.env.VITE_REVERB_WSPORT ?? 80,
+  wssPort: import.meta.env.VITE_REVERB_WSSPORT ?? 443,
   forceTLS: (import.meta.env.VITE_REVERB_SCHEME ?? "https") === "https",
   enabledTransports: ["ws", "wss"],
-  encrypted: true,
+  encrypted: (import.meta.env.VITE_REVERB_SCHEME ?? "https") === "https",
   csrfToken: cookie,
   auth: {
     headers: {
@@ -39,5 +39,5 @@ const echo = new Echo({
     },
   },
 });
-
+console.log(echo);
 export default echo;
