@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "./src/**/*",
+    "./src/**/*.vue",
+    "vite.config.ts",
+    "typed-router.d.ts",
+    "env.d.ts",
+    "shims.d.ts",
+    "themeConfig.ts",
+    "auto-imports.d.ts",
+    "components.d.ts"
+  ]
+}

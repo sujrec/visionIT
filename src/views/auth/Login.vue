@@ -1,162 +1,232 @@
-<template>
-  <!--begin::Wrapper-->
-  <div class="pl-md-15 pl-xl-10 w-lg-500px">
-    <!--begin::Form-->
-    <!--begin::Heading-->
-    <div class="text-center mb-10">
-      <!--begin::Title-->
-      <h1 class="text-dark mb-3">Log In</h1>
-      <!--end::Title-->
-    </div>
-    <!--begin::Heading-->
-
-    <!--begin::Input group-->
-    <div class="fv-row">
-      <!--begin::Label-->
-      <label class="form-label fs-6 fw-bold text-dark">Email</label>
-      <!--end::Label-->
-
-      <!--begin::Input-->
-      <v-text-field
-        v-model="user.email"
-        :error="v$.email.$error"
-        variant="outlined"
-      ></v-text-field>
-      <!--end::Input-->
-      <div class="fv-plugins-message-container">
-        <div class="fv-help-block">
-          <span class="text-danger" v-if="v$.email.$error"
-            >This information is required</span
-          >
-        </div>
-      </div>
-    </div>
-    <!--end::Input group-->
-
-    <!--begin::Input group-->
-    <div class="fv-row">
-      <!--begin::Wrapper-->
-      <div class="d-flex flex-stack mb-2">
-        <!--begin::Label-->
-        <label class="form-label fw-bold text-dark fs-6 mb-0">Password</label>
-        <!--end::Label-->
-      </div>
-      <!--end::Wrapper-->
-
-      <!--begin::Input-->
-      <v-text-field
-        v-model="user.password"
-        type="password"
-        :error="v$.password.$error"
-        variant="outlined"
-      ></v-text-field>
-      <!--end::Input-->
-      <div class="fv-plugins-message-container">
-        <div class="fv-help-block">
-          <span class="text-danger" v-if="v$.password.$error"
-            >This information is required</span
-          >
-        </div>
-      </div>
-    </div>
-    <!--end::Input group-->
-
-    <!--begin::Actions-->
-    <div class="text-center">
-      <!--begin::Submit button-->
-      <v-btn
-        dark
-        @click="onSubmitLogin"
-        :loading="loading"
-        class="btn btn-lg btn-primary w-100 mb-5"
-      >
-        Login
-      </v-btn>
-      <!--end::Submit button-->
-    </div>
-    <!--end::Actions-->
-    <!--end::Form-->
-    <vue-recaptcha
-      ref="invisibleRecaptcha"
-      :sitekey="siteKey"
-      @verify="onCaptchaVerified"
-      :loadRecaptchaScript="true"
-      size="invisible"
-    ></vue-recaptcha>
-  </div>
-  <!--end::Wrapper-->
-</template>
-
-<script lang="ts">
-import { getAssetPath } from "@/core/helpers/assets";
-import { defineComponent, onBeforeMount, ref } from "vue";
+<script setup lang="ts">
 import { VueRecaptcha } from "vue-recaptcha";
 import { useVuelidate } from "@vuelidate/core";
-import { required, email } from "@vuelidate/validators";
-import type { AdminUser } from "@/stores/auth";
-import { useAuthStore } from "@/stores/auth";
+import { required } from "@vuelidate/validators";
+import miscMaskLight from "@images/misc/misc-mask-light.png";
+import miscMaskDark from "@images/misc/misc-mask-dark.png";
+import tree1 from "@images/misc/tree1.png";
+import tree3 from "@images/misc/tree3.png";
+import defaultLogo from "@images/logo.svg?raw";
 
-export default defineComponent({
-  name: "Log-in",
-  components: {
-    VueRecaptcha,
-  },
-  setup() {
-    const store = useAuthStore();
+import MultiAuthenicateVerification from "./MultiAuthenicateVerification.vue";
 
-    const loading = ref<boolean>(false);
+import { useAuthStore } from "@/store/auth";
+import AdminUserLoginService from "@/services/auth/AdminUserLoginService";
+import { UserCredentials } from "@/types/auth/UserCredentials";
+import { VNodeRenderer } from "@/@layouts/components/VNodeRenderer";
 
-    const siteKey = ref("");
+const orgUserLogin = new AdminUserLoginService();
 
-    const invisibleRecaptcha = ref<any>();
+const store = useAuthStore();
 
-    const submitButton = ref<HTMLButtonElement | null>(null);
+const authThemeMask = useGenerateImageVariant(miscMaskLight, miscMaskDark);
 
-    //Create form validation object
-    const user = ref<AdminUser>({} as AdminUser);
+const isLoading = useSiteSettingLoading();
 
-    const rules = {
-      email: { required, email },
-      password: { required },
-    };
+const siteSetting = useSiteSetting();
 
-    const v$ = useVuelidate(rules, user);
+const loading = ref(false);
 
-    onBeforeMount(() => {
-      siteKey.value = import.meta.env.VITE_APP_SITEKEY;
-    });
+const isPasswordVisible = ref(false);
 
-    function onCaptchaVerified(token: any) {
-      if (v$.value.$error) {
-        setTimeout(() => {
-          v$.value.$reset();
-        }, 3000);
-      } else {
-        loading.value = true;
-        user.value.token = token;
-        store.login(user.value);
-        setTimeout(() => {
-          loading.value = false;
-        }, 5000);
-      }
-    }
-    //Form submit function
-    function onSubmitLogin() {
-      v$.value.$touch();
-      invisibleRecaptcha.value.execute();
-    }
+const showLoginMsg = ref("");
 
-    return {
-      v$,
-      user,
-      siteKey,
-      loading,
-      submitButton,
-      getAssetPath,
-      onSubmitLogin,
-      onCaptchaVerified,
-      invisibleRecaptcha,
-    };
-  },
+const mfaAuthenticator = ref(false);
+
+const emailAuthenticator = ref(false);
+
+const multiAuthenticator = ref(false);
+
+const siteKey = ref("");
+
+const invisibleRecaptcha = ref<any>();
+
+const loginUser = ref<UserCredentials>({} as UserCredentials);
+
+const rules = {
+  email: { required },
+  password: { required },
+};
+
+const v$ = useVuelidate(rules, loginUser);
+
+onBeforeMount(() => {
+  siteKey.value = import.meta.env.VITE_SITE_KEY;
 });
+
+const logo = computed(() => {
+  if (siteSetting.value?.logo_path?.original) {
+    return h("img", {
+      src: siteSetting.value.logo_path.original,
+      style: "display:block; max-width:75px; height:auto;",
+    });
+  }
+
+  return h("img", {
+    src: defaultLogo,
+    style: "display:block; max-width:75px; height:auto;",
+  });
+});
+
+function onSubmitLogin() {
+  invisibleRecaptcha.value.execute();
+}
+
+const setUserLogin = () => {
+  store.login(loginUser.value);
+};
+
+const onCaptchaVerified = async (token: string) => {
+  v$.value.$touch();
+  if (v$.value.$error) {
+    setTimeout(() => {
+      v$.value.$reset();
+    }, 3000);
+  } else {
+    loading.value = true;
+    loginUser.value.token = token;
+
+    try {
+      const { data, status, message } = await orgUserLogin.checkVerificationEnabled(
+        loginUser.value
+      );
+
+      if (status === "NOT_FOUND" || status === "NOT_VERIFIED") {
+        showLoginMsg.value = message;
+        setTimeout(() => {
+          showLoginMsg.value = "";
+        }, 6000);
+      } else if (data.is_mfa_enabled && data.is_email_authentication_enabled) {
+        mfaAuthenticator.value = true;
+        emailAuthenticator.value = true;
+        multiAuthenticator.value = true;
+      } else if (data.is_mfa_enabled) {
+        mfaAuthenticator.value = true;
+        multiAuthenticator.value = false;
+      } else if (data.is_email_authentication_enabled) {
+        emailAuthenticator.value = true;
+        multiAuthenticator.value = false;
+      } else {
+        setUserLogin();
+      }
+    } catch (error) {
+      showError(error);
+    } finally {
+      loading.value = false;
+    }
+  }
+};
 </script>
+
+<template>
+  <div class="auth-wrapper d-flex align-center justify-center pa-4">
+    <VCard
+      v-if="!mfaAuthenticator && !emailAuthenticator && !multiAuthenticator"
+      class="auth-card pa-sm-4 pa-md-7 pa-0"
+    >
+      <VCardText v-if="!isLoading">
+        <div class="d-flex align-center justify-center mb-1">
+          <VNodeRenderer :nodes="logo" />
+
+          <h1 class="auth-title">
+            {{ siteSetting.display_name || "Visionclubs" }}
+          </h1>
+        </div>
+        <h4 class="text-h4 mb-1">
+          Welcome to
+          <span class="text-capitalize">{{
+            siteSetting.display_name || "Visionclubs"
+          }}</span>
+        </h4>
+      </VCardText>
+      <VCardText>
+        <VRow>
+          <!-- email -->
+          <VCol cols="12">
+            <VTextField
+              v-model="loginUser.email"
+              :error="v$.email.$error"
+              autofocus
+              label="Email"
+              type="email"
+            />
+            <span v-if="v$.email.$error" class="text-danger"
+              >This information is required</span
+            >
+          </VCol>
+
+          <!-- password -->
+          <VCol cols="12">
+            <VTextField
+              v-model="loginUser.password"
+              :error="v$.password.$error"
+              label="Password"
+              placeholder="············"
+              :type="isPasswordVisible ? 'text' : 'password'"
+              :append-inner-icon="isPasswordVisible ? 'ri-eye-off-line' : 'ri-eye-line'"
+              @click:append-inner="isPasswordVisible = !isPasswordVisible"
+            />
+            <span v-if="v$.password.$error" class="text-danger"
+              >This information is required</span
+            >
+
+            <VBtn class="mt-4" block :loading="loading" @click="onSubmitLogin">
+              Login
+            </VBtn>
+          </VCol>
+
+          <VCol v-if="store.errors && store.errors.length > 0" cols="12">
+            <span class="text-danger">{{ store.errors[0] }}</span>
+          </VCol>
+          <VCol v-if="showLoginMsg" cols="12" class="text-center">
+            <span class="text-danger">{{ showLoginMsg }}</span>
+          </VCol>
+        </VRow>
+      </VCardText>
+    </VCard>
+
+    <MultiAuthenicateVerification
+      v-if="mfaAuthenticator || emailAuthenticator || multiAuthenticator"
+      :site-key="siteKey"
+      :email="loginUser.email"
+      :password="loginUser.password"
+      :mfa-authenticator="mfaAuthenticator"
+      :email-authenticator="emailAuthenticator"
+      :multi-authenticator="multiAuthenticator"
+      @set-user-login="setUserLogin"
+    />
+
+    <div class="d-flex gap-x-2 auth-footer-start-tree">
+      <img class="d-none d-md-block" :src="tree3" :height="120" :width="67" />
+      <img
+        class="d-none d-md-block align-self-end"
+        :src="tree3"
+        :height="70"
+        :width="40"
+      />
+    </div>
+
+    <img
+      :src="tree1"
+      class="auth-footer-end-tree d-none d-md-block"
+      :width="97"
+      :height="210"
+    />
+
+    <!-- bg img -->
+    <img class="auth-footer-mask d-none d-md-block" :src="authThemeMask" height="172" />
+
+    <VueRecaptcha
+      v-if="!mfaAuthenticator && !emailAuthenticator && !multiAuthenticator"
+      ref="invisibleRecaptcha"
+      :sitekey="siteKey"
+      load-recaptcha-script
+      size="invisible"
+      @verify="onCaptchaVerified"
+    />
+  </div>
+</template>
+
+<style lang="scss">
+@use "@core/scss/template/pages/page-auth";
+</style>

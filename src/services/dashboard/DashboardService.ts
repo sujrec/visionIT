@@ -1,16 +1,14 @@
-import ApiService from "@/core/services/ApiService";
+import BaseAPIService from "@/@core/BaseAPIService";
+import { APIResponse } from "@/types/APIResponse";
+import { Dashboard } from "@/types/dashboard/Dashbord";
 
-const apiService = ApiService;
+export default class DashboardService extends BaseAPIService {
 
-export default class DashboardService {
-  #api = null;
   constructor() {
-    // @ts-ignore
-    this.#api = "admin/dashboard";
+    super('admin')
   }
 
-  getAllStats() {
-    const url = `${this.#api}/get/stats`;
-    return apiService.get(url);
-  }
+   async getStats() {
+      return this.get<APIResponse<Dashboard[]>>('get/stats')
+    } 
 }

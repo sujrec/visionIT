@@ -1,31 +1,26 @@
-import ApiService from "@/core/services/ApiService";
+import BaseAPIService from '@/@core/BaseAPIService'
+import type { APIResponse } from '@/types/APIResponse'
+import type { SiteSetting, SiteSettingView } from '@/types/site-setting/SiteSetting'
 
-const apiService = ApiService;
-
-export default class SiteSettingService {
-  #api = null;
+export default class SiteSettingService extends BaseAPIService{
+  #api = null
   constructor() {
-    // @ts-ignore
-    this.#api = "admin/site-setting";
+    super('admin')
   }
 
-  getSiteSetting() {
-    const url = `${this.#api}`;
-    return apiService.get(url);
+  async getSiteSetting() {
+    return this.get<APIResponse<SiteSettingView>>('site-setting')
   }
 
-  createOrUpdate(data: any) {
-    const url = `${this.#api}`;
-    return apiService.post(url, data);
+  async createOrUpdate(data: SiteSetting) {
+    return this.post<APIResponse<SiteSettingView>>('site-setting',data)
+  }
+  
+  async testStorage(data: any) {
+    return this.post<APIResponse<SiteSettingView>>('test/aws',data)
   }
 
-  testStorage(data: any) {
-    const url = `${this.#api}/test/aws`;
-    return apiService.post(url, data);
-  }
-
-  testEmail(data: any) {
-    const url = `${this.#api}/test/email`;
-    return apiService.post(url, data);
+  async testEmail(data: any) {
+    return this.post<APIResponse<SiteSettingView>>('test/email',data)
   }
 }

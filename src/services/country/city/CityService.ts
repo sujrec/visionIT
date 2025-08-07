@@ -1,46 +1,13 @@
-import ApiService from "@/core/services/ApiService";
+import BaseAPIService from '@/@core/BaseAPIService'
+import type { APIResponse } from '@/types/APIResponse'
+import type { City } from '@/types/country/city/City'
 
-const apiService = ApiService;
-
-export default class CityService {
-  #api = null;
-
+export default class StateService extends BaseAPIService {
   constructor() {
-    // @ts-ignore
-    this.#api = "admin/city";
+    super('api')
   }
 
-  paginate(data: any, index = null) {
-    let url = `${this.#api}`;
-    if (index != null) url = `${url}?page=${index}`;
-    const param = {
-      params: data,
-    };
-    return apiService.query(url, param);
-  }
-
-  create(data: any) {
-    const url = `${this.#api}`;
-    return apiService.post(url, data);
-  }
-
-  update(id, data: any) {
-    const url = `${this.#api}/${id}`;
-    return apiService.put(url, data);
-  }
-
-  show(id: number) {
-    const url = `${this.#api}/${id}`;
-    return apiService.get(url);
-  }
-
-  delete(id: number) {
-    const url = `${this.#api}/${id}`;
-    return apiService.delete(url);
-  }
-
-  getCityByState(cityId: number) {
-    const url = `${this.#api}/get/${cityId}/all`;
-    return apiService.get(url);
+  async getCityByState(stateId: string) {
+    return this.get<APIResponse<City[]>>(`city/${stateId}/all`)
   }
 }

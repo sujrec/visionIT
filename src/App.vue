@@ -1,78 +1,35 @@
-<template>
-  <RouterView />
-  <vue3-confirm-dialog-box></vue3-confirm-dialog-box>
-  <vue3-notify />
-</template>
+<script setup lang="ts">
+import { useTheme } from 'vuetify'
+import ScrollToTop from '@core/components/ScrollToTop.vue'
+import initCore from '@core/initCore'
+import { initConfigStore, useConfigStore } from '@core/stores/config'
+import { hexToRgb } from '@layouts/utils'
+import { useSiteSettingStore } from '@/store/siteSetting'
 
-<script lang="ts">
-import { defineComponent, nextTick, onBeforeMount, onMounted } from "vue";
-import { RouterView } from "vue-router";
-import { useConfigStore } from "@/stores/config";
-import { useThemeStore } from "@/stores/theme";
-import { useBodyStore } from "@/stores/body";
-import { themeConfigValue } from "@/core/helpers/config";
-import { initializeComponents } from "@/core/plugins/keenthemes";
+const { global } = useTheme()
 
-export default defineComponent({
-  name: "app",
-  components: {
-    RouterView,
-  },
-  setup() {
-    const configStore = useConfigStore();
-    const themeStore = useThemeStore();
-    const bodyStore = useBodyStore();
+const { getSiteSetting } = useSiteSettingStore()
 
-    onBeforeMount(() => {
-      /**
-       * Overrides the layout config using saved data from localStorage
-       * remove this to use static config (@/core/config/DefaultLayoutConfig.ts)
-       */
-      configStore.overrideLayoutConfig();
+// ℹ️ Sync current theme with initial loader theme
+initCore()
+initConfigStore()
 
-      /**
-       *  Sets a mode from configuration
-       */
-      themeStore.setThemeMode(themeConfigValue.value);
-    });
+const configStore = useConfigStore()
 
-    onMounted(() => {
-      nextTick(() => {
-        initializeComponents();
-
-        bodyStore.removeBodyClassName("page-loading");
-      });
-    });
-  },
-});
+getSiteSetting()
 </script>
 
-<style lang="scss">
-@import "bootstrap-icons/font/bootstrap-icons.css";
-@import "apexcharts/dist/apexcharts.css";
-@import "quill/dist/quill.snow.css";
-@import "animate.css";
-@import "sweetalert2/dist/sweetalert2.css";
-@import "nouislider/distribute/nouislider.css";
-@import "@fortawesome/fontawesome-free/css/all.min.css";
-@import "socicon/css/socicon.css";
-@import "line-awesome/dist/line-awesome/css/line-awesome.css";
-@import "dropzone/dist/dropzone.css";
-@import "@vueform/multiselect/themes/default.css";
-@import "prism-themes/themes/prism-shades-of-purple.css";
-@import "element-plus/dist/index.css";
-@import "@mdi/font/css/materialdesignicons.css";
+<template>
+  <VLocaleProvider :rtl="configStore.isAppRTL">
+    <!-- ℹ️ This is required to set the background color of active nav link based on currently active global theme's primary -->
+    <VApp :style="`--v-global-theme-primary: ${hexToRgb(global.current.value.colors.primary)}`">
+      <RouterView />
+      <ScrollToTop />
+      <!-- eslint-disable-next-line vue/component-name-in-template-casing, vue/html-self-closing -->
+      <vue3-notify></vue3-notify>
 
-// Main demo style scss
-@import "assets/fonticon/fonticon.css";
-@import "assets/keenicons/duotone/style.css";
-@import "assets/keenicons/outline/style.css";
-@import "assets/keenicons/solid/style.css";
-@import "assets/sass/element-ui.dark";
-@import "assets/sass/plugins";
-@import "assets/sass/style";
-
-#app {
-  display: contents;
-}
-</style>
+      <!-- eslint-disable-next-line vue/component-name-in-template-casing, vue/html-self-closing -->
+      <vue3-confirm-dialog-box></vue3-confirm-dialog-box>
+    </VApp>
+  </VLocaleProvider>
+</template>

@@ -1,157 +1,61 @@
-<template>
-  <!--begin::Row-->
-  <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
-    <!--begin::Col-->
-    <div class="col-md-3 col-lg-3 col-xl-3 col-xxl-3">
-      <CardWidget
-        widget-classes="mb-4"
-        route-name="admin-users"
-        icon-name="user-shield"
-        icon-type="fontawesome"
-        color="white"
-        icon-color="primary"
-        :title="adminUserCounts"
-        description="Admin Users"
-      ></CardWidget>
-    </div>
-    <!--end::Col-->
-    <!--begin::Col-->
-    <div class="col-md-3 col-lg-3 col-xl-3 col-xxl-3">
-      <CardWidget
-        widget-classes="mb-4"
-        route-name="club"
-        icon-name="users-cog"
-        icon-type="fontawesome"
-        color="white"
-        icon-color="primary"
-        :title="clubCounts"
-        description="Clubs"
-      ></CardWidget>
-    </div>
-    <!--end::Col-->
-
-    <!--begin::Col-->
-    <div class="col-md-3 col-lg-3 col-xl-3 col-xxl-3">
-      <CardWidget
-        widget-classes="mb-4"
-        route-name="club-members"
-        icon-name="users"
-        icon-type="fontawesome"
-        color="white"
-        icon-color="primary"
-        :title="clubMemberCounts"
-        description="Club members"
-      ></CardWidget>
-    </div>
-    <!--end::Col-->
-
-    <!--begin::Col-->
-    <div class="col-md-3 col-lg-3 col-xl-3 col-xxl-3">
-      <CardWidget
-        widget-classes="mb-4"
-        route-name="donation"
-        icon-name="user-tag"
-        icon-type="fontawesome"
-        color="white"
-        icon-color="primary"
-        :title="donorCounts"
-        description="Total Donors"
-      ></CardWidget>
-    </div>
-    <!--end::Col-->
-
-    <!--begin::Col-->
-    <div class="col-md-3 col-lg-3 col-xl-3 col-xxl-3">
-      <CardWidget
-        widget-classes="mb-4"
-        route-name="donation"
-        icon-name="dollar"
-        icon-type="fontawesome"
-        color="white"
-        icon-color="primary"
-        :title="donationCounts"
-        description="Total Donations"
-      ></CardWidget>
-    </div>
-    <!--end::Col-->
-
-    <!--begin::Col-->
-    <div class="col-md-3 col-lg-3 col-xl-3 col-xxl-3">
-      <CardWidget
-        widget-classes="mb-4"
-        route-name="country"
-        icon-name="globe"
-        icon-type="fontawesome"
-        color="white"
-        icon-color="primary"
-        :title="countryCounts"
-        description="Countries"
-      ></CardWidget>
-    </div>
-    <!--end::Col-->
-
-    <!--begin::Col-->
-    <div class="col-12">
-      <DonationWidget className="h-md-100" :donations="donations" />
-    </div>
-    <!--end::Col-->
-  </div>
-  <!--end::Row-->
-</template>
-
 <script setup lang="ts">
-import { getCurrentInstance, onMounted, ref } from "vue";
-import CardWidget from "@/components/dashboard/CardWidget.vue";
-import DonationWidget from "@/components/dashboard/DonationWidget.vue";
-import DashboardService from "@/services/dashboard/DashboardService";
-import DonationService from "@/services/donation/DonationService";
+import clubs from '@images/avatars/clubs.png'
+import countries from '@images/avatars/countries.png'
+import donor from '@images/avatars/doner.png'
+import donation from '@images/avatars/donation.png'
+import members from '@images/avatars/members.png'
 
-const dashboard = new DashboardService();
-const donation = new DonationService();
+import DashboardService from '@/services/dashboard/DashboardService'
 
-const instance = ref();
+const dashboard = new DashboardService()
 
-const donations = ref([]);
+const loading = ref(false)
 
-const clubCounts = ref();
+const statisticsData = ref<any>([])
 
-const donorCounts = ref();
+const getStats = async () => {
+  try {
+    loading.value = true
 
-const countryCounts = ref();
+    const { data } = await dashboard.getStats()
 
-const donationCounts = ref();
-
-const clubMemberCounts = ref();
-
-const adminUserCounts = ref();
-
-const getAllStats = () => {
-  dashboard
-    .getAllStats()
-    .then((response) => {
-      clubCounts.value = response.data.club_count;
-      donorCounts.value = response.data.donor_count;
-      countryCounts.value = response.data.country_count;
-      donationCounts.value = response.data.donation_count;
-      clubMemberCounts.value = response.data.club_member_count;
-      adminUserCounts.value = response.data.admin_user_count;
-    })
-    .catch(() => {});
-};
-
-const getAllDonations = () => {
-  donation
-    .all()
-    .then((response) => {
-      donations.value = response.data.data;
-    })
-    .catch(() => {});
-};
+    statisticsData.value = data
+    statisticsData.value[0].image = clubs
+    statisticsData.value[1].image = members
+    statisticsData.value[3].image = donation
+    statisticsData.value[2].image = donor
+    statisticsData.value[4].image = members
+    statisticsData.value[5].image = countries
+  }
+  catch (error) {
+    showError(error)
+  }
+  finally {
+    loading.value = false
+  }
+}
 
 onMounted(() => {
-  instance.value = getCurrentInstance();
-  instance.value.parent.parent.parent.refs["toolBar"].resetAll();
-  getAllStats();
-  getAllDonations();
-});
+  getStats()
+})
 </script>
+
+<template>
+  <section>
+    <VRow
+      v-if="!loading"
+      class="match-height"
+    >
+      <VCol
+        v-for="statistics in statisticsData"
+        :key="statistics.title"
+        class="pt-8 pt-sm-3"
+        cols="12"
+        md="2"
+        sm="6"
+      >
+        <CardStatisticsWithImages v-bind="statistics" />
+      </VCol>
+    </VRow>
+  </section>
+</template>

@@ -1,53 +1,39 @@
-import ApiService from "@/core/services/ApiService";
+import BaseAPIService from '@core/BaseAPIService'
 
-const apiService = ApiService;
+import type { AdminUserView } from '@/types/admin-user/AdminUser'
+import type { APIResponse, APIResponseWithMessage } from '@/types/APIResponse'
+import type { UserCredentials, UserVerificationCredentials } from '@/types/auth/UserCredentials'
 
-export default class AdminUserLoginService {
-  #api = "";
-
+export default class AdminUserLoginService extends BaseAPIService {
   constructor() {
-    this.#api = "admin";
+    super('admin')
   }
 
-  checkLoginUser(data: any) {
-    const url = `${this.#api}/login`;
-
-    return apiService.post(url, data);
+  async checkVerificationEnabled(data: UserCredentials) {
+    return this.post<APIResponse<AdminUserView>>('check/verification-enabled', data)
   }
 
-  doVerify() {
-    const url = `${this.#api}/do-verify`;
-
-    return apiService.get(url);
+  async checkLoginUser(data: UserCredentials) {
+    return this.post<APIResponse<AdminUserView>>('login', data)
   }
 
-  logout() {
-    const url = `${this.#api}/logout`;
-
-    return apiService.post(url);
+  async doVerify() {
+    return this.get<APIResponse<AdminUserView>>('do-verify')
   }
 
-  checkVerificationEnabled(data: any) {
-    const url = `${this.#api}/check/verification-enabled`;
-
-    return apiService.post(url, data);
+  async logout(data: any) {
+    return this.post<APIResponseWithMessage>('logout', data)
   }
 
-  verifyMfaVerificationCode(data: any) {
-    const url = `${this.#api}/verify/mfa-verification-code`;
-
-    return apiService.post(url, data);
+  async verifyMfaVerificationCode(data: UserVerificationCredentials) {
+    return this.post<APIResponseWithMessage>('verify/mfa-verification-code', data)
   }
 
-  verifyEmailVerificationCode(data: any) {
-    const url = `${this.#api}/verify/email-verification-code`;
-
-    return apiService.post(url, data);
+  async verifyEmailVerificationCode(data: UserVerificationCredentials) {
+    return this.post<APIResponseWithMessage>('verify/email-verification-code', data)
   }
 
-  requestEmailVerificationCode(data: any) {
-    const url = `${this.#api}/request/verification-code`;
-
-    return apiService.post(url, data);
+  async requestEmailVerificationCode(data: any) {
+    return this.post<APIResponseWithMessage>('request/verification-code', data)
   }
 }
