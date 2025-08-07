@@ -171,7 +171,7 @@
           </div>
 
           <div class="col-12" v-if="club.country_id == 155">
-            <v-select
+            <v-text-field
               v-model="club.ward_no"
               :error="v$.ward_no.$error"
               :items="wards"
@@ -180,7 +180,7 @@
               label="Ward no"
               variant="outlined"
               dense
-            ></v-select>
+            ></v-text-field>
 
             <span class="text-danger" v-if="v$.date_active_from.$error"
               >This information is required</span

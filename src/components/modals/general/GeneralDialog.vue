@@ -20,7 +20,7 @@
                 <v-select
                   v-if="field.field_type === 'select'"
                   v-model="formData[key]"
-                  :items="fields.items"
+                  :items="field.items"
                   item-title="title"
                   item-value="id"
                   variant="outlined"

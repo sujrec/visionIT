@@ -110,14 +110,18 @@ export default defineComponent({
     });
 
     onMounted(() => {
-      echo
-        .private(`visionclubs.notifications`)
-        .listen("SendNotificationToAdmin", (response: any) => {
-          console.log("sendNotificationToAdmin", response.data);
-          if (response && response.data) {
-            event.emit("kt-new-notification", response.data);
-          }
-        });
+      const token = window.localStorage.getItem("id_token") || "";
+      const data = token.split("|");
+      if (data && data[1]) {
+        echo
+          .private(`visionclubs.notifications`)
+          .listen("SendNotificationToAdmin", (response: any) => {
+            console.log("Data: ", response.data);
+            if (response && response.data) {
+              event.emit("kt-new-notification", response.data);
+            }
+          });
+      }
     });
 
     return {

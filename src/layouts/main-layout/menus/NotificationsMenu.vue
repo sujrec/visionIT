@@ -13,7 +13,7 @@
     >
       <!--begin::Title-->
       <h3 class="text-white fw-semobold px-9 mt-10 mb-6">
-        Notifications <span class="fs-8 opacity-75 ps-3">24 reports</span>
+        Notifications <span class="fs-8 opacity-75 ps-3">0</span>
       </h3>
       <!--end::Title-->
 
@@ -127,7 +127,7 @@ export default defineComponent({
       low: 3,
     };
 
-    const parseTime = (timeStr) => {
+    const parseTime = (timeStr: any) => {
       const [hours, minutes] = timeStr.split(":").map(Number);
       return hours * 60 + minutes; // Convert time to minutes for easy comparison
     };
@@ -147,7 +147,7 @@ export default defineComponent({
     };
 
     const sortedNotifications = computed(() => {
-      return notifications.value.slice().sort((a, b) => {
+      return notifications.value.slice().sort((a: any, b: any) => {
         // Compare by priority first
         const priorityComparison =
           priorityMap[a.priority] - priorityMap[b.priority];
@@ -167,7 +167,6 @@ export default defineComponent({
         if (notification && notification.id) {
           notifications.value.push(notification);
         }
-        console.log("test", notification);
       });
     });
 

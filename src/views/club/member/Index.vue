@@ -72,7 +72,7 @@
       >
         <template v-slot:full_name="{ row: item }">
           <a
-            @click="editClubMember(item.id, item)"
+            @click="editClubMember(item.club_id, item.id)"
             class="text-gray-600 text-hover-primary mb-1"
           >
             <v-avatar
@@ -143,7 +143,7 @@
             <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
               <li>
                 <a
-                  @click="editClubMember(item.id, item)"
+                  @click="editClubMember(item.club_id, item.id)"
                   class="dropdown-item cursor-pointer"
                   ><i class="fa-solid fa-pencil mx-4"></i>Edit</a
                 >
@@ -169,7 +169,6 @@ import {
   getCurrentInstance,
   onMounted,
   inject,
-  reactive,
   ref,
   computed,
 } from "vue";
@@ -177,10 +176,10 @@ import Datatable from "@/components/kt-datatable/KTDataTable.vue";
 import type { Sort } from "@/components/kt-datatable/table-partials/models";
 import arraySort from "array-sort";
 import ClubMemberService from "@/services/club/member/ClubMemberService";
-import event from "@/core/helpers/event";
 import { getAssetPath } from "@/core/helpers/assets";
 import { useRoute } from "vue-router";
 import ClubService from "@/services/club/ClubService";
+import router from "@/router";
 
 const clubService = new ClubService();
 const clubMember = new ClubMemberService();
@@ -208,114 +207,6 @@ export default defineComponent({
     const currentPage = ref(0);
 
     const clubMembers = ref([]);
-
-    const fields = reactive({
-      first_name: [
-        {
-          first_name: "",
-          md: 4,
-          label: "First name",
-        },
-      ],
-      middle_name: [
-        {
-          middle_name: "",
-          md: 4,
-          label: "Middle name",
-        },
-      ],
-      last_name: [
-        {
-          last_name: "",
-          md: 4,
-          label: "Last name",
-        },
-      ],
-      image_file: [
-        {
-          image_file: "",
-          md: 6,
-          label: "Photo",
-          field_type: "file",
-        },
-      ],
-      date_of_birth: [
-        {
-          date_of_birth: "",
-          md: 6,
-          label: "Date Of Birth",
-          field_type: "date",
-        },
-      ],
-      gender: [
-        {
-          gender: "",
-          md: 6,
-          label: "Gender",
-          field_type: "select",
-          items: [
-            {
-              title: "Male",
-              id: "male",
-            },
-            {
-              title: "Female",
-              id: "female",
-            },
-          ],
-        },
-      ],
-      mobile: [
-        {
-          mobile: "",
-          md: 6,
-          label: "Mobile",
-        },
-      ],
-      email: [
-        {
-          email: "",
-          md: 6,
-          label: "Email",
-        },
-      ],
-      password: [
-        {
-          password: "",
-          md: 6,
-          label: "Password",
-          field_type: "password",
-        },
-      ],
-      club_position: [
-        {
-          club_position: "",
-          md: 6,
-          label: "Club Designation",
-        },
-      ],
-      international_position: [
-        {
-          international_position: "",
-          md: 6,
-          label: "Designation on international BoD",
-        },
-      ],
-      join_date: [
-        {
-          join_date: "",
-          md: 6,
-          label: "Join Date",
-        },
-      ],
-      member_type: [
-        {
-          member_type: "",
-          md: 6,
-          label: "Member Type",
-        },
-      ],
-    });
 
     const tableHeader = ref([
       {
@@ -389,17 +280,11 @@ export default defineComponent({
       getAllClubMembers();
       instance.value = getCurrentInstance();
       instance.value.parent.parent.parent.refs["toolBar"].getTitleAndFields(
-        "member",
-        fields,
-        true
+        "club member",
+        null,
+        true,
+        "club-member-create"
       );
-      event.on("create-or-update-user", (data: any) => {
-        if (data.id) {
-          edit(data.id, data.fData);
-        } else {
-          create(data.fData);
-        }
-      });
     });
 
     const searchClubMember = () => {
@@ -444,24 +329,6 @@ export default defineComponent({
         .catch(() => {});
     };
 
-    const create = (data: any) => {
-      clubMember.store(clubId.value, data).then((response) => {
-        if (response.data.status == "OK") {
-          snotify.success("Club member create successfully");
-          getAllClubMembers();
-        }
-      });
-    };
-
-    const edit = (id: number, data: any) => {
-      clubMember.update(clubId.value, id, data).then((response) => {
-        if (response.data.status == "OK") {
-          snotify.success("Club member update successfully");
-          getAllClubMembers();
-        }
-      });
-    };
-
     const sort = (sort: Sort) => {
       const reverse: boolean = sort.order === "asc";
       if (sort.label) {
@@ -473,8 +340,11 @@ export default defineComponent({
       selectedIds.value = selectedItems;
     };
 
-    const editClubMember = (id: number, item: any) => {
-      instance.value.parent.parent.parent.refs["toolBar"].editDialog(id, item);
+    const editClubMember = (clubId: number, id: number) => {
+      router.push({
+        name: "club-member-edit",
+        params: { clubId: clubId, id: id },
+      });
     };
 
     const deleteClubMember = (id: number) => {

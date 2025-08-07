@@ -18,7 +18,7 @@ const routes: Array<RouteRecordRaw> = [
       {
         path: "dashboard",
         name: "dashboard",
-        component: () => import("@/views/Dashboard.vue"),
+        component: () => import("@/views/DashBoard.vue"),
         meta: {
           pageTitle: "Dashboard",
           breadcrumbs: ["Dashboards"],
@@ -265,6 +265,15 @@ const routes: Array<RouteRecordRaw> = [
         meta: {
           pageTitle: "Club member",
           breadcrumbs: ["club member"],
+        },
+      },
+      {
+        path: "club/:clubId/member/create",
+        name: "club-member-create",
+        component: () => import("@/views/club/member/CreateAndUpdate.vue"),
+        meta: {
+          pageTitle: "Club member create",
+          breadcrumbs: ["club member create"],
         },
       },
       {

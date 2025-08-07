@@ -19,7 +19,7 @@ export default class ClubMemberService {
     return apiService.query(url, param);
   }
 
-  show(clubId: any, id: number) {
+  show(clubId: any, id: any) {
     const url = `${this.#api}/${clubId}/member/${id}`;
     return apiService.get(url);
   }
@@ -40,7 +40,7 @@ export default class ClubMemberService {
   }
 
   exportExcelFile(data: any = {}) {
-    let url = `${apiURL}/admin/user/export/excel`;
+    let url = `${apiURL}/admin/club/member/export-excel`;
     if (data != null && data != "") {
       const queryString = Object.keys(data)
         .map((key) => {

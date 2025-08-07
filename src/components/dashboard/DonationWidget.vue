@@ -183,7 +183,7 @@ export default defineComponent({
             price: "78.34",
             icon: true,
             statistics: 5,
-            chartCcolor: "success",
+            chartColor: "success",
           },
           {
             agent: {
@@ -194,7 +194,7 @@ export default defineComponent({
             price: "63.83",
             icon: false,
             statistics: 10,
-            chartCcolor: "danger",
+            chartColor: "danger",
           },
           {
             agent: {
@@ -205,7 +205,7 @@ export default defineComponent({
             price: "92.56",
             icon: true,
             statistics: 9,
-            chartCcolor: "success",
+            chartColor: "success",
           },
           {
             agent: {
@@ -216,7 +216,7 @@ export default defineComponent({
             price: "63.08",
             icon: false,
             statistics: 9.5,
-            chartCcolor: "success",
+            chartColor: "success",
           },
         ],
       },
@@ -234,7 +234,7 @@ export default defineComponent({
             price: "85.23",
             icon: true,
             statistics: 9.5,
-            chartCcolor: "success",
+            chartColor: "success",
           },
           {
             agent: {
@@ -245,7 +245,7 @@ export default defineComponent({
             price: "74.83",
             icon: false,
             statistics: 10,
-            chartCcolor: "danger",
+            chartColor: "danger",
           },
           {
             agent: {
@@ -256,7 +256,7 @@ export default defineComponent({
             price: "90.06",
             icon: true,
             statistics: 3,
-            chartCcolor: "success",
+            chartColor: "success",
           },
           {
             agent: {
@@ -267,7 +267,7 @@ export default defineComponent({
             price: "54.08",
             icon: false,
             statistics: 9.5,
-            chartCcolor: "success",
+            chartColor: "success",
           },
         ],
       },
@@ -285,7 +285,7 @@ export default defineComponent({
             price: "52.34",
             icon: true,
             statistics: 10.5,
-            chartCcolor: "success",
+            chartColor: "success",
           },
           {
             agent: {
@@ -296,7 +296,7 @@ export default defineComponent({
             price: "77.65",
             icon: true,
             statistics: 9.5,
-            chartCcolor: "danger",
+            chartColor: "danger",
           },
           {
             agent: {
@@ -307,7 +307,7 @@ export default defineComponent({
             price: "82.47",
             icon: false,
             statistics: 10.5,
-            chartCcolor: "success",
+            chartColor: "success",
           },
           {
             agent: {
@@ -318,7 +318,7 @@ export default defineComponent({
             price: "67.84",
             icon: true,
             statistics: 11.5,
-            chartCcolor: "success",
+            chartColor: "success",
           },
         ],
       },
@@ -336,7 +336,7 @@ export default defineComponent({
             price: "53.44",
             icon: false,
             statistics: 9.5,
-            chartCcolor: "success",
+            chartColor: "success",
           },
           {
             agent: {
@@ -347,7 +347,7 @@ export default defineComponent({
             price: "74.64",
             icon: false,
             statistics: 9.5,
-            chartCcolor: "danger",
+            chartColor: "danger",
           },
           {
             agent: {
@@ -358,7 +358,7 @@ export default defineComponent({
             price: "88.56",
             icon: true,
             statistics: 5.5,
-            chartCcolor: "success",
+            chartColor: "success",
           },
           {
             agent: {
@@ -369,7 +369,7 @@ export default defineComponent({
             price: "63.16",
             icon: false,
             statistics: 1.5,
-            chartCcolor: "success",
+            chartColor: "success",
           },
         ],
       },
@@ -387,7 +387,7 @@ export default defineComponent({
             price: "68.54",
             icon: true,
             statistics: 0.5,
-            chartCcolor: "success",
+            chartColor: "success",
           },
           {
             agent: {
@@ -398,7 +398,7 @@ export default defineComponent({
             price: "55.83",
             icon: false,
             statistics: 1.5,
-            chartCcolor: "danger",
+            chartColor: "danger",
           },
           {
             agent: {
@@ -409,7 +409,7 @@ export default defineComponent({
             price: "93.46",
             icon: true,
             statistics: 9.5,
-            chartCcolor: "success",
+            chartColor: "success",
           },
           {
             agent: {
@@ -420,7 +420,7 @@ export default defineComponent({
             price: "64.48",
             icon: false,
             statistics: 9.5,
-            chartCcolor: "success",
+            chartColor: "success",
           },
         ],
       },

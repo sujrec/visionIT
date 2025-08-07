@@ -2,6 +2,8 @@
   "extends": "@vue/tsconfig/tsconfig.web.json",
   "include": ["env.d.ts", "src/**/*", "src/**/*.vue", "src/**/*.js"],
   "compilerOptions": {
+    "target": "es2020",
+    "lib": ["es2020", "dom"],
     "allowJs": true,
     "noImplicitAny": false,
     "baseUrl": ".",

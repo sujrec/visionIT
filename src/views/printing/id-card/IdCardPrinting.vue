@@ -1,6 +1,6 @@
 <template>
   <div
-    class="search-wrapper border-outline mt-4 mb-4 pt-5 px-5 d-sm-flex justify-content-start bg-gray-200"
+    class="search-wrapper border-outline mt-4 mb-4 py-5 px-5 d-sm-flex justify-content-start bg-gray-200"
   >
     <v-row>
       <v-col cols="12" md="3">
@@ -27,6 +27,20 @@
       </v-col>
 
       <v-col cols="12" md="3">
+        <v-autocomplete
+          label="Type"
+          v-model="search.id_type"
+          :items="printOptions"
+          item-value="value"
+          item-title="name"
+          @input="search.id_type = $event !== null ? $event : ''"
+          v-on:keyup.enter="getAllIdCards()"
+          variant="outlined"
+          clearable
+        ></v-autocomplete>
+      </v-col>
+
+      <v-col cols="12" md="3">
         <v-select
           v-model="search.limit"
           label="Limit"
@@ -37,10 +51,9 @@
         </v-select>
       </v-col>
 
-      <v-col cols="12" md="3" class="text-right">
+      <v-col cols="12" md="12" class="text-right">
         <v-btn
           @click="searchIdCards"
-          class="mt-1"
           variant="flat"
           color="blue"
           size="large"
@@ -278,9 +291,26 @@ const v$ = useVuelidate(rules, id_card);
 const search = ref({
   name: "",
   club_id: null,
+  id_type: "new",
   limit: 25,
 });
+
 const limits = ref([25, 50, 75, 100, 150, 200]);
+
+const printOptions = ref([
+  {
+    name: "New",
+    value: "new",
+  },
+  {
+    name: "Printed",
+    value: "printed",
+  },
+  {
+    name: "Print ready",
+    value: "ready",
+  },
+]);
 
 const tableHeader = ref([
   {
