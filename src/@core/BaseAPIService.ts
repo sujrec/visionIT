@@ -62,7 +62,7 @@ class BaseAPIService {
     return apiClient.get<T>(url)
   }
 
-  protected async post<T>(path: string, data= {}): Promise<T> {
+  protected async post<T>(path: string, data = {}): Promise<T> {
     const url = this.buildUrl(path)
 
     return apiClient.post<T>(url, data)

@@ -65,6 +65,5 @@ watch([isFallbackStateActive, refLoading], () => {
     <template #footer>
       <Footer />
     </template>
-
   </VerticalNavLayout>
 </template>

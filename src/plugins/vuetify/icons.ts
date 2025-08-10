@@ -49,7 +49,6 @@ const aliases: Partial<IconAliases> = {
   sortAsc: 'ri-arrow-up-line',
   sortDesc: 'ri-arrow-down-line',
 }
- 
 
 export const iconify = {
   component: (props: IconProps) => {

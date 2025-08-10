@@ -8,7 +8,6 @@ const userData = computed(() => store.user)
 
 const logout = () => {
   store.logout()
-
 }
 
 const userProfileList = [

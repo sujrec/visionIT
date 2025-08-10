@@ -1,47 +1,29 @@
-import ApiService from '@/core/services/ApiService'
+import BaseAPIService from '@/@core/BaseAPIService'
+import type { AdminUserView } from '@/types/admin-user/AdminUser'
+import type { APIPaginateResponse, APIResponse, APIResponseWithMessage } from '@/types/APIResponse'
 
-const apiService = ApiService
-
-export default class AdminUserService {
-  #api = null
+export default class AdminUserService extends BaseAPIService {
   constructor() {
-    // @ts-expect-error
-    this.#api = 'admin/admin-user'
+    super('admin')
   }
 
-  paginate(data = {}, index = null) {
-    let url = `${this.#api}`
-    if (index != null)
-      url = `${url}?page=${index}`
-
-    const param = {
-      params: data,
-    }
-
-    return apiService.query(url, param)
+  async paginate(index: number, data: any) {
+    return this.query<APIPaginateResponse<AdminUserView[]>>(`admin-user?page=${index}`, { params: data })
   }
 
-  show(id: any) {
-    const url = `${this.#api}/${id}`
-
-    return apiService.get(url)
+  async store(data: any) {
+    return this.post<APIResponseWithMessage>(data, 'user')
   }
 
-  create(data: any) {
-    const url = `${this.#api}`
-
-    return apiService.post(url, data)
+  async show(id: string) {
+    return this.get<APIResponse<AdminUserView>>(`user/${id}`)
   }
 
-  update(id: any, data: any) {
-    const url = `${this.#api}/${id}`
-
-    return apiService.post(url, data)
+  async update(id: string, data: any) {
+    return this.post<APIResponseWithMessage>(data, `admin-user/${id}`)
   }
 
-  delete(id: any) {
-    const url = `${this.#api}/${id}`
-
-    return apiService.delete(url)
+  async destroy(id: string) {
+    return this.delete<APIResponseWithMessage>(`admin-user/${id}`)
   }
 }

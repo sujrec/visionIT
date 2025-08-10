@@ -10,7 +10,6 @@ defineProps<{
 
 const configStore = useLayoutConfigStore()
 const hideTitleAndBadge = configStore.isVerticalNavMini()
-
 </script>
 
 <template>
@@ -31,17 +30,17 @@ const hideTitleAndBadge = configStore.isVerticalNavMini()
       <TransitionGroup name="transition-slide-x">
         <!--  Title -->
         <Component
-          :is="'span'"
+          is="span"
           v-show="!hideTitleAndBadge"
           key="title"
           class="nav-item-title"
         >
-          {{ item.title }} 
+          {{ item.title }}
         </Component>
 
         <!--  Badge -->
         <Component
-          :is="'span'"
+          is="span"
           v-if="item.badgeContent"
           v-show="!hideTitleAndBadge"
           key="badge"

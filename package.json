@@ -13,6 +13,8 @@
     "postinstall": "npm run build:icons"
   },
   "dependencies": {
+    "@ckeditor/ckeditor5-build-classic": "^44.3.0",
+    "@ckeditor/ckeditor5-vue": "^7.3.0",
     "@floating-ui/dom": "1.6.8",
     "@iconify-json/bxl": "^1.2.2",
     "@stylistic/stylelint-config": "^1.0.1",

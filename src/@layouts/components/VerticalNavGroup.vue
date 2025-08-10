@@ -202,8 +202,8 @@ const isMounted = useMounted()
       >
         <!--  Title -->
         <Component
-          v-bind="getDynamicI18nProps(item.title, 'span')"
           v-show="!hideTitleAndBadge"
+          v-bind="getDynamicI18nProps(item.title, 'span')"
           key="title"
           class="nav-item-title"
         >
@@ -212,7 +212,7 @@ const isMounted = useMounted()
 
         <!--  Badge -->
         <Component
-          :is="'span'"
+          is="span"
           v-bind="getDynamicI18nProps(item.badgeContent, 'span')"
           v-show="!hideTitleAndBadge"
           v-if="item.badgeContent"

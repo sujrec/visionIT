@@ -12,16 +12,16 @@
  */
 import { promises as fs } from 'node:fs'
 import { dirname, join } from 'node:path'
+
 // Installation: npm install --save-dev @iconify/tools @iconify/utils @iconify/json @iconify/iconify
+import { fileURLToPath } from 'node:url'
+import { createRequire } from 'node:module'
 import { cleanupSVG, importDirectory, isEmptyColor, parseColors, runSVGO } from '@iconify/tools'
 import type { IconifyJSON } from '@iconify/types'
 import { getIcons, getIconsCSS, stringToIcon } from '@iconify/utils'
-import { fileURLToPath } from 'node:url'
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-import { createRequire } from 'node:module'
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = dirname(__filename)
 const require = createRequire(import.meta.url)
 
 /**
@@ -80,14 +80,14 @@ const sources: BundleScriptConfig = {
 
   icons: [
     // 'mdi:home',
-    // 'mdi:account', 
+    // 'mdi:account',
     // 'mdi:login',
     // 'mdi:logout',
     // 'octicon:book-24',
     // 'octicon:code-square-24',
   ],
 
-json: [
+  json: [
     require.resolve('@iconify-json/ri/icons.json'),
     {
       filename: require.resolve('@iconify-json/mdi/icons.json'),
@@ -117,145 +117,145 @@ const target = join(__dirname, 'icons.css')
    */
 
   ; (async function () {
-    // Create directory for output if missing
-    const dir = dirname(target)
-    try {
-      await fs.mkdir(dir, {
-        recursive: true,
+  // Create directory for output if missing
+  const dir = dirname(target)
+  try {
+    await fs.mkdir(dir, {
+      recursive: true,
+    })
+  }
+  catch (err) {
+    //
+  }
+
+  const allIcons: IconifyJSON[] = []
+
+  /**
+   * Convert sources.icons to sources.json
+   */
+  if (sources.icons) {
+    const sourcesJSON = sources.json ? sources.json : (sources.json = [])
+
+    // Sort icons by prefix
+    const organizedList = organizeIconsList(sources.icons)
+
+    for (const prefix in organizedList) {
+      const filename = require.resolve(`@iconify/json/json/${prefix}.json`)
+
+      sourcesJSON.push({
+        filename,
+        icons: organizedList[prefix],
       })
     }
-    catch (err) {
-      //
-    }
+  }
 
-    const allIcons: IconifyJSON[] = []
+  /**
+   * Bundle JSON files and collect icons
+   */
+  if (sources.json) {
+    for (let i = 0; i < sources.json.length; i++) {
+      const item = sources.json[i]
 
-    /**
-     * Convert sources.icons to sources.json
-     */
-    if (sources.icons) {
-      const sourcesJSON = sources.json ? sources.json : (sources.json = [])
+      // Load icon set
+      const filename = typeof item === 'string' ? item : item.filename
+      const content = JSON.parse(await fs.readFile(filename, 'utf8')) as IconifyJSON
 
-      // Sort icons by prefix
-      const organizedList = organizeIconsList(sources.icons)
+      // Filter icons
+      if (typeof item !== 'string' && item.icons?.length) {
+        const filteredContent = getIcons(content, item.icons)
 
-      for (const prefix in organizedList) {
-        const filename = require.resolve(`@iconify/json/json/${prefix}.json`)
+        if (!filteredContent)
+          throw new Error(`Cannot find required icons in ${filename}`)
 
-        sourcesJSON.push({
-          filename,
-          icons: organizedList[prefix],
-        })
+        // Collect filtered icons
+        allIcons.push(filteredContent)
+      }
+      else {
+        // Collect all icons from the JSON file
+        allIcons.push(content)
       }
     }
+  }
 
-    /**
-     * Bundle JSON files and collect icons
-     */
-    if (sources.json) {
-      for (let i = 0; i < sources.json.length; i++) {
-        const item = sources.json[i]
+  /**
+   * Bundle custom SVG icons and collect icons
+   */
+  if (sources.svg) {
+    for (let i = 0; i < sources.svg.length; i++) {
+      const source = sources.svg[i]
 
-        // Load icon set
-        const filename = typeof item === 'string' ? item : item.filename
-        const content = JSON.parse(await fs.readFile(filename, 'utf8')) as IconifyJSON
+      // Import icons
+      const iconSet = await importDirectory(source.dir, {
+        prefix: source.prefix,
+      })
 
-        // Filter icons
-        if (typeof item !== 'string' && item.icons?.length) {
-          const filteredContent = getIcons(content, item.icons)
+      // Validate, clean up, fix palette, etc.
+      await iconSet.forEach(async (name, type) => {
+        if (type !== 'icon')
+          return
 
-          if (!filteredContent)
-            throw new Error(`Cannot find required icons in ${filename}`)
+        // Get SVG instance for parsing
+        const svg = iconSet.toSVG(name)
 
-          // Collect filtered icons
-          allIcons.push(filteredContent)
+        if (!svg) {
+          // Invalid icon
+          iconSet.remove(name)
+
+          return
         }
-        else {
-          // Collect all icons from the JSON file
-          allIcons.push(content)
+
+        // Clean up and optimise icons
+        try {
+          // Clean up icon code
+          cleanupSVG(svg)
+
+          if (source.monotone) {
+            // Replace color with currentColor, add if missing
+            // If icon is not monotone, remove this code
+            await parseColors(svg, {
+              defaultColor: 'currentColor',
+              callback: (attr, colorStr, color) => {
+                return !color || isEmptyColor(color) ? colorStr : 'currentColor'
+              },
+            })
+          }
+
+          // Optimise
+          runSVGO(svg)
         }
-      }
+        catch (err) {
+          // Invalid icon
+          console.error(`Error parsing ${name} from ${source.dir}:`, err)
+          iconSet.remove(name)
+
+          return
+        }
+
+        // Update icon from SVG instance
+        iconSet.fromSVG(name, svg)
+      })
+
+      // Collect the SVG icon
+      allIcons.push(iconSet.export())
     }
+  }
 
-    /**
-     * Bundle custom SVG icons and collect icons
-     */
-    if (sources.svg) {
-      for (let i = 0; i < sources.svg.length; i++) {
-        const source = sources.svg[i]
+  // Generate CSS from collected icons
+  const cssContent = allIcons
+    .map(iconSet => getIconsCSS(
+      iconSet,
+      Object.keys(iconSet.icons),
+      { iconSelector: '.{prefix}-{name}' },
+    ))
+    .join('\n')
 
-        // Import icons
-        const iconSet = await importDirectory(source.dir, {
-          prefix: source.prefix,
-        })
+  // Save the CSS to a file
+  await fs.writeFile(target, cssContent, 'utf8')
 
-        // Validate, clean up, fix palette, etc.
-        await iconSet.forEach(async (name, type) => {
-          if (type !== 'icon')
-            return
-
-          // Get SVG instance for parsing
-          const svg = iconSet.toSVG(name)
-
-          if (!svg) {
-            // Invalid icon
-            iconSet.remove(name)
-
-            return
-          }
-
-          // Clean up and optimise icons
-          try {
-            // Clean up icon code
-            cleanupSVG(svg)
-
-            if (source.monotone) {
-              // Replace color with currentColor, add if missing
-              // If icon is not monotone, remove this code
-              await parseColors(svg, {
-                defaultColor: 'currentColor',
-                callback: (attr, colorStr, color) => {
-                  return !color || isEmptyColor(color) ? colorStr : 'currentColor'
-                },
-              })
-            }
-
-            // Optimise
-            runSVGO(svg)
-          }
-          catch (err) {
-            // Invalid icon
-            console.error(`Error parsing ${name} from ${source.dir}:`, err)
-            iconSet.remove(name)
-
-            return
-          }
-
-          // Update icon from SVG instance
-          iconSet.fromSVG(name, svg)
-        })
-
-        // Collect the SVG icon
-        allIcons.push(iconSet.export())
-      }
-    }
-
-    // Generate CSS from collected icons
-    const cssContent = allIcons
-      .map(iconSet => getIconsCSS(
-        iconSet,
-        Object.keys(iconSet.icons),
-        { iconSelector: '.{prefix}-{name}' },
-      ))
-      .join('\n')
-
-    // Save the CSS to a file
-    await fs.writeFile(target, cssContent, 'utf8')
-
-    console.log(`Saved CSS to ${target}!`)
-  })().catch(err => {
-    console.error(err)
-  })
+  console.log(`Saved CSS to ${target}!`)
+})().catch(err => {
+  console.error(err)
+})
 
 /**
  * Sort icon names by prefix

@@ -10,17 +10,22 @@ export const routes = [
       {
         path: 'dashboard',
         name: 'dashboard',
-        component: () => import('@/views/Dashboard.vue'),
+        component: () => import('@/views/DashBoard.vue'),
       },
       {
-        path: 'dashboard',
+        path: 'admin-user',
         name: 'admin-user',
-        component: () => import('@/views/Dashboard.vue'),
+        component: () => import('@/views/admin-user/AdminUser.vue'),
       },
       {
-        path: 'dashboard',
+        path: 'admin-user/:id',
+        name: 'admin-user-view',
+        component: () => import('@/views/admin-user/AdminUser.vue'),
+      },
+      {
+        path: 'clubs',
         name: 'clubs',
-        component: () => import('@/views/Dashboard.vue'),
+        component: () => import('@/views/club/Clubs.vue'),
       },
       {
         path: '/:pathMatch(.*)*',

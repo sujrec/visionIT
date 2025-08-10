@@ -11,9 +11,6 @@ export interface AdminUser {
   address_line_1: string
   address_line_2: string | null
   image_file: [] | null
-  is_added_on_device: boolean
-  uid_no: number
-  unique_id: number
   is_login_verified: boolean
   is_mfa_enabled: boolean
   is_email_authentication_enabled: boolean

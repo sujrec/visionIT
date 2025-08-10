@@ -2,7 +2,7 @@ import { defineStore } from 'pinia'
 import JwtService from '@core/JwtService'
 
 import type { UserCredentials } from '@/types/auth/UserCredentials'
-import { AdminUserView } from '@/types/admin-user/AdminUser'
+import type { AdminUserView } from '@/types/admin-user/AdminUser'
 import AdminUserLoginService from '@/services/auth/AdminUserLoginService'
 
 export const useAuthStore = defineStore('auth', () => {
@@ -55,6 +55,7 @@ export const useAuthStore = defineStore('auth', () => {
 
       if (data) {
         setUserAuthData(data)
+
         // Navigate to dashboard
         router.push({ name: 'dashboard' })
       }

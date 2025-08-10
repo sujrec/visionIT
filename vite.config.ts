@@ -48,7 +48,7 @@ export default defineConfig({
     svgLoader(),
   ],
   server: {
-    host: "portal.visionclubs.local"
+    host: 'portal.visionclubs.local',
   },
   define: { 'process.env': {} },
   resolve: {
@@ -71,5 +71,5 @@ export default defineConfig({
       './src/**/*.vue',
     ],
   },
-  
+
 })

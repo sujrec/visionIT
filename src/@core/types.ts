@@ -1,6 +1,6 @@
 import type { LiteralUnion, ValueOf } from 'type-fest'
 import type { Skins } from './enums'
-import type {  LayoutConfig } from '@layouts/types'
+import type { LayoutConfig } from '@layouts/types'
 
 interface ExplicitThemeConfig {
   app: {

@@ -1,7 +1,7 @@
 import { breakpointsVuetify } from '@vueuse/core'
+import { VIcon } from 'vuetify/components'
 import { AppContentLayoutNav, ContentWidth, FooterType, HorizontalNavType, NavbarType } from '@layouts/enums'
 import type { LayoutConfig } from '@layouts/types'
-import { VIcon } from 'vuetify/components'
 
 export const layoutConfig: LayoutConfig = {
   app: {

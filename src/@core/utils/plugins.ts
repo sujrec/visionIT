@@ -48,6 +48,7 @@ export const registerPlugins = (app: App) => {
 
   importPaths.forEach(path => {
     const pluginImportModule = imports[path]
+
     pluginImportModule.default?.(app)
   })
 }

@@ -9,11 +9,12 @@ import logo from '@images/logo.png'
 export const { themeConfig, layoutConfig } = defineThemeConfig({
   app: {
     title: 'visionclubs',
+
     // ❗ if you have SVG logo and want it to adapt according to theme color, you have to apply color as `color: rgb(var(--v-global-theme-primary))`
     // logo: h('div', { innerHTML: logo, style: 'line-height:0; color: rgb(var(--v-global-theme-primary))' }),
-    logo: h("img", {
+    logo: h('img', {
       src: logo,
-      style: "display:block; max-width:75px; height:auto;",
+      style: 'display:block; max-width:75px; height:auto;',
     }),
     contentWidth: ContentWidth.Fluid,
     contentLayoutNav: AppContentLayoutNav.Vertical,

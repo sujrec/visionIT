@@ -1,116 +1,123 @@
 <script setup lang="ts">
-import { VueRecaptcha } from "vue-recaptcha";
-import { useVuelidate } from "@vuelidate/core";
-import { required } from "@vuelidate/validators";
-import miscMaskLight from "@images/misc/misc-mask-light.png";
-import miscMaskDark from "@images/misc/misc-mask-dark.png";
-import tree1 from "@images/misc/tree1.png";
-import tree3 from "@images/misc/tree3.png";
-import MultiAuthenicateVerification from "./MultiAuthenicateVerification.vue";
-import { useAuthStore } from "@/store/auth";
-import AdminUserLoginService from "@/services/auth/AdminUserLoginService";
-import { UserCredentials } from "@/types/auth/UserCredentials";
-import { VNodeRenderer } from "@/@layouts/components/VNodeRenderer";
-import { themeConfig } from "@themeConfig";
+import { VueRecaptcha } from 'vue-recaptcha'
+import { useVuelidate } from '@vuelidate/core'
+import { required } from '@vuelidate/validators'
+import MultiAuthenicateVerification from './MultiAuthenicateVerification.vue'
+import miscMaskLight from '@images/misc/misc-mask-light.png'
+import miscMaskDark from '@images/misc/misc-mask-dark.png'
+import tree1 from '@images/misc/tree1.png'
+import tree3 from '@images/misc/tree3.png'
+import { useAuthStore } from '@/store/auth'
+import AdminUserLoginService from '@/services/auth/AdminUserLoginService'
+import type { UserCredentials } from '@/types/auth/UserCredentials'
+import { VNodeRenderer } from '@/@layouts/components/VNodeRenderer'
+import { themeConfig } from '@themeConfig'
 
-const orgUserLogin = new AdminUserLoginService();
+const orgUserLogin = new AdminUserLoginService()
 
-const store = useAuthStore();
+const store = useAuthStore()
 
-const authThemeMask = useGenerateImageVariant(miscMaskLight, miscMaskDark);
+const authThemeMask = useGenerateImageVariant(miscMaskLight, miscMaskDark)
 
-const isLoading = useSiteSettingLoading();
+const isLoading = useSiteSettingLoading()
 
-const siteSetting = useSiteSetting();
+const siteSetting = useSiteSetting()
 
-const loading = ref(false);
+const loading = ref(false)
 
-const isPasswordVisible = ref(false);
+const isPasswordVisible = ref(false)
 
-const showLoginMsg = ref("");
+const showLoginMsg = ref('')
 
-const mfaAuthenticator = ref(false);
+const mfaAuthenticator = ref(false)
 
-const emailAuthenticator = ref(false);
+const emailAuthenticator = ref(false)
 
-const multiAuthenticator = ref(false);
+const multiAuthenticator = ref(false)
 
-const siteKey = ref("");
+const siteKey = ref('')
 
-const invisibleRecaptcha = ref<any>();
+const invisibleRecaptcha = ref<any>()
 
-const loginUser = ref<UserCredentials>({} as UserCredentials);
+const loginUser = ref<UserCredentials>({} as UserCredentials)
 
 const rules = {
   email: { required },
   password: { required },
-};
+}
 
-const v$ = useVuelidate(rules, loginUser);
+const v$ = useVuelidate(rules, loginUser)
 
 onBeforeMount(() => {
-  siteKey.value = import.meta.env.VITE_SITE_KEY;
-});
+  siteKey.value = import.meta.env.VITE_SITE_KEY
+})
 
 const logo = computed(() => {
   if (siteSetting.value?.logo_path?.original) {
-    return h("img", {
+    return h('img', {
       src: siteSetting.value.logo_path.original,
-      style: "display:block; max-width:75px; height:auto;",
-    });
+      style: 'display:block; max-width:75px; height:auto;',
+    })
   }
 
-  return themeConfig.app.logo;
-});
+  return themeConfig.app.logo
+})
 
 function onSubmitLogin() {
-  invisibleRecaptcha.value.execute();
+  invisibleRecaptcha.value.execute()
 }
 
 const setUserLogin = () => {
-  store.login(loginUser.value);
-};
+  store.login(loginUser.value)
+}
 
 const onCaptchaVerified = async (token: string) => {
-  v$.value.$touch();
+  v$.value.$touch()
   if (v$.value.$error) {
     setTimeout(() => {
-      v$.value.$reset();
-    }, 3000);
-  } else {
-    loading.value = true;
-    loginUser.value.token = token;
+      v$.value.$reset()
+    }, 3000)
+  }
+  else {
+    loading.value = true
+    loginUser.value.token = token
 
     try {
       const { data, status, message } = await orgUserLogin.checkVerificationEnabled(
-        loginUser.value
-      );
+        loginUser.value,
+      )
 
-      if (status === "NOT_FOUND" || status === "NOT_VERIFIED") {
-        showLoginMsg.value = message;
+      if (status === 'NOT_FOUND' || status === 'NOT_VERIFIED') {
+        showLoginMsg.value = message
         setTimeout(() => {
-          showLoginMsg.value = "";
-        }, 6000);
-      } else if (data.is_mfa_enabled && data.is_email_authentication_enabled) {
-        mfaAuthenticator.value = true;
-        emailAuthenticator.value = true;
-        multiAuthenticator.value = true;
-      } else if (data.is_mfa_enabled) {
-        mfaAuthenticator.value = true;
-        multiAuthenticator.value = false;
-      } else if (data.is_email_authentication_enabled) {
-        emailAuthenticator.value = true;
-        multiAuthenticator.value = false;
-      } else {
-        setUserLogin();
+          showLoginMsg.value = ''
+        }, 6000)
       }
-    } catch (error) {
-      showError(error);
-    } finally {
-      loading.value = false;
+      else if (data.is_mfa_enabled && data.is_email_authentication_enabled) {
+        mfaAuthenticator.value = true
+        emailAuthenticator.value = true
+        multiAuthenticator.value = true
+      }
+      else if (data.is_mfa_enabled) {
+        mfaAuthenticator.value = true
+        multiAuthenticator.value = false
+      }
+      else if (data.is_email_authentication_enabled) {
+        emailAuthenticator.value = true
+        multiAuthenticator.value = false
+      }
+      else {
+        setUserLogin()
+      }
+    }
+    catch (error) {
+      showError(error)
+    }
+    finally {
+      loading.value = false
     }
   }
-};
+}
 </script>
 
 <template>
@@ -145,9 +152,10 @@ const onCaptchaVerified = async (token: string) => {
               label="Email"
               type="email"
             />
-            <span v-if="v$.email.$error" class="text-danger"
-              >This information is required</span
-            >
+            <span
+              v-if="v$.email.$error"
+              class="text-danger"
+            >This information is required</span>
           </VCol>
 
           <!-- password -->
@@ -161,19 +169,32 @@ const onCaptchaVerified = async (token: string) => {
               :append-inner-icon="isPasswordVisible ? 'ri-eye-off-line' : 'ri-eye-line'"
               @click:append-inner="isPasswordVisible = !isPasswordVisible"
             />
-            <span v-if="v$.password.$error" class="text-danger"
-              >This information is required</span
-            >
+            <span
+              v-if="v$.password.$error"
+              class="text-danger"
+            >This information is required</span>
 
-            <VBtn class="mt-4" block :loading="loading" @click="onSubmitLogin">
+            <VBtn
+              class="mt-4"
+              block
+              :loading="loading"
+              @click="onSubmitLogin"
+            >
               Login
             </VBtn>
           </VCol>
 
-          <VCol v-if="store.errors && store.errors.length > 0" cols="12">
+          <VCol
+            v-if="store.errors && store.errors.length > 0"
+            cols="12"
+          >
             <span class="text-danger">{{ store.errors[0] }}</span>
           </VCol>
-          <VCol v-if="showLoginMsg" cols="12" class="text-center">
+          <VCol
+            v-if="showLoginMsg"
+            cols="12"
+            class="text-center"
+          >
             <span class="text-danger">{{ showLoginMsg }}</span>
           </VCol>
         </VRow>
@@ -192,13 +213,18 @@ const onCaptchaVerified = async (token: string) => {
     />
 
     <div class="d-flex gap-x-2 auth-footer-start-tree">
-      <img class="d-none d-md-block" :src="tree3" :height="120" :width="67" />
+      <img
+        class="d-none d-md-block"
+        :src="tree3"
+        :height="120"
+        :width="67"
+      >
       <img
         class="d-none d-md-block align-self-end"
         :src="tree3"
         :height="70"
         :width="40"
-      />
+      >
     </div>
 
     <img
@@ -206,10 +232,14 @@ const onCaptchaVerified = async (token: string) => {
       class="auth-footer-end-tree d-none d-md-block"
       :width="97"
       :height="210"
-    />
+    >
 
     <!-- bg img -->
-    <img class="auth-footer-mask d-none d-md-block" :src="authThemeMask" height="172" />
+    <img
+      class="auth-footer-mask d-none d-md-block"
+      :src="authThemeMask"
+      height="172"
+    >
 
     <VueRecaptcha
       v-if="!mfaAuthenticator && !emailAuthenticator && !multiAuthenticator"

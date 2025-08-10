@@ -158,7 +158,6 @@ onMounted(() => {
   })
 })
 
-
 function definePage(arg0: { meta: { layout: string } }) {
   throw new Error('Function not implemented.')
 }

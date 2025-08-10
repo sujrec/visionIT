@@ -9,11 +9,15 @@ declare module 'vue' {
   export interface GlobalComponents {
     AppCardActions: typeof import('./src/components/cards/AppCardActions.vue')['default']
     AppCardCode: typeof import('./src/components/cards/AppCardCode.vue')['default']
+    AppHeaderSection: typeof import('./src/components/dialog/AppHeaderSection.vue')['default']
     AppLoading: typeof import('./src/components/AppLoading.vue')['default']
+    AuthenticatorAppDialog: typeof import('./src/components/dialog/AuthenticatorAppDialog.vue')['default']
+    AvatarText: typeof import('./src/components/AvatarText.vue')['default']
     CardStatisticsHorizontal: typeof import('./src/components/cards/CardStatisticsHorizontal.vue')['default']
     CardStatisticsVertical: typeof import('./src/components/cards/CardStatisticsVertical.vue')['default']
     CardStatisticsWithIcon: typeof import('./src/components/cards/CardStatisticsWithIcon.vue')['default']
     CardStatisticsWithImages: typeof import('./src/components/cards/CardStatisticsWithImages.vue')['default']
+    EnableOneTimeSMSDialog: typeof import('./src/components/dialog/EnableOneTimeSMSDialog.vue')['default']
     ErrorHeader: typeof import('./src/components/ErrorHeader.vue')['default']
     MoreBtn: typeof import('./src/@core/components/MoreBtn.vue')['default']
     Notifications: typeof import('./src/@core/components/Notifications.vue')['default']
@@ -22,6 +26,7 @@ declare module 'vue' {
     ScrollToTop: typeof import('./src/@core/components/ScrollToTop.vue')['default']
     ThemeSwitcher: typeof import('./src/@core/components/ThemeSwitcher.vue')['default']
     TransitionExpand: typeof import('./src/@core/components/TransitionExpand.vue')['default']
+    TwoFactorAuthDialog: typeof import('./src/components/dialog/TwoFactorAuthDialog.vue')['default']
     VueApexCharts: typeof import('vue3-apexcharts')['default']
   }
 }
