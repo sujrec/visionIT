@@ -31,9 +31,11 @@ export interface ClubMember {
   is_active: boolean;
 }
 
-export interface ClubMemberView {
-  id: string;
+export interface ClubMemberView extends ClubMember {
+  id: number;
   full_name: string;
+  gender_text: string;
+  formmatted_date_of_birth: string;
   full_address: string | null;
   image_path: Imagepath | null;
 }

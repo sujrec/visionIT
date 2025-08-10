@@ -30,3 +30,14 @@ export const isToday = (date: Date) => {
     && date.getFullYear() === today.getFullYear()
   )
 }
+
+export const resolveStatusVariant = (stat: boolean): string => {
+  if (!stat) return "error";
+
+  return "primary";
+};
+
+export const checkSize = (file: File, maxSize: number = 2): boolean => {
+  const sizeInMb = (file.size / 1024 / 1024).toFixed(2);
+  return parseInt(sizeInMb) > maxSize;
+};

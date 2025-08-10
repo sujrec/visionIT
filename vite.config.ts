@@ -36,12 +36,11 @@ export default defineConfig({
     AutoImport({
       imports: ['vue', 'vue-router', '@vueuse/core', '@vueuse/math', 'pinia'],
       dirs: [
-        './src/@core/utils',
         './src/@core/composable/',
-        './src/utils/',
+        './src/@core/utils',
       ],
+      dts: "./auto-imports.d.ts",
       vueTemplate: true,
-
       // ℹ️ Disabled to avoid confusion & accidental usage
       ignore: ['useCookies', 'useStorage'],
     }),

@@ -8,24 +8,29 @@ export default class ClubMemberService extends BaseAPIService {
   constructor() {
     super('admin');
   }
-  async paginate(index: number, data: any) {
-    return this.query<APIPaginateResponse<ClubMemberView[]>>(`club?page=${index}`, { params: data });
+
+  async paginate(clubId: string, index: number, data: any) {
+    return this.query<APIPaginateResponse<ClubMemberView[]>>(`club/${clubId}/member?page=${index}`, { params: data });
   }
 
-  async show(clubId: number, id: number) {
+  async getAllMembers(index: number, data: any) {
+    return this.query<APIPaginateResponse<ClubMemberView[]>>(`club-member?page=${index}`, { params: data });
+  }
+
+  async show(clubId: string, id: number) {
     return this.get<APIResponse<ClubMemberView>>(`club/${clubId}/member/${id}`);
   }
 
-  async store(clubId: number, data: any) {
+  async store(clubId: string, data: any) {
     return this.post<APIResponseWithMessage>(`club/${clubId}/member`, data);
   }
 
-  async update(clubId: number, id: number, data: any) {
+  async update(clubId: string, id: number, data: any) {
     const url = `club/${clubId}/member/${id}`;
     return this.post<APIResponseWithMessage>(`club/${clubId}/member/${id}`, data);
   }
 
-  async destroy(clubId: number, id: number) {
+  async destroy(clubId: string, id: number) {
     return this.delete<APIResponseWithMessage>(`club/${clubId}/member/${id}`);
   }
 
