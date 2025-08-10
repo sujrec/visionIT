@@ -51,7 +51,7 @@ onMounted(() => {
         :key="statistics.title"
         class="pt-8 pt-sm-3"
         cols="12"
-        md="2"
+        md="3"
         sm="6"
       >
         <CardStatisticsWithImages v-bind="statistics" />

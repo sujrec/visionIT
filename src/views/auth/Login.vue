@@ -6,14 +6,12 @@ import miscMaskLight from "@images/misc/misc-mask-light.png";
 import miscMaskDark from "@images/misc/misc-mask-dark.png";
 import tree1 from "@images/misc/tree1.png";
 import tree3 from "@images/misc/tree3.png";
-import defaultLogo from "@images/logo.svg?raw";
-
 import MultiAuthenicateVerification from "./MultiAuthenicateVerification.vue";
-
 import { useAuthStore } from "@/store/auth";
 import AdminUserLoginService from "@/services/auth/AdminUserLoginService";
 import { UserCredentials } from "@/types/auth/UserCredentials";
 import { VNodeRenderer } from "@/@layouts/components/VNodeRenderer";
+import { themeConfig } from "@themeConfig";
 
 const orgUserLogin = new AdminUserLoginService();
 
@@ -62,10 +60,7 @@ const logo = computed(() => {
     });
   }
 
-  return h("img", {
-    src: defaultLogo,
-    style: "display:block; max-width:75px; height:auto;",
-  });
+  return themeConfig.app.logo;
 });
 
 function onSubmitLogin() {
