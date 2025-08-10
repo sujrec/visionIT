@@ -38,3 +38,6 @@ src/plugins/iconify/icons.css
 # Env files
 .env*
 !.env.example
+
+auto-imports.d.ts
+components.d.ts
