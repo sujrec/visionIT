@@ -1,6 +1,6 @@
 import { createApp } from 'vue'
-import snotify from 'vue3-notification'
-import Vue3ConfirmDialogBox from 'vue3-confirm-dialog-box'
+// import snotify from 'vue3-notification'
+// import Vue3ConfirmDialogBox from 'vue3-confirm-dialog-box'
 import { registerPlugins } from '@core/utils/plugins'
 
 import App from '@/App.vue'
@@ -15,8 +15,8 @@ const app = createApp(App)
 // Register plugins
 registerPlugins(app)
 
-app.use(snotify)
-app.use(Vue3ConfirmDialogBox)
+// app.use(snotify)
+// app.use(Vue3ConfirmDialogBox)
 
 initSnotifyHelper(app.config.globalProperties.$snotify)
 

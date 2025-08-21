@@ -35,11 +35,8 @@ export default defineConfig({
     // Docs: https://github.com/antfu/unplugin-auto-import#unplugin-auto-import
     AutoImport({
       imports: ['vue', 'vue-router', '@vueuse/core', '@vueuse/math', 'pinia'],
-      dirs: [
-        './src/@core/composable/',
-        './src/@core/utils',
-      ],
-      dts: "./auto-imports.d.ts",
+      dirs: ['./src/@core/composable/', './src/@core/utils'],
+      dts: './auto-imports.d.ts',
       vueTemplate: true,
       // ℹ️ Disabled to avoid confusion & accidental usage
       ignore: ['useCookies', 'useStorage'],
@@ -47,7 +44,9 @@ export default defineConfig({
     svgLoader(),
   ],
   server: {
-    host: 'portal.visionclubs.local',
+    // host: 'portal.visionclubs.local',
+    host: true,
+    port: 5050,
   },
   define: { 'process.env': {} },
   resolve: {
@@ -66,9 +65,6 @@ export default defineConfig({
   },
   optimizeDeps: {
     exclude: ['vuetify'],
-    entries: [
-      './src/**/*.vue',
-    ],
+    entries: ['./src/**/*.vue'],
   },
-
 })

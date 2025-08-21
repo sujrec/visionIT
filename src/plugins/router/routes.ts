@@ -1,3 +1,6 @@
+import path from 'path'
+import component from 'vue-prism-component'
+
 export const routes = [
   { path: '/', redirect: '/dashboard' },
   {
@@ -27,6 +30,37 @@ export const routes = [
         name: 'clubs',
         component: () => import('@/views/club/Clubs.vue'),
       },
+      {
+        path: 'saksham',
+        name: 'saksham',
+        component: () => import('@/views/saksham/Saksham.vue'),
+      },
+      {
+        path: 'faq',
+        name: 'faq',
+        component: () => import('@/views/faq/FaqList.vue'),
+      },
+      {
+        path: 'testimonial',
+        name: 'testimonial',
+        component: () => import('@/views/testimonial/TestimonialList.vue'),
+      },
+      {
+        path: 'notice',
+        name: 'notice',
+        component: () => import('@/views/notice/NoticeList.vue'),
+      },
+      {
+        path: 'category',
+        name: 'category',
+        component: () => import('@/views/category/CategoryList.vue'),
+      },
+      {
+        path: 'product',
+        name: 'product',
+        component: () => import('@/views/product/ProductList.vue'),
+      },
+
       {
         path: '/:pathMatch(.*)*',
         component: () => import('@/views/[...error].vue'),
