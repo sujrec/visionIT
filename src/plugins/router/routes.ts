@@ -25,16 +25,7 @@ export const routes = [
         name: 'admin-user-view',
         component: () => import('@/views/admin-user/AdminUser.vue'),
       },
-      {
-        path: 'clubs',
-        name: 'clubs',
-        component: () => import('@/views/club/Clubs.vue'),
-      },
-      {
-        path: 'saksham',
-        name: 'saksham',
-        component: () => import('@/views/saksham/Saksham.vue'),
-      },
+
       {
         path: 'faq',
         name: 'faq',
@@ -59,6 +50,11 @@ export const routes = [
         path: 'product',
         name: 'product',
         component: () => import('@/views/product/ProductList.vue'),
+      },
+      {
+        path: 'ourService',
+        name: 'ourService',
+        component: () => import('@/views/ourService/ServiceList.vue'),
       },
 
       {
