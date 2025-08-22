@@ -58,6 +58,11 @@ export const routes = [
       },
 
       {
+        path: 'enquiry',
+        name: 'enquiry',
+        component: () => import('@/views/enquiry/EnquiryList.vue'),
+      },
+      {
         path: '/:pathMatch(.*)*',
         component: () => import('@/views/[...error].vue'),
       },

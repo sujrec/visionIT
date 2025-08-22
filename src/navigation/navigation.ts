@@ -39,6 +39,11 @@ export default [
     ],
   },
   {
+    title: 'Enquiry',
+    icon: { icon: 'ri-question-line' },
+    to: 'enquiry',
+  },
+  {
     title: 'Ecommerce',
     icon: { icon: 'ri-shopping-basket-line' },
     children: [
