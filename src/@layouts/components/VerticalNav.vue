@@ -7,6 +7,9 @@ import { VerticalNavGroup, VerticalNavLink, VerticalNavSectionTitle } from '@lay
 import { useLayoutConfigStore } from '@layouts/stores/config'
 import { injectionKeyIsVerticalNavHovered } from '@layouts/symbols'
 import type { NavGroup, NavLink, NavSectionTitle, VerticalNavItems } from '@layouts/types'
+import { useTheme } from 'vuetify'
+import LogoLight from '@images/VisonLogoLight.png'
+import LogoDark from '@images/VisonLogoDark.png'
 
 interface Props {
   tag?: string | Component
@@ -44,17 +47,25 @@ const resolveNavItemComponent = (item: NavLink | NavSectionTitle | NavGroup): un
 */
 const route = useRoute()
 
+const theme = useTheme()
+
 const logo = computed(() => {
-  if (siteSetting.value?.logo_path?.original) {
+  const siteLogo = siteSetting.value?.logo_path?.original
+  if (siteLogo) {
     return h('img', {
-      src: siteSetting.value.logo_path.original,
-      style: 'display:block; max-width:55px; height:auto;',
+      src: siteLogo,
+      style: 'display:block; max-width:205px; height:auto;',
     })
   }
 
-  return layoutConfig.app.logo
-})
+  const isDark = theme.global.current.value.dark
+  const src = isDark ? LogoLight : LogoDark
 
+  return h('img', {
+    src,
+    style: 'display:block; max-width:205px; height:auto;',
+  })
+})
 watch(() => route.name, () => {
   props.toggleIsOverlayNavActive(false)
 })
@@ -84,11 +95,7 @@ const hideTitleAndIcon = configStore.isVerticalNavMini(isHovered)
         <RouterLink to="/" class="app-logo app-title-wrapper">
           <VNodeRenderer :nodes="logo" />
 
-          <Transition name="vertical-nav-app-title">
-            <h1 v-show="!hideTitleAndIcon" class="app-logo-title leading-normal">
-              {{ siteSetting.display_name || layoutConfig.app.title }}
-            </h1>
-          </Transition>
+
         </RouterLink>
         <!--  Vertical nav actions -->
       </slot>
@@ -97,8 +104,8 @@ const hideTitleAndIcon = configStore.isVerticalNavMini(isHovered)
       <div class="vertical-nav-items-shadow" />
     </slot>
     <slot name="nav-items" :update-is-vertical-nav-scrolled="updateIsVerticalNavScrolled">
-      <PerfectScrollbar :key="configStore.isAppRTL" tag="ul" class="nav-items" :options="{ wheelPropagation: false }"
-        @ps-scroll-y="handleNavScroll">
+      <PerfectScrollbar :key="configStore.isAppRTL as any" tag="ul" class="nav-items"
+        :options="{ wheelPropagation: false }" @ps-scroll-y="handleNavScroll">
         <Component :is="resolveNavItemComponent(item)" v-for="(item, index) in navItems" :key="index" :item="item" />
       </PerfectScrollbar>
     </slot>

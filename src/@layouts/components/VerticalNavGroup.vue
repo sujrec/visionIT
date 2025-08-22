@@ -176,72 +176,36 @@ const isMounted = useMounted()
 </script>
 
 <template>
-  <li
-    class="nav-group"
-    :class="[
-      {
-        active: isGroupActive,
-        open: isGroupOpen,
-        disabled: item.disable,
-      },
-    ]"
-  >
-    <div
-      class="nav-group-label"
-      @click="isGroupOpen = !isGroupOpen"
-    >
-      <Component
-        :is="layoutConfig.app.iconRenderer || 'div'"
-        v-bind="item.icon"
-        class="nav-item-icon"
-      />
-      <Component
-        :is="isMounted ? TransitionGroup : 'div'"
-        name="transition-slide-x"
-        v-bind="!isMounted ? { class: 'd-flex align-center flex-grow-1' } : undefined"
-      >
+  <li class="nav-group" :class="[
+    {
+      active: isGroupActive,
+      open: isGroupOpen,
+      disabled: item.disable,
+    },
+  ]">
+    <div class="nav-group-label" @click="isGroupOpen = !isGroupOpen">
+      <Component :is="layoutConfig.app.iconRenderer || 'div'" v-bind="item.icon ?? {}" class="nav-item-icon" />
+      <Component :is="isMounted ? TransitionGroup : 'div'" name="transition-slide-x"
+        v-bind="!isMounted ? { class: 'd-flex align-center flex-grow-1' } : undefined">
         <!--  Title -->
-        <Component
-          v-show="!hideTitleAndBadge"
-          v-bind="getDynamicI18nProps(item.title, 'span')"
-          key="title"
-          class="nav-item-title"
-        >
+        <Component v-show="!hideTitleAndBadge" v-bind="getDynamicI18nProps(item.title, 'span')" key="title"
+          class="nav-item-title">
           {{ item.title }}
         </Component>
 
         <!--  Badge -->
-        <Component
-          is="span"
-          v-bind="getDynamicI18nProps(item.badgeContent, 'span')"
-          v-show="!hideTitleAndBadge"
-          v-if="item.badgeContent"
-          key="badge"
-          class="nav-item-badge"
-          :class="item.badgeClass"
-        >
+        <Component is="span" v-bind="getDynamicI18nProps(item.badgeContent, 'span')" v-show="!hideTitleAndBadge"
+          v-if="item.badgeContent" key="badge" class="nav-item-badge" :class="item.badgeClass">
           {{ item.badgeContent }}
         </Component>
-        <Component
-          :is="layoutConfig.app.iconRenderer || 'div'"
-          v-show="!hideTitleAndBadge"
-          v-bind="layoutConfig.icons.chevronRight"
-          key="arrow"
-          class="nav-group-arrow"
-        />
+        <Component :is="layoutConfig.app.iconRenderer || 'div'" v-show="!hideTitleAndBadge"
+          v-bind="layoutConfig.icons.chevronRight" key="arrow" class="nav-group-arrow" />
       </Component>
     </div>
     <TransitionExpand>
-      <ul
-        v-show="isGroupOpen"
-        class="nav-group-children"
-      >
-        <Component
-          :is="'children' in child ? 'VerticalNavGroup' : VerticalNavLink"
-          v-for="child in item.children"
-          :key="child.title"
-          :item="child"
-        />
+      <ul v-show="isGroupOpen" class="nav-group-children">
+        <Component :is="'children' in child ? 'VerticalNavGroup' : VerticalNavLink" v-for="child in item.children"
+          :key="child.title" :item="child" />
       </ul>
     </TransitionExpand>
   </li>

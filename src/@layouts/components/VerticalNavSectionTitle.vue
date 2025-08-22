@@ -15,16 +15,10 @@ const shallRenderIcon = configStore.isVerticalNavMini()
 <template>
   <li class="nav-section-title">
     <div class="title-wrapper">
-      <Transition
-        name="vertical-nav-section-title"
-        mode="out-in"
-      >
-        <Component
-          :is="shallRenderIcon ? layoutConfig.app.iconRenderer : 'span'"
-          :key="shallRenderIcon"
+      <Transition name="vertical-nav-section-title" mode="out-in">
+        <Component :is="shallRenderIcon ? layoutConfig.app.iconRenderer : 'span'" :key="shallRenderIcon"
           :class="shallRenderIcon ? 'placeholder-icon' : 'title-text'"
-          v-bind="{ ...layoutConfig.icons.sectionTitlePlaceholder, ...getDynamicI18nProps(item.heading, 'span') }"
-        >
+          v-bind="{ ...layoutConfig.icons.sectionTitlePlaceholder, ...getDynamicI18nProps(item.heading, 'span') }">
           {{ !shallRenderIcon ? item.heading : null }}
         </Component>
       </Transition>

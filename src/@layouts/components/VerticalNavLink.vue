@@ -8,45 +8,26 @@ defineProps<{
   item: NavLink
 }>()
 
+const router = useRouter()
+
 const configStore = useLayoutConfigStore()
 const hideTitleAndBadge = configStore.isVerticalNavMini()
 </script>
 
 <template>
-  <li
-    class="nav-link"
-    :class="{ disabled: item.disable }"
-  >
-    <Component
-      :is="item.to ? 'RouterLink' : 'a'"
-      v-bind="getComputedNavLinkToProp(item)"
-      :class="{ 'router-link-active router-link-exact-active': isNavLinkActive(item, $router) }"
-    >
-      <Component
-        :is="layoutConfig.app.iconRenderer"
-        v-bind="item.icon"
-        class="nav-item-icon"
-      />
+  <li class="nav-link" :class="{ disabled: item.disable }">
+    <Component :is="item.to ? 'RouterLink' : 'a'" v-bind="getComputedNavLinkToProp(item)"
+      :class="{ 'router-link-active router-link-exact-active': isNavLinkActive(item, router) }">
+      <Component :is="layoutConfig.app.iconRenderer" v-bind="item.icon ?? {}" class="nav-item-icon" />
       <TransitionGroup name="transition-slide-x">
         <!--  Title -->
-        <Component
-          is="span"
-          v-show="!hideTitleAndBadge"
-          key="title"
-          class="nav-item-title"
-        >
+        <Component is="span" v-show="!hideTitleAndBadge" key="title" class="nav-item-title">
           {{ item.title }}
         </Component>
 
         <!--  Badge -->
-        <Component
-          is="span"
-          v-if="item.badgeContent"
-          v-show="!hideTitleAndBadge"
-          key="badge"
-          class="nav-item-badge"
-          :class="item.badgeClass"
-        >
+        <Component is="span" v-if="item.badgeContent" v-show="!hideTitleAndBadge" key="badge" class="nav-item-badge"
+          :class="item.badgeClass">
           {{ item.badgeContent }}
         </Component>
       </TransitionGroup>
