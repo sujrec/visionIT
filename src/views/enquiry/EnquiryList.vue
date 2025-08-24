@@ -28,6 +28,21 @@ const rows = computed(() =>
         createdShort: e.created_at ? e.created_at.slice(0, 10) : '',
     })),
 )
+
+// const detail = ref(null);
+
+const dialogVisible = computed({
+    get: () => !!detail.value,
+    set: (value) => {
+        if (!value) {
+            detail.value = null;
+        }
+    },
+});
+
+function closeDialog() {
+    dialogVisible.value = false;
+}
 </script>
 
 <template>
@@ -57,7 +72,7 @@ const rows = computed(() =>
             </template>
         </v-data-table>
 
-        <v-dialog v-model="detail" max-width="640">
+        <v-dialog v-model="dialogVisible" max-width="640">
             <v-card v-if="detail">
                 <v-card-title>Enquiry Details</v-card-title>
                 <v-card-text class="space-y-2">

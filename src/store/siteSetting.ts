@@ -12,13 +12,10 @@ export const useSiteSettingStore = defineStore('site-setting', () => {
     try {
       const { data } = await settingService.getSiteSetting()
 
-      if (data)
-        setting.value = data
-    }
-    catch (err) {
+      if (data) setting.value = data
+    } catch (err) {
       showError(err)
-    }
-    finally {
+    } finally {
       settingLoading.value = false
     }
   }
