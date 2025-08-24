@@ -59,4 +59,21 @@ export default [
       },
     ],
   },
+  // {
+  //   title: 'Setting',
+  //   icon: { icon: 'ri-settings-4-line' },
+  //   to: 'setting',
+  // },
+  {
+    title: 'Setting',
+    icon: { icon: 'ri-settings-4-line' },
+    children: [
+      { title: 'Branding', icon: { icon: 'ri-paint-brush-line' }, to: { name: 'setting-branding' } },
+      { title: 'Contact & Social', icon: { icon: 'ri-contacts-book-2-line' }, to: { name: 'setting-contact-social' } },
+      { title: 'Legal & Cookies', icon: { icon: 'ri-shield-check-line' }, to: { name: 'setting-legal-cookies' } },
+      { title: 'reCAPTCHA', icon: { icon: 'ri-shield-keyhole-line' }, to: { name: 'setting-recaptcha' } },
+      { title: 'Storage', icon: { icon: 'ri-database-2-line' }, to: { name: 'setting-storage' } },
+      { title: 'Mail / SMTP', icon: { icon: 'ri-mail-settings-line' }, to: { name: 'setting-mail' } },
+    ],
+  },
 ]
