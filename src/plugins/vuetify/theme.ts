@@ -10,7 +10,7 @@ export const themes: Record<string, ThemeDefinition> = {
       'primary': staticPrimaryColor,
       'on-primary': '#fff',
       'primary-darken-1': '#7E4EE6',
-      'secondary': '#8A8D93',
+      'secondary': '#9ea1a8ff',
       'secondary-darken-1': '#7C7F84',
       'on-secondary': '#fff',
       'success': '#56CA00',
